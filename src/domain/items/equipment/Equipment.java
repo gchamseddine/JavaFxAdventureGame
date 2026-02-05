@@ -1,0 +1,32 @@
+
+package domain.items.equipment;
+
+import domain.character.combatants.heroes.Heroes;
+import domain.items.Item;
+
+/**
+ * Équipement défensif (armures, boucliers...).
+ */
+public abstract class Equipment extends Item {
+
+    private final int defenseBonus;
+
+    protected Equipment(String name, String description, int defenseBonus) {
+        super(name, description);
+        this.defenseBonus = defenseBonus;
+    }
+
+    public int getDefenseBonus() {
+        return defenseBonus;
+    }
+
+    @Override
+    public final void use(Heroes hero) {
+        equip(hero);
+    }
+
+    /**
+     * Chaque équipement défensif définit comment il s'équipe.
+     */
+    public abstract void equip(Heroes hero);
+}
