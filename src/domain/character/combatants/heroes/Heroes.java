@@ -171,11 +171,10 @@ public abstract class Heroes extends Combatants{
         return attack;
     }
     
-    @Override
+   @Override
     public void takeDamage(int amount) {
-        int reducedAmount = Math.max(0, amount - getTotalDefense()); // si on est a <0  on prend le 0 comme valeur
+        int reducedAmount = Math.max(0, amount - getTotalDefense());
         setCurrentHealth(getCurrentHealth() - reducedAmount);
-
         System.out.println(getName() + " takes " + reducedAmount +
                 " damage (" + getCurrentHealth() + "/" + getMaxHealth() + ")");
     }

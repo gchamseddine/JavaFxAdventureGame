@@ -31,6 +31,7 @@ public abstract class HeroesModel extends CombatantModel {
     private final IntegerProperty xpProperty = new SimpleIntegerProperty();
     private final IntegerProperty resourceProperty = new SimpleIntegerProperty();
     private final IntegerProperty maxResourceProperty = new SimpleIntegerProperty();
+    private final StringProperty resourceNameProperty = new SimpleStringProperty();
     private final IntegerProperty attackProperty = new SimpleIntegerProperty();
     private final StringProperty locationProperty = new SimpleStringProperty();
 
@@ -58,6 +59,7 @@ public abstract class HeroesModel extends CombatantModel {
         resourceProperty.set(currentResource);
         maxResourceProperty.set(maxResource);
         attackProperty.set(getTotalAttack());
+        resourceNameProperty.set(resourceName);
 
         if (startingRoom == null) {
             locationProperty.set("None");
@@ -168,6 +170,32 @@ public abstract class HeroesModel extends CombatantModel {
         attackProperty.set(getTotalAttack());
     }
 
+    /* -------- HEALING -------- */
+
+public void heal(int amount) {
+    if (amount <= 0) return;
+
+    currenthealth = Math.min(maxhealth, currenthealth + amount);
+    hpProperty.set(currenthealth);
+}
+
+/* -------- UNEQUIP -------- */
+
+public void unequipWeapon() {
+    equippedWeapon = null;
+    attackProperty.set(getTotalAttack());
+}
+
+public void unequipEquipment() {
+    equippedEquipment = null;
+}
+
+/* -------- XP TO NEXT LEVEL -------- */
+
+protected int xpToNextLevel() {
+    return level * 100;
+}
+
     /* ================= PROPERTY GETTERS ================= */
 
     public StringProperty nameProperty() { return nameProperty; }
@@ -177,6 +205,7 @@ public abstract class HeroesModel extends CombatantModel {
     public IntegerProperty xpProperty() { return xpProperty; }
     public IntegerProperty resourceProperty() { return resourceProperty; }
     public IntegerProperty maxResourceProperty() { return maxResourceProperty; }
+    public StringProperty resourceNameProperty() { return resourceNameProperty; }
     public IntegerProperty attackProperty() { return attackProperty; }
     public StringProperty locationProperty() { return locationProperty; }
 
