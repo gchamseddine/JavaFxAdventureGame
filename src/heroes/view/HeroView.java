@@ -1,10 +1,10 @@
 package heroes.view;
 
 import javafx.scene.layout.VBox;
-import heroes.model.HeroesModel;
 
 public class HeroView extends VBox {
 
+    private final HeroImageView imageView = new HeroImageView();
     private final NameView nameView = new NameView();
     private final HealthBarView healthBar = new HealthBarView();
     private final ResourceBarView resourceBar = new ResourceBarView();
@@ -15,6 +15,7 @@ public class HeroView extends VBox {
     public HeroView() {
         setSpacing(10);
         getChildren().addAll(
+                imageView,
                 nameView,
                 healthBar,
                 resourceBar,
@@ -24,12 +25,31 @@ public class HeroView extends VBox {
         );
     }
 
-    public void bind(HeroesModel hero) {
-        nameView.bind(hero);
-        healthBar.bind(hero);
-        resourceBar.bind(hero);
-        xpBar.bind(hero);
-        attackView.bind(hero);
-        locationView.bind(hero);
+    public HeroImageView getImageView() {
+        return imageView;
+    }
+
+    public NameView getNameView() {
+        return nameView;
+    }
+
+    public HealthBarView getHealthBar() {
+        return healthBar;
+    }
+
+    public ResourceBarView getResourceBar() {
+        return resourceBar;
+    }
+
+    public XPBarView getXpBar() {
+        return xpBar;
+    }
+
+    public AttackView getAttackView() {
+        return attackView;
+    }
+
+    public LocationView getLocationView() {
+        return locationView;
     }
 }

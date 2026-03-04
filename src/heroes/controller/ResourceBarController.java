@@ -1,0 +1,43 @@
+package heroes.controller;
+
+import heroes.model.HeroesModel;
+import heroes.view.ResourceBarView;
+import javafx.beans.binding.Bindings;
+
+public class ResourceBarController {
+
+    private final HeroesModel model;
+    private final ResourceBarView view;
+
+    public ResourceBarController(HeroesModel model, ResourceBarView view) {
+        this.model = model;
+        this.view = view;
+
+        bind();
+    }
+
+    private void bind() {
+        view.getTextLabel().textProperty().bind(
+                Bindings.format("%s : %d / %d",
+                        model.resourceNameProperty(),
+                        model.resourceProperty(),
+                        model.maxResourceProperty())
+        );
+
+        view.getBar().progressProperty().bind(
+                Bindings.createDoubleBinding(
+                        () -> {
+                            int cur = model.resourceProperty().get();
+                            int max = model.maxResourceProperty().get();
+
+                            if (max == 0) {
+                                return 0.0;
+                            }
+                            return (double) cur / max;
+                        },
+                        model.resourceProperty(),
+                        model.maxResourceProperty()
+                )
+        );
+    }
+}

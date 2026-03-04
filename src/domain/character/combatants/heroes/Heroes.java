@@ -109,11 +109,11 @@ public abstract class Heroes extends Combatants{
         if (xp >= xpToNextLevel()) levelUp();
     }
 
-    private int xpToNextLevel() {
+    public int xpToNextLevel() {
     	return level * 100;
     }
 
-    private void levelUp() {
+    public void levelUp() {
         level++;
         xp = 0;
         setMaxHealth(getMaxHealth() + 10);
@@ -132,20 +132,14 @@ public abstract class Heroes extends Combatants{
     }
     
     public void equipWeapon(Weapon weapon) {
-       
-        if (this.equippedWeapon == weapon) {
-            System.out.println(getName() + " already has " + weapon.getName() + " equipped.");
-            return;
-        }
-
+        if (weapon == null) return;
+        if (this.equippedWeapon == weapon) return;
         this.equippedWeapon = weapon;
-        System.out.println(getName() + " equipped weapon: " + weapon.getName());
     }
 
-
     public void equipEquipment(Equipment equipment) {
+        if (equipment == null) return;
         this.equippedEquipment = equipment;
-        System.out.println(getName() + " equipped: " + equipment.getName());
     }
     
     public void unequipWeapon() {

@@ -1,8 +1,10 @@
-package app;
+package heroes.Apptest;
 
 import domain.location.Location;
+import domain.character.combatants.heroes.Assassins;
+import heroes.controller.HeroController;
 import heroes.model.HeroesModel;
-import heroes.model.AssassinModel;
+import heroes.model.AssassinsModel;
 import heroes.view.HeroView;
 import javafx.application.Application;
 import javafx.geometry.Insets;
@@ -17,24 +19,20 @@ public class MainApp extends Application {
     @Override
     public void start(Stage stage) {
 
-        // 1) Create a starting room (adapt constructor if needed)
         Location start = new Location("StartRoom", "First room");
 
-        // 2) Create a concrete hero model
-        HeroesModel hero = new AssassinModel("Ezio", "Test assassin", start);
+        Assassins assassinDomain = new Assassins("Ezio", "Test assassin", start);
 
-        // 3) Create the view and bind
+        HeroesModel hero = new AssassinsModel(assassinDomain);
+
         HeroView heroView = new HeroView();
-        heroView.bind(hero);
+        HeroController heroController = new HeroController(hero, heroView);
 
-        // 4) Buttons to simulate gameplay changes
         Button dmg = new Button("Take 15 dmg");
-        dmg.setOnAction(e -> {
-            hero.takeDamage(15);   // must exist in CombatantModel (recommended)
-        });
+        dmg.setOnAction(e -> hero.takeDamage(15));
 
         Button heal = new Button("Heal 10");
-        heal.setOnAction(e -> hero.heal(10)); // must exist in HeroesModel (or add it)
+        heal.setOnAction(e -> hero.heal(10));
 
         Button xp = new Button("Gain 40 XP");
         xp.setOnAction(e -> hero.gainXP(40));

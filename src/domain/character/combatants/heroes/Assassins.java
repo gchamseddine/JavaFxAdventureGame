@@ -76,7 +76,7 @@ public class Assassins extends Heroes {
         specialReady = true;
     }
     // Attaque spéciale Backstab
-    private void useBackstab(Combatants target) {
+    public void useBackstab(Combatants target) {
         int damage = (getTotalAttack() + 10) * 2;
         System.out.println(" mort  " + getName() + " surgit derrière sa cible et exécute un BACKSTAB mortel !");
         dealDamage(target, damage);
