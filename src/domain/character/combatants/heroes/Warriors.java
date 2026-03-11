@@ -6,7 +6,6 @@ public class Warriors extends Heroes {
 
     public static final String RESOURCE_NAME = "Stamina";
     public static final int DEFAULT_STAMINA = 100;
-    private boolean specialReady = false;
     
     public Warriors(String name, String description, Location startingRoom) {
         super(name, description, startingRoom,
@@ -17,9 +16,9 @@ public class Warriors extends Heroes {
     @Override
     public void attack(Combatants target) {
         // Si une attaque spéciale a été préparée, on l’utilise
-        if (specialReady) {
+        if (isSpecialReady()) {
             useRageStrike(target);
-            specialReady = false;
+            setSpecialReady(false);
             return;
         }
 
@@ -77,7 +76,7 @@ public class Warriors extends Heroes {
         }
 
         System.out.println(getName() + " pousse un cri de guerre furieux... sa prochaine attaque sera surpuissante !");
-        specialReady = true;
+        setSpecialReady(true);
     }
     
     private void useRageStrike(Combatants target) {

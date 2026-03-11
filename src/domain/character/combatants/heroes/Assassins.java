@@ -6,7 +6,6 @@ public class Assassins extends Heroes {
 
     public static final String RESOURCE_NAME = "Energy";
     public static final int DEFAULT_ENERGY = 80;
-    private boolean specialReady = false;
     
     public Assassins(String name, String description, Location startingRoom) {
         super(name, description, startingRoom,
@@ -73,7 +72,7 @@ public class Assassins extends Heroes {
         }
 
         System.out.println(getName() + " se fond dans les ombres le prochain coup sera dévastateur !");
-        specialReady = true;
+        setSpecialReady(true);
     }
     // Attaque spéciale Backstab
     public void useBackstab(Combatants target) {

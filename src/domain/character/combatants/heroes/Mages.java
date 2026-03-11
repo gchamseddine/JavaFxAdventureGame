@@ -16,9 +16,9 @@ public class Mages extends Heroes {
 
     @Override
     public void attack(Combatants target) {
-        if (specialReady) {
+        if (isSpecialReady()) {
             useArcaneBurst(target);
-            specialReady = false;
+            setSpecialReady(false);
             return;
         }
 
@@ -70,7 +70,7 @@ public class Mages extends Heroes {
         }
 
         System.out.println(getName() + " ferme les yeux et concentre son énergie... une puissance mystique se rassemble !");
-        specialReady = true;
+        setSpecialReady(true);
     }
     
     private void useArcaneBurst(Combatants target) {
