@@ -4,6 +4,17 @@ import domain.location.Location;
 import domain.character.combatants.heroes.Assassins;
 import domain.character.combatants.monsters.Trolls;
 
+import domain.items.food.Apple;
+import domain.items.food.CookedMeat;
+import domain.items.food.HealingPotion; 
+import adventureui.items.foodMVC.foodModel.AppleModel;
+import adventureui.items.foodMVC.foodModel.CookedMeatModel;
+import adventureui.items.foodMVC.foodModel.HealingPotionModel;
+import domain.items.food.CookedMeat;
+import domain.items.food.HealingPotion;
+import adventureui.items.foodMVC.foodView.FoodView; 
+import adventureui.items.foodMVC.foodController.FoodController;
+
 import adventureui.combatantsmvc.heroesmvc.assassins.AssassinsModel;
 import adventureui.combatantsmvc.heroesmvc.heroescontroller.HeroController;
 import adventureui.combatantsmvc.heroesmvc.heroesmodel.HeroesModel;
@@ -43,6 +54,27 @@ public class MainApp extends Application {
         MonsterView monsterView = new MonsterView();
         new MonsterController(monster, monsterView);
 
+        // ----- FOOD (APPLE) ----- 
+        Apple appleDomain = new Apple(); 
+        AppleModel appleModel = new AppleModel(appleDomain);
+
+        FoodView appleView = new FoodView(); 
+        new FoodController(appleModel, appleView);
+
+        // ----- FOOD (MEAT) -----
+        CookedMeat meatDomain = new CookedMeat();
+        CookedMeatModel meatModel = new CookedMeatModel(meatDomain);
+
+        FoodView meatView = new FoodView();
+        new FoodController(meatModel, meatView);
+
+        // ----- FOOD (POTION) -----
+        HealingPotion potionDomain = new HealingPotion();
+        HealingPotionModel potionModel = new HealingPotionModel(potionDomain);
+
+        FoodView potionView = new FoodView();
+        new FoodController(potionModel, potionView);
+
         // ----- HERO TEST BUTTONS -----
         Button dmgHero = new Button("Hero takes 15 dmg");
         dmgHero.setOnAction(e -> hero.takeDamage(15));
@@ -55,6 +87,28 @@ public class MainApp extends Application {
 
         Button regenHero = new Button("Hero regen resource");
         regenHero.setOnAction(e -> hero.regenerateResource());
+
+        Button useApple = new Button("Use Apple");
+        useApple.setOnAction(e -> {
+            appleModel.use(assassinDomain);
+            hero.syncFromDomain();
+            hero.syncHeroProps();
+        });
+
+        Button useMeat = new Button("Use Meat");
+        useMeat.setOnAction(e -> {
+            meatModel.use(assassinDomain);
+            hero.syncFromDomain();
+            hero.syncHeroProps();
+        });
+
+        Button usePotion = new Button("Use Potion");
+        usePotion.setOnAction(e -> {
+            potionModel.use(assassinDomain);
+            hero.syncFromDomain();
+            hero.syncHeroProps();
+        });
+        
 
         HBox heroControls = new HBox(10, dmgHero, healHero, xpHero, regenHero);
 
@@ -72,8 +126,11 @@ public class MainApp extends Application {
 
         // ----- LAYOUT -----
         HBox panels = new HBox(30, heroView, monsterView);
+        
+        HBox itemsPanel = new HBox(20, appleView, meatView, potionView);
+        HBox itemControls = new HBox(125, useApple, useMeat, usePotion);
 
-        VBox root = new VBox(15, panels, heroControls, fightControls);
+        VBox root = new VBox(15, panels, heroControls, fightControls, itemsPanel, itemControls);
         root.setPadding(new Insets(15));
 
         stage.setScene(new Scene(root, 1000, 520));
