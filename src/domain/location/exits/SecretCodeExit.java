@@ -1,9 +1,12 @@
 package domain.location.exits;
-import domain.location.Location;
 
+import domain.location.Location;
 import domain.location.Direction;
 import java.util.Scanner;
+
+
 public class SecretCodeExit extends Exit{
+
 	private final int SECRETCODE ;
 
 	public SecretCodeExit(Direction newExit ,Location dest, int code) {
@@ -45,12 +48,15 @@ public class SecretCodeExit extends Exit{
 		return res;
 	}
 
-	
 	 public boolean checkCode(int code) {
 	        return this.SECRETCODE == code;
 	    }
-
 	 public int getSECRETCODE() {
 	        return this.SECRETCODE;
 	    }
+
+	@Override
+	public boolean needsCode() {
+		return this.getIsLocked();
+	}
 }

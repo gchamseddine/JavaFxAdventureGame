@@ -1,0 +1,47 @@
+package gamemapMVC.view;
+
+import mvc.View;
+import gamemapMVC.model.GameMapModel;
+import locationMVC.view.LocationView;
+
+import javafx.geometry.Insets;
+import javafx.scene.control.Label;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.VBox;
+
+public class GameMapView extends BorderPane implements View {
+
+    private final Label mapName;
+    private final Label locationDesc;
+
+    public GameMapView() {
+        mapName = new Label();
+        mapName.setStyle("-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #ffffff;");
+
+        locationDesc = new Label();
+        locationDesc.setStyle("-fx-font-size: 12; -fx-text-fill: #aaaaaa;");
+
+        VBox header = new VBox(4, mapName, locationDesc);
+        header.setPadding(new Insets(10));
+        header.setStyle("-fx-background-color: #0f0f23;");
+
+        this.setTop(header);
+    }
+
+    @Override public void show() { this.setVisible(true); }
+    @Override public void hide() { this.setVisible(false); }
+
+    // --- Le controller applique le thème de la map ---
+    public void applyTheme(GameMapModel model) {
+        this.setStyle("-fx-background-color: " + model.getBackgroundColor() + ";");
+    }
+
+    public void update(GameMapModel model, String currentLocationDesc) {
+        mapName.setText(model.getNameOfMap());
+        locationDesc.setText(currentLocationDesc);
+    }
+
+    public void setLocationView(LocationView locationView) {
+        this.setCenter(locationView);
+    }
+}

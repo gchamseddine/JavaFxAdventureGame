@@ -42,4 +42,7 @@ public abstract class Exit {
 	
 	public abstract boolean open();
 	public abstract boolean unlock();
+	public boolean needsCode() {
+		return false;
+	}
 }

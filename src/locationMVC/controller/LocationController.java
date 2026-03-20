@@ -1,0 +1,31 @@
+package locationMVC.controller;
+
+import mvc.Controller;
+import locationMVC.model.LocationModel;
+import locationMVC.view.LocationView;
+import domain.location.Location;
+
+public class LocationController extends Controller {
+
+    public LocationController(Location location) {
+        this(new LocationModel(location), new LocationView());
+    }
+
+    public LocationController(LocationModel model, LocationView view) {
+        super(model, view);
+    }
+
+    public void start() {
+        ((LocationModel) model).run();
+        ((LocationView) view).update((LocationModel) model);
+        view.show();
+    }
+
+    // --- Le controller applique le thème à la vue ---
+    public void applyTheme(String backgroundColor, String borderColor, String emptyCellColor) {
+        ((LocationView) view).applyTheme(backgroundColor, borderColor, emptyCellColor);
+    }
+
+    public LocationView  getLocationView()  { return (LocationView)  view; }
+    public LocationModel getLocationModel() { return (LocationModel) model; }
+}
