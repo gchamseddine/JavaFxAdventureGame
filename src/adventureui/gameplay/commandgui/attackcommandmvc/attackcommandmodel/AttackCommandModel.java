@@ -14,20 +14,20 @@ public class AttackCommandModel implements MyCommand {
     private boolean heroDead = false;
     private boolean monsterDead = false;
 
-    // to show the xp gained in the ui keep track of the xp gained 
+    // to show the xp gained in the ui keep track of the xp gained
     private int xpGained = 0;
 
-    //Callbacks (déclenchés à la fin)
+    // Callbacks (déclenchés à la fin)
     private Runnable onHeroDead = () -> {};
     private Runnable onMonsterDead = () -> {};
-    private Runnable onDragonSlain = () -> {};
+    // private Runnable onDragonSlain = () -> {};
 
     public AttackCommandModel(HeroesModel hero, MonstersModel target) {
         this.hero = hero;
         this.target = target;
     }
 
-    //setters callbacks
+    // setters callbacks
     public void setOnHeroDead(Runnable r) {
         if (r == null) {
             this.onHeroDead = () -> {};
@@ -44,22 +44,24 @@ public class AttackCommandModel implements MyCommand {
         }
     }
 
-    public void setOnDragonSlain(Runnable r) { 
+    /*
+    public void setOnDragonSlain(Runnable r) {
         if (r == null) {
             this.onDragonSlain = () -> {};
-        }else {
+        } else {
             this.onDragonSlain = r;
         }
     }
+    */
 
-    //getters 
-    public boolean isFightStarted() { return fightStarted; } 
+    // getters
+    public boolean isFightStarted() { return fightStarted; }
     public boolean isTargetInvalid() { return targetInvalid; }
     public boolean isHeroDead() { return heroDead; }
     public boolean isMonsterDead() { return monsterDead; }
     public int getXpGained() { return xpGained; }
 
-    //parceque on appele l instance attack plusieurs fois 2 combats par exemples 
+    // parceque on appele l instance attack plusieurs fois 2 combats par exemples
     public void reset() {
         fightStarted = false;
         targetInvalid = false;
@@ -71,11 +73,14 @@ public class AttackCommandModel implements MyCommand {
     @Override
     public void run() {
 
+        reset();
+
         // Validate
         if (hero == null || target == null) {
             targetInvalid = true;
             return;
         }
+
         if (!hero.isAlive() || !target.isAlive()) {
             targetInvalid = true;
             return;
@@ -83,19 +88,28 @@ public class AttackCommandModel implements MyCommand {
 
         fightStarted = true;
 
-        //Combat tour par tour 
+        // Combat tour par tour
         while (hero.isAlive() && target.isAlive()) {
 
-            // PHASE 1 : Preparation des actionsspeciale
-            if (!hero.isSpecialReady()) hero.specialAction();
-            if (!target.isSpecialReady()) target.specialAction();
+            // PHASE 1 : Preparation des actions speciale
+            if (!hero.isSpecialReady()) {
+                hero.specialAction();
+            }
 
-            // PHASE 2 on attaccke
+            if (!target.isSpecialReady()) {
+                target.specialAction();
+            }
+
+            // PHASE 2 on attaque
             hero.attack(target);
-            if (!target.isAlive()) break;
+            if (!target.isAlive()) {
+                break;
+            }
 
             target.attack(hero);
-            if (!hero.isAlive()) break;
+            if (!hero.isAlive()) {
+                break;
+            }
 
             // PHASE 3 on regenere de ressource
             hero.regenerateResource();
@@ -108,12 +122,12 @@ public class AttackCommandModel implements MyCommand {
 
             monsterDead = true;
 
-            /* for the dragon final boss 
+            /*
             if (target.domainMonster() instanceof Dragon) {
                 onDragonSlain.run();
             }
             */
-
+            //callbacks
             onMonsterDead.run();
 
         } else if (!hero.isAlive()) {

@@ -1,44 +1,31 @@
 package adventureui.gameplay.commandgui.attackcommandmvc.attackcommandview;
 
 import javafx.scene.control.Alert;
-import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
-import javafx.scene.layout.VBox;
 
-public class AttackCommandView extends VBox {
+public class AttackCommandView extends Button {
 
-    private final Button key;
+    public AttackCommandView(String text, boolean enabled) {
+        super(text);
+        setDisable(!enabled);
 
-    public AttackCommandView(String text, boolean enabled, Button button) {
-        this.key = button;
-        this.key.setText(text);
-        this.key.setDisable(!enabled);
-
-        setSpacing(6);
-        getChildren().add(key);
+        setPrefWidth(120);
+        setPrefHeight(40);
     }
-
-    public Button getKey() {
-        return key;
-    }
-
-    // ---------------- Button visibility ----------------
 
     public void hideButton() {
-        key.setManaged(false);
-        key.setVisible(false);
-        key.setDisable(true);
+        setManaged(false);
+        setVisible(false);
+        setDisable(true);
     }
 
     public void showButton() {
-        key.setManaged(true);
-        key.setVisible(true);
-        key.setDisable(false);
+        setManaged(true);
+        setVisible(true);
+        setDisable(false);
     }
 
-    // ---------------- Popups ----------------
-
-    private void popup(AlertType type, String msg) {
+    private void popup(Alert.AlertType type, String msg) {
         Alert a = new Alert(type);
         a.setHeaderText(null);
         a.setContentText(msg);
@@ -46,14 +33,14 @@ public class AttackCommandView extends VBox {
     }
 
     public void displayInvalidTarget() {
-        popup(AlertType.ERROR, "Cible invalide : aucun monstre sélectionné / déjà mort.");
+        popup(Alert.AlertType.ERROR, "Cible invalide : aucun monstre sélectionné / déjà mort.");
     }
 
     public void displayMonsterDefeated(int xp) {
-        popup(AlertType.INFORMATION, "Monstre vaincu ! +" + xp + " XP");
+        popup(Alert.AlertType.INFORMATION, "Monstre vaincu ! +" + xp + " XP");
     }
 
     public void displayHeroDead() {
-        popup(AlertType.ERROR, "Vous êtes mort...");
+        popup(Alert.AlertType.ERROR, "Vous êtes mort...");
     }
 }
