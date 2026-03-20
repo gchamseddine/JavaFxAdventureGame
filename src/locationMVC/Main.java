@@ -7,9 +7,6 @@ import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
-import mapselectorMVC.model.MapSelectorModel;
-import mapselectorMVC.view.MapSelectorView;
-import mapselectorMVC.controller.MapSelectorController;
 
 public class Main extends Application {
 

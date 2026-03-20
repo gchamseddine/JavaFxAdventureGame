@@ -6,7 +6,6 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
-import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
@@ -34,11 +33,7 @@ public class GameView extends HBox implements View {
         );
 
         // --- Panneau droit ---
-        Label placeholder = new Label("Infos joueur\n& commandes\n(à venir)");
-        placeholder.setStyle("-fx-text-fill: #555577; -fx-font-size: 14; -fx-text-alignment: center;");
-        placeholder.setAlignment(Pos.CENTER);
-
-        rightPanel = new VBox(10, backButton, placeholder);
+        rightPanel = new VBox(10, backButton);
         rightPanel.setAlignment(Pos.TOP_LEFT);
         rightPanel.setStyle("-fx-background-color: #0f0f23; -fx-border-color: #4a4a8a; -fx-border-width: 0 0 0 1;");
         rightPanel.setPadding(new Insets(10));
@@ -63,6 +58,12 @@ public class GameView extends HBox implements View {
 
         this.getChildren().clear();
         this.getChildren().addAll(leftPanel, rightPanel);
+    }
+
+    // --- Reçoit un Node générique pour le panneau droit ---
+    public void setRightContent(Node node) {
+        rightPanel.getChildren().clear();
+        rightPanel.getChildren().addAll(backButton, node);
     }
 
     public Button getBackButton()   { return backButton; }
