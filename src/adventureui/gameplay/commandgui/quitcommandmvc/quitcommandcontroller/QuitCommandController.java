@@ -1,0 +1,53 @@
+package adventureui.gameplay.commandgui.quitcommandmvc.quitcommandcontroller;
+
+import adventureui.gameplay.commandgui.quitcommandmvc.quitcommandmodel.QuitCommandModel;
+import adventureui.gameplay.commandgui.quitcommandmvc.quitcommandview.QuitCommandView;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
+import javafx.stage.Stage;
+
+public class QuitCommandController {
+
+    private final QuitCommandModel model;
+    private final QuitCommandView view;
+    private final Stage stage;
+
+    public QuitCommandController(QuitCommandModel model, QuitCommandView view, Stage stage) {
+        this.model = model;
+        this.view = view;
+        this.stage = stage;
+
+        initView();
+    }
+
+    private void initView() {
+        view.setOnAction(e -> onQuitClicked());
+    }
+
+    private void onQuitClicked() {
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.initOwner(stage);
+        alert.setTitle("Quit Game");
+        alert.setHeaderText("You are about to quit the game.");
+        alert.setContentText("Are you sure you want to exit?");
+
+        ButtonType result = alert.showAndWait().orElse(ButtonType.CANCEL);
+
+        if (result == ButtonType.OK) {
+            model.run();
+            quitGame();
+        }
+    }
+
+    private void quitGame() {
+        stage.close();
+    }
+
+    public QuitCommandModel getModel() {
+        return model;
+    }
+
+    public QuitCommandView getView() {
+        return view;
+    }
+}

@@ -13,10 +13,8 @@ public class AttackCommandController {
 
     private final HeroesModel hero;
     private MonstersModel target;
-
     private final AttackCommandView view;
 
-    
     private final BooleanProperty monsterDeadProperty = new SimpleBooleanProperty(false);
     private final BooleanProperty heroDeadProperty = new SimpleBooleanProperty(false);
     private final IntegerProperty xpGainedProperty = new SimpleIntegerProperty(0);
@@ -34,9 +32,17 @@ public class AttackCommandController {
         return view;
     }
 
-    public BooleanProperty monsterDeadProperty() { return monsterDeadProperty; }
-    public BooleanProperty heroDeadProperty() { return heroDeadProperty; }
-    public IntegerProperty xpGainedProperty() { return xpGainedProperty; }
+    public BooleanProperty monsterDeadProperty() {
+        return monsterDeadProperty;
+    }
+
+    public BooleanProperty heroDeadProperty() {
+        return heroDeadProperty;
+    }
+
+    public IntegerProperty xpGainedProperty() {
+        return xpGainedProperty;
+    }
 
     public void setTarget(MonstersModel newTarget) {
         this.target = newTarget;
@@ -47,13 +53,14 @@ public class AttackCommandController {
         monsterDeadProperty.set(false);
         heroDeadProperty.set(false);
         xpGainedProperty.set(0);
-        
-        hideOrShowButton();    
+        hideOrShowButton();
     }
 
-    //appel le show ou le hide de la view
-    public void hideOrShowButton() {
-        // show/hide ONLY the button
+    private void initView() {
+        view.setOnAction(e -> attackAction());
+    }
+
+    private void hideOrShowButton() {
         if (target == null || !hero.isAlive() || !target.isAlive()) {
             view.hideButton();
         } else {
@@ -61,33 +68,30 @@ public class AttackCommandController {
         }
     }
 
-    //declanche le combat
-    private void initView() {
-        view.getKey().setOnAction(e -> attackAction());
-    }
-
     private void attackAction() {
-
         AttackCommandModel model = new AttackCommandModel(hero, target);
         model.run();
 
         if (model.isTargetInvalid()) {
             view.displayInvalidTarget();
+            hideOrShowButton();
             return;
         }
 
         if (model.isMonsterDead()) {
             int xp = model.getXpGained();
-            view.displayMonsterDefeated(xp);
 
             xpGainedProperty.set(xp);
             monsterDeadProperty.set(true);
+
+            view.displayMonsterDefeated(xp);
+            hideOrShowButton();
             return;
         }
 
         if (model.isHeroDead()) {
-            view.displayHeroDead();
             heroDeadProperty.set(true);
+            view.displayHeroDead();
         }
 
         hideOrShowButton();

@@ -13,6 +13,13 @@ import adventureui.combatantsmvc.monstersmvc.trollsmvc.TrollsModel;
 import adventureui.gameplay.commandgui.attackcommandmvc.attackcommandcontroller.AttackCommandController;
 import adventureui.gameplay.commandgui.attackcommandmvc.attackcommandview.AttackCommandView;
 
+import adventureui.gameplay.commandgui.quitcommandmvc.quitcommandcontroller.QuitCommandController;
+import adventureui.gameplay.commandgui.quitcommandmvc.quitcommandmodel.QuitCommandModel;
+import adventureui.gameplay.commandgui.quitcommandmvc.quitcommandview.QuitCommandView;
+
+import adventureui.gameplay.commandgui.movecommandmvc.movecommandcontroller.MoveCommandController;
+import adventureui.gameplay.commandgui.movecommandmvc.movecommandview.MoveCommandView;
+
 import domain.character.combatants.heroes.Assassins;
 import domain.character.combatants.monsters.Trolls;
 import domain.location.Location;
@@ -43,18 +50,25 @@ public class AttackCommandTestApp extends Application {
         HeroView heroView = new HeroView();
         MonsterView monsterView = new MonsterView();
 
-        // --- Controllers (bind hero/monster UI) ---
+        AttackCommandView attackView = new AttackCommandView("ATTACK", true);
+        QuitCommandView quitView = new QuitCommandView();
+        MoveCommandView moveView = new MoveCommandView();
+
+        // --- Controllers ---
         new HeroController(heroModel, heroView);
         new MonsterController(monsterModel, monsterView);
 
-        // --- Attack command MVC ---
-        AttackCommandView attackView = new AttackCommandView("ATTACK", true, new javafx.scene.control.Button("ATTACK"));
-        AttackCommandController attackController = new AttackCommandController(heroModel, monsterModel, attackView);
+        AttackCommandController attackController =
+                new AttackCommandController(heroModel, monsterModel, attackView);
+
+        QuitCommandModel quitModel = new QuitCommandModel();
+        new QuitCommandController(quitModel, quitView, stage);
+
+        new MoveCommandController(heroModel, moveView);
 
         // --- React to monster death ---
         attackController.monsterDeadProperty().addListener((obs, oldV, dead) -> {
             if (dead) {
-                // For test: hide the monster panel when dead
                 monsterView.setVisible(false);
                 monsterView.setManaged(false);
             }
@@ -64,17 +78,25 @@ public class AttackCommandTestApp extends Application {
         attackController.heroDeadProperty().addListener((obs, oldV, dead) -> {
             if (dead) {
                 stage.setTitle("GAME OVER");
+                attackView.setDisable(true);
+                moveView.setDisable(true);
             }
         });
 
+        // --- Command bar ---
+        HBox commands = new HBox(10, attackView, quitView);
+
         // --- Layout ---
         HBox panels = new HBox(30, heroView, monsterView);
-        VBox root = new VBox(15, panels, attackView);
+        VBox root = new VBox(15, panels, commands, moveView);
         root.setPadding(new Insets(15));
 
-        stage.setScene(new Scene(root, 1000, 520));
-        stage.setTitle("AttackCommand MVC Test");
+        Scene scene = new Scene(root, 1000, 520);
+        stage.setScene(scene);
+        stage.setTitle("Attack + Move + Quit MVC Test");
         stage.show();
+
+        root.requestFocus();
     }
 
     public static void main(String[] args) {
