@@ -4,12 +4,13 @@ import adventureui.combatantsmvc.heroesmvc.heroesmodel.HeroesModel;
 import adventureui.combatantsmvc.heroesmvc.heroesview.XPBarView;
 import javafx.beans.binding.Bindings;
 
-public class XPBarController {
+public class XPBarController extends mvc.Controller {
 
     private final HeroesModel model;
     private final XPBarView view;
 
     public XPBarController(HeroesModel model, XPBarView view) {
+        super(model , view);
         this.model = model;
         this.view = view;
 

@@ -3,7 +3,7 @@ import domain.character.combatants.Combatants;
 import javafx.beans.property.*;
 import javafx.scene.image.Image;
 
-public abstract class CombatantModel{
+public abstract class CombatantModel implements mvc.Model {
 
     protected final Combatants domain;
 
@@ -22,6 +22,10 @@ public abstract class CombatantModel{
         syncFromDomain();
     }
 
+    @Override
+    public void run() {
+        // empty
+    }
 
     public abstract void attack(CombatantModel target);
     public abstract void specialAction();

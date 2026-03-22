@@ -4,7 +4,7 @@ import adventureui.combatantsmvc.heroesmvc.assassins.AssassinsModel;
 import adventureui.combatantsmvc.heroesmvc.heroescontroller.HeroController;
 import adventureui.combatantsmvc.heroesmvc.heroesmodel.HeroesModel;
 import adventureui.combatantsmvc.heroesmvc.heroesview.HeroView;
-
+import adventureui.combatantsmvc.monstersmvc.dragonsmvc.DragonModel;
 import adventureui.combatantsmvc.monstersmvc.monsterscontroller.MonsterController;
 import adventureui.combatantsmvc.monstersmvc.monstersmodel.MonstersModel;
 import adventureui.combatantsmvc.monstersmvc.monstersview.MonsterView;
@@ -17,19 +17,20 @@ import adventureui.gameplay.commandgui.quitcommandmvc.quitcommandcontroller.Quit
 import adventureui.gameplay.commandgui.quitcommandmvc.quitcommandmodel.QuitCommandModel;
 import adventureui.gameplay.commandgui.quitcommandmvc.quitcommandview.QuitCommandView;
 
-import adventureui.gameplay.commandgui.movecommandmvc.movecommandcontroller.MoveCommandController;
-import adventureui.gameplay.commandgui.movecommandmvc.movecommandview.MoveCommandView;
+import adventureui.gameplay.commandgui.takecommandmvc.takecommandcontroller.TakeCommandController;
+import adventureui.gameplay.commandgui.takecommandmvc.takecommandview.TakeCommandView;
 
 import domain.character.combatants.heroes.Assassins;
+import domain.character.combatants.monsters.Dragon;
 import domain.character.combatants.monsters.Trolls;
 import domain.location.Location;
-
 import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import locationMVC.model.LocationModel;
 
 public class AttackCommandTestApp extends Application {
 
@@ -46,13 +47,17 @@ public class AttackCommandTestApp extends Application {
         HeroesModel heroModel = new AssassinsModel(heroDomain);
         MonstersModel monsterModel = new TrollsModel(trollDomain);
 
+        // --- Current location model ---
+        LocationModel locationModel = new LocationModel(start);
+        locationModel.run();
+
         // --- Views ---
         HeroView heroView = new HeroView();
         MonsterView monsterView = new MonsterView();
 
         AttackCommandView attackView = new AttackCommandView("ATTACK", true);
         QuitCommandView quitView = new QuitCommandView();
-        MoveCommandView moveView = new MoveCommandView();
+        TakeCommandView takeView = new TakeCommandView();
 
         // --- Controllers ---
         new HeroController(heroModel, heroView);
@@ -64,13 +69,12 @@ public class AttackCommandTestApp extends Application {
         QuitCommandModel quitModel = new QuitCommandModel();
         new QuitCommandController(quitModel, quitView, stage);
 
-        new MoveCommandController(heroModel, moveView);
+        new TakeCommandController(heroModel, locationModel, takeView);
 
         // --- React to monster death ---
         attackController.monsterDeadProperty().addListener((obs, oldV, dead) -> {
             if (dead) {
-                monsterView.setVisible(false);
-                monsterView.setManaged(false);
+                monsterView.hide();
             }
         });
 
@@ -79,21 +83,21 @@ public class AttackCommandTestApp extends Application {
             if (dead) {
                 stage.setTitle("GAME OVER");
                 attackView.setDisable(true);
-                moveView.setDisable(true);
+                takeView.setDisable(true);
             }
         });
 
         // --- Command bar ---
-        HBox commands = new HBox(10, attackView, quitView);
+        HBox commands = new HBox(10, attackView, takeView, quitView);
 
         // --- Layout ---
         HBox panels = new HBox(30, heroView, monsterView);
-        VBox root = new VBox(15, panels, commands, moveView);
+        VBox root = new VBox(15, panels, commands);
         root.setPadding(new Insets(15));
 
         Scene scene = new Scene(root, 1000, 520);
         stage.setScene(scene);
-        stage.setTitle("Attack + Move + Quit MVC Test");
+        stage.setTitle("Attack + Take + Quit MVC Test");
         stage.show();
 
         root.requestFocus();

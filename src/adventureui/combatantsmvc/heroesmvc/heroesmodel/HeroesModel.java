@@ -33,7 +33,6 @@ public abstract class HeroesModel extends CombatantModel {
     private final StringProperty locationProperty = new SimpleStringProperty("None");
 
 
-
     public HeroesModel(Heroes hero) {
         super(hero);
         this.hero = hero;
@@ -64,7 +63,7 @@ public abstract class HeroesModel extends CombatantModel {
             return false;
         }
 
-        Exit exit = hero.getstartingRoom().getExit(direction.toLowerCase());
+        Exit exit = hero.getstartingRoom().getExit(direction);
         if (exit == null) {
             return false;
         }

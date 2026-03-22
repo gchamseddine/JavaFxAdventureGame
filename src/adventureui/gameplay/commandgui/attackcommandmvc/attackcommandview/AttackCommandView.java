@@ -3,7 +3,7 @@ package adventureui.gameplay.commandgui.attackcommandmvc.attackcommandview;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 
-public class AttackCommandView extends Button {
+public class AttackCommandView extends Button implements mvc.View {
 
     public AttackCommandView(String text, boolean enabled) {
         super(text);
@@ -13,15 +13,17 @@ public class AttackCommandView extends Button {
         setPrefHeight(40);
     }
 
-    public void hideButton() {
-        setManaged(false);
+    @Override
+    public void hide() {
         setVisible(false);
+        setManaged(false);
         setDisable(true);
     }
 
-    public void showButton() {
-        setManaged(true);
+    @Override
+    public void show() {
         setVisible(true);
+        setManaged(true);
         setDisable(false);
     }
 

@@ -1,47 +1,28 @@
 package adventureui.combatantsmvc.heroesmvc.heroesview;
 
-import adventureui.combatantsmvc.combatantsview.BaseAttackView;
-import adventureui.combatantsmvc.combatantsview.HealthBarView;
-import adventureui.combatantsmvc.combatantsview.CombatantImageView;
-import adventureui.combatantsmvc.combatantsview.NameView;
-import adventureui.combatantsmvc.heroesmvc.heroesview.TotalAttackView;
-import javafx.scene.layout.VBox;
+import adventureui.combatantsmvc.combatantsview.CombatantView;
 
-public class HeroView extends VBox {
+public class HeroView extends CombatantView {
 
-    private final CombatantImageView imageView = new CombatantImageView();
-    private final NameView nameView = new NameView();
-    private final HealthBarView healthBar = new HealthBarView();
-    private final ResourceBarView resourceBar = new ResourceBarView();
-    private final XPBarView xpBar = new XPBarView();
-    private final BaseAttackView attackView = new BaseAttackView();
-    private final LocationView locationView = new LocationView();
-    private final TotalAttackView totalAttackView = new TotalAttackView();
+    private final ResourceBarView resourceBar;
+    private final XPBarView xpBar;
+    private final TotalAttackView totalAttackView;
+    private final LocationView locationView;
 
     public HeroView() {
-        setSpacing(10);
+        super();
+
+        this.resourceBar = new ResourceBarView();
+        this.xpBar = new XPBarView();
+        this.totalAttackView = new TotalAttackView();
+        this.locationView = new LocationView();
+
         getChildren().addAll(
-                imageView,
-                nameView,
-                healthBar,
-                resourceBar,
-                xpBar,
-                attackView,
-                totalAttackView,
-                locationView
+            resourceBar,
+            xpBar,
+            totalAttackView,
+            locationView
         );
-    }
-
-    public CombatantImageView getImageView() {
-        return imageView;
-    }
-
-    public NameView getNameView() {
-        return nameView;
-    }
-
-    public HealthBarView getHealthBar() {
-        return healthBar;
     }
 
     public ResourceBarView getResourceBar() {
@@ -52,12 +33,8 @@ public class HeroView extends VBox {
         return xpBar;
     }
 
-    public BaseAttackView getAttackView() {
-        return attackView;
-    }
-
     public TotalAttackView getTotalAttackView() {
-    return totalAttackView;
+        return totalAttackView;
     }
 
     public LocationView getLocationView() {

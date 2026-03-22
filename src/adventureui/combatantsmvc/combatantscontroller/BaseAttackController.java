@@ -4,12 +4,13 @@ import adventureui.combatantsmvc.combatantsmodel.CombatantModel;
 import adventureui.combatantsmvc.combatantsview.BaseAttackView;
 import javafx.beans.binding.Bindings;
 
-public class BaseAttackController {
+public class BaseAttackController extends mvc.Controller{
 
     private final CombatantModel model;
     private final BaseAttackView view;
 
     public BaseAttackController(CombatantModel model, BaseAttackView view) {
+        super(model , view);
         this.model = model;
         this.view = view;
 

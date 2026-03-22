@@ -1,35 +1,19 @@
 package adventureui.combatantsmvc.monstersmvc.monstersview;
 
-import adventureui.combatantsmvc.combatantsview.BaseAttackView;
-import adventureui.combatantsmvc.combatantsview.CombatantImageView;
-import adventureui.combatantsmvc.combatantsview.HealthBarView;
-import adventureui.combatantsmvc.combatantsview.NameView;
-import javafx.scene.layout.VBox;
+import adventureui.combatantsmvc.combatantsview.CombatantView;
 
-public class MonsterView extends VBox {
+public class MonsterView extends CombatantView {
 
-    private final CombatantImageView imageView = new CombatantImageView();
-    private final NameView nameView = new NameView();
-    private final HealthBarView healthBarView = new HealthBarView();
-    private final BaseAttackView attackView = new BaseAttackView();
-
-    private final MonsterXPRewardView xpRewardView = new MonsterXPRewardView();
+    private final MonsterXPRewardView xpRewardView;
 
     public MonsterView() {
-        setSpacing(10);
-        getChildren().addAll(
-                imageView,
-                nameView,
-                healthBarView,
-                attackView,
-                xpRewardView
-        );
+        super();
+
+        this.xpRewardView = new MonsterXPRewardView();
+        getChildren().add(xpRewardView);
     }
 
-    public CombatantImageView getImageView() { return imageView; }
-    public NameView getNameView() { return nameView; }
-    public HealthBarView getHealthBarView() { return healthBarView; }
-    public BaseAttackView getAttackView() { return attackView; }
-
-    public MonsterXPRewardView getXpRewardView() { return xpRewardView; }
+    public MonsterXPRewardView getXpRewardView() {
+        return xpRewardView;
+    }
 }

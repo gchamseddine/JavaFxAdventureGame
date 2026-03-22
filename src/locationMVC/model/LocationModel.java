@@ -20,6 +20,10 @@ public class LocationModel implements Model {
     public static final int GRID_SIZE = 9;
     private final Object[][] grid = new Object[GRID_SIZE][GRID_SIZE];
 
+    // --- Position du joueur dans la grille ---
+    private int playerRow = GRID_SIZE / 2;
+    private int playerCol = GRID_SIZE / 2;
+
     public LocationModel(Location location) {
         this.location = location;
     }
@@ -73,6 +77,30 @@ public class LocationModel implements Model {
         return grid[row][col];
     }
 
+    // ---------- take items  command with the player is on the same grid positon as the item then he can take the item
+    public Item getItemUnderPlayer() {
+        Object content = grid[playerRow][playerCol];
+
+        if (content instanceof Item item) {
+            return item;
+        } else {
+            return null;
+        }
+    }
+
+    public boolean removeItemUnderPlayer() {
+        Object content = grid[playerRow][playerCol];
+
+        if (content instanceof Item item) {
+            location.getObjects().remove(item);
+            grid[playerRow][playerCol] = null;
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+
     // --- Délègue à Location ---
     public String getName()              { return location.getName(); }
     public String getDesc()              { return location.getDesc(); }
@@ -82,4 +110,6 @@ public class LocationModel implements Model {
     public List<Monsters> getMonsters()  { return location.getMonsters(); }
     public List<Creatures> getNPCs()     { return location.getNPCs(); }
     public Location getLocation()        { return location; }
+    public int getPlayerRow()            {return playerRow;}
+    public int getPlayerCol()            {return playerCol;}
 }

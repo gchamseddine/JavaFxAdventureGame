@@ -1,0 +1,48 @@
+package adventureui.gameplay.commandgui.takecommandmvc.takecommandcontroller;
+
+import adventureui.combatantsmvc.heroesmvc.heroesmodel.HeroesModel;
+import adventureui.gameplay.commandgui.takecommandmvc.takecommandmodel.TakeCommandModel;
+import adventureui.gameplay.commandgui.takecommandmvc.takecommandview.TakeCommandView;
+import locationMVC.model.LocationModel;
+
+public class TakeCommandController extends mvc.Controller {
+
+    private final TakeCommandModel model;
+    private final TakeCommandView view;
+
+    public TakeCommandController(HeroesModel hero, LocationModel locationModel, TakeCommandView view) {
+        super(new TakeCommandModel(hero, locationModel), view);
+
+        this.model = (TakeCommandModel) super.getModel();
+        this.view = view;
+
+        initView();
+    }
+
+    private void initView() {
+        view.setOnAction(e -> takeAction());
+    }
+
+    private void takeAction() {
+        model.run();
+
+        if (model.isNoItemHere()) {
+            view.displayNoItemHere();
+            return;
+        }
+
+        if (model.isTakeSucceeded()) {
+            view.displayTakeSuccess(model.getTakenItem().getName());
+        }
+    }
+
+    @Override
+    public TakeCommandModel getModel() {
+        return model;
+    }
+
+    @Override
+    public TakeCommandView getView() {
+        return view;
+    }
+}

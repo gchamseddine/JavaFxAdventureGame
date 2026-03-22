@@ -4,12 +4,13 @@ import adventureui.combatantsmvc.heroesmvc.heroesmodel.HeroesModel;
 import adventureui.combatantsmvc.heroesmvc.heroesview.ResourceBarView;
 import javafx.beans.binding.Bindings;
 
-public class ResourceBarController {
+public class ResourceBarController extends mvc.Controller {
 
     private final HeroesModel model;
     private final ResourceBarView view;
 
     public ResourceBarController(HeroesModel model, ResourceBarView view) {
+        super(model , view);
         this.model = model;
         this.view = view;
 

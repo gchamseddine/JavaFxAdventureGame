@@ -9,7 +9,7 @@ import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 
-public class AttackCommandController {
+public class AttackCommandController extends mvc.Controller {
 
     private final HeroesModel hero;
     private MonstersModel target;
@@ -20,6 +20,8 @@ public class AttackCommandController {
     private final IntegerProperty xpGainedProperty = new SimpleIntegerProperty(0);
 
     public AttackCommandController(HeroesModel hero, MonstersModel target, AttackCommandView view) {
+        super(new AttackCommandModel(hero, target), view);
+
         this.hero = hero;
         this.target = target;
         this.view = view;
@@ -28,6 +30,7 @@ public class AttackCommandController {
         reset();
     }
 
+    @Override
     public AttackCommandView getView() {
         return view;
     }
@@ -62,9 +65,9 @@ public class AttackCommandController {
 
     private void hideOrShowButton() {
         if (target == null || !hero.isAlive() || !target.isAlive()) {
-            view.hideButton();
+            view.hide();
         } else {
-            view.showButton();
+            view.show();
         }
     }
 

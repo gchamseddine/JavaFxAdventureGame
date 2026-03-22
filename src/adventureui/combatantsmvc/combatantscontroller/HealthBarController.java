@@ -4,12 +4,13 @@ import adventureui.combatantsmvc.combatantsmodel.CombatantModel;
 import adventureui.combatantsmvc.combatantsview.HealthBarView;
 import javafx.beans.binding.Bindings;
 
-public class HealthBarController {
+public class HealthBarController extends mvc.Controller{
 
     private final CombatantModel model;
     private final HealthBarView view;
 
     public HealthBarController(CombatantModel model, HealthBarView view) {
+        super(model , view);
         this.model = model;
         this.view = view;
 

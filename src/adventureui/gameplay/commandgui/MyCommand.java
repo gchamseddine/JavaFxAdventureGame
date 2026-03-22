@@ -1,5 +1,4 @@
 package adventureui.gameplay.commandgui;
 
-public interface MyCommand {
-    void run();
+public interface MyCommand extends mvc.Model {
 }

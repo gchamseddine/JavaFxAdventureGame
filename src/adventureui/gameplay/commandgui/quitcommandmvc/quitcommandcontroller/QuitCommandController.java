@@ -6,13 +6,15 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.stage.Stage;
 
-public class QuitCommandController {
+public class QuitCommandController extends mvc.Controller {
 
     private final QuitCommandModel model;
     private final QuitCommandView view;
     private final Stage stage;
 
     public QuitCommandController(QuitCommandModel model, QuitCommandView view, Stage stage) {
+        super(model , view);
+
         this.model = model;
         this.view = view;
         this.stage = stage;
@@ -43,10 +45,12 @@ public class QuitCommandController {
         stage.close();
     }
 
+    @Override
     public QuitCommandModel getModel() {
         return model;
     }
-
+    
+    @Override
     public QuitCommandView getView() {
         return view;
     }
