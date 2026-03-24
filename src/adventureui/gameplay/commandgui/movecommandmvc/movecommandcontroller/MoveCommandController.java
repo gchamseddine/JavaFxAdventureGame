@@ -3,35 +3,98 @@ package adventureui.gameplay.commandgui.movecommandmvc.movecommandcontroller;
 import adventureui.combatantsmvc.heroesmvc.heroesmodel.HeroesModel;
 import adventureui.gameplay.commandgui.movecommandmvc.movecommandmodel.MoveCommandModel;
 import adventureui.gameplay.commandgui.movecommandmvc.movecommandview.MoveCommandView;
+import locationMVC.model.LocationModel;
 
-public class MoveCommandController {
+public class MoveCommandController extends mvc.Controller {
 
     private final HeroesModel hero;
     private final MoveCommandView view;
-    private final MoveCommandModel model;
 
-    public MoveCommandController(HeroesModel hero, MoveCommandView view) {
+    public MoveCommandController(HeroesModel hero, LocationModel locationModel, MoveCommandView view) {
+        super(new MoveCommandModel(hero, locationModel), view);
+
         this.hero = hero;
         this.view = view;
-        this.model = new MoveCommandModel(hero, null);
 
         initView();
+        reset();
+    }
+
+    @Override
+    public MoveCommandView getView() {
+        return view;
+    }
+
+    private MoveCommandModel moveModel() {
+        return (MoveCommandModel) getModel();
+    }
+
+    public LocationModel getLocationModel() {
+        return moveModel().getLocationModel();
+    }
+
+    public void reset() {
+        if (!hero.isAlive()) {
+            view.hide();
+        } else {
+            view.show();
+        }
+
+        updateChangeLocationButton();
     }
 
     private void initView() {
-        view.getGoButton().setOnAction(e -> moveAction());
-        view.getDirectionField().setOnAction(e -> moveAction());
+        view.getNorthButton().setOnAction(e -> {
+            moveModel().moveNorth();
+            updateChangeLocationButton();
+        });
+
+        view.getSouthButton().setOnAction(e -> {
+            moveModel().moveSouth();
+            updateChangeLocationButton();
+        });
+
+        view.getWestButton().setOnAction(e -> {
+            moveModel().moveWest();
+            updateChangeLocationButton();
+        });
+
+        view.getEastButton().setOnAction(e -> {
+            moveModel().moveEast();
+            updateChangeLocationButton();
+        });
+
+        view.getNorthWestButton().setOnAction(e -> {
+            moveModel().moveNorthWest();
+            updateChangeLocationButton();
+        });
+
+        view.getNorthEastButton().setOnAction(e -> {
+            moveModel().moveNorthEast();
+            updateChangeLocationButton();
+        });
+
+        view.getSouthWestButton().setOnAction(e -> {
+            moveModel().moveSouthWest();
+            updateChangeLocationButton();
+        });
+
+        view.getSouthEastButton().setOnAction(e -> {
+            moveModel().moveSouthEast();
+            updateChangeLocationButton();
+        });
+
+        view.getChangeLocationButton().setOnAction(e -> {
+            moveModel().changeLocation();
+            reset();
+        });
     }
 
-    private void moveAction() {
-        model.setDirection(view.getEnteredDirection());
-        model.run();
-
-        if (model.isMoveSucceeded()) {
-            view.displayMoveSuccess(hero.locationProperty().get());
-            view.clearInput();
+    private void updateChangeLocationButton() {
+        if (moveModel().isNearExit()) {
+            view.showChangeLocationButton();
         } else {
-            view.displayInvalidDirection();
+            view.hideChangeLocationButton();
         }
     }
 }

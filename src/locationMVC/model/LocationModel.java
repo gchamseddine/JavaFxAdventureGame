@@ -77,6 +77,8 @@ public class LocationModel implements Model {
         return grid[row][col];
     }
 
+    //-------------------------------------command take item ------------------------------------------------------------
+
     // ---------- take items  command with the player is on the same grid positon as the item then he can take the item
     public Item getItemUnderPlayer() {
         Object content = grid[playerRow][playerCol];
@@ -100,6 +102,93 @@ public class LocationModel implements Model {
         }
     }
 
+//-----------------------------------command move hero inside the grid inside the location----------------------------------------------------------
+
+
+    public boolean movePlayer(int dRow, int dCol) {
+        // oblige le hero de bouger dans une zone carre de perimetre 1 block autour de lui 
+        if (dRow < -1 || dRow > 1 || dCol < -1 || dCol > 1) {
+            return false;
+        }
+
+        // test pour verifier que le hero a bien bouger
+        if (dRow == 0 && dCol == 0) {
+            return false;
+        }
+
+        int newRow = playerRow + dRow;
+        int newCol = playerCol + dCol;
+
+        // test pour verifier qu on est bien dans la grid on depasse pas
+        if (newRow < 0 || newRow >= GRID_SIZE || newCol < 0 || newCol >= GRID_SIZE) {
+            return false;
+        }
+
+        playerRow = newRow;
+        playerCol = newCol;
+        return true;
+    }
+
+    //bouger un carreau vers le nord 
+    public boolean moveNorth() {
+        return movePlayer(-1, 0);
+    }
+
+    //bouger un carreau vers le sud
+    public boolean moveSouth() {
+        return movePlayer(1, 0);
+    }
+
+    //bouger un carreau vers le ouest 
+    public boolean moveWest() {
+        return movePlayer(0, -1);
+    }
+
+    //bouger un carreau vers le est
+    public boolean moveEast() {
+        return movePlayer(0, 1);
+    }
+
+    //bouger en haut et a gauche de l hero verticalement
+    public boolean moveNorthWest() {
+    return movePlayer(-1, -1);
+    }
+
+    //bouger en haut et a droite de l hero verticalement
+    public boolean moveNorthEast() {
+        return movePlayer(-1, 1);
+    }
+
+    //bouger en bas et a gauche de l hero verticalement
+    public boolean moveSouthWest() {
+        return movePlayer(1, -1);
+    }
+
+    //bouger en bas et a droite de l hero verticalement
+    public boolean moveSouthEast() {
+        return movePlayer(1, 1);
+    }
+
+    //fonction pour afficher les exits autour du hero
+    public Exit getNearbyExit() {
+        //matrice pour verifier que le exit est dans un carree de perimetre 1 block autour du hero
+        for (int r = playerRow - 1; r <= playerRow + 1; r++) {
+            for (int c = playerCol - 1; c <= playerCol + 1; c++) {
+
+                // stay inside grid
+                if (r < 0 || r >= GRID_SIZE || c < 0 || c >= GRID_SIZE) {
+                    continue;
+                }
+
+                Object content = grid[r][c];
+                if (content instanceof Exit exit) {
+                    return exit;
+                }
+            }
+        }
+
+        return null;
+    }
 
     // --- Délègue à Location ---
     public String getName()              { return location.getName(); }

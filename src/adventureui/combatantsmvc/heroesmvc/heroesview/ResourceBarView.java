@@ -4,34 +4,34 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
 import javafx.scene.layout.VBox;
 
-public class ResourceBarView extends VBox implements mvc.View{
+public class ResourceBarView extends VBox implements mvc.View {
 
-    private final Label text = new Label();
+    private final Label textLabel = new Label();
     private final ProgressBar bar = new ProgressBar();
 
     public ResourceBarView() {
-        setSpacing(3);
-        bar.setPrefWidth(200);
-        getChildren().addAll(text, bar);
+        getChildren().addAll(textLabel, bar);
     }
 
     public Label getTextLabel() {
-        return text;
+        return textLabel;
     }
 
     public ProgressBar getBar() {
         return bar;
     }
 
-  @Override
+    @Override
     public void hide() {
         setVisible(false);
         setManaged(false);
+        setDisable(true);
     }
 
     @Override
     public void show() {
         setVisible(true);
         setManaged(true);
+        setDisable(false);
     }
 }

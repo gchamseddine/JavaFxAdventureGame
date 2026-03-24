@@ -10,11 +10,16 @@ public class ResourceBarController extends mvc.Controller {
     private final ResourceBarView view;
 
     public ResourceBarController(HeroesModel model, ResourceBarView view) {
-        super(model , view);
+        super(model, view);
         this.model = model;
         this.view = view;
 
         bind();
+    }
+
+    @Override
+    public ResourceBarView getView() {
+        return view;
     }
 
     private void bind() {
