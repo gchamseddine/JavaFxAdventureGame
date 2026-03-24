@@ -3,7 +3,7 @@ package adventureui.items.itemController;
 import adventureui.items.itemModel.ItemModel;
 import adventureui.items.itemView.ItemView;
 
-public class ItemController {
+public class ItemController extends mvc.Controller {
     private final ItemModel model;
     private final ItemView view;
 
@@ -12,19 +12,27 @@ public class ItemController {
     private final ItemImageController imageController;
 
     public ItemController(ItemModel model, ItemView view) {
+        super(model, view);
+
         this.model = model;
         this.view = view;
 
         this.nameController = new NameController(model, view.getNameView());
         this.descriptionController = new DescriptionController(model, view.getDescriptionView());
         this.imageController = new ItemImageController(model, view.getImageView());
+
+        subControllers.add(nameController);
+        subControllers.add(descriptionController);
+        subControllers.add(imageController);
     }
 
-    public ItemModel getItemModel() {
+    @Override
+    public ItemModel getModel() {
         return model;
     }
 
-    public ItemView getItemView() {
+    @Override
+    public ItemView getView() {
         return view;
     }
 }

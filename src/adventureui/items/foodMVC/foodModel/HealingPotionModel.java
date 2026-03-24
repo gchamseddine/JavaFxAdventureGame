@@ -20,7 +20,7 @@ public class HealingPotionModel extends FoodModel {
         );
     }
 
-    public HealingPotion domHealingPotion() {
+    public HealingPotion domainHealingPotion() {
         return healingPotion;
     }
 }

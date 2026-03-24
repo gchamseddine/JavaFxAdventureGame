@@ -1,40 +1,23 @@
 package adventureui.items.foodMVC.foodView;
 
-import adventureui.items.itemView.DescriptionView;
-import adventureui.items.itemView.ItemImageView;
-import adventureui.items.itemView.NameView;
-import javafx.scene.layout.VBox;
+import adventureui.items.itemView.ItemView;
 
-public class FoodView extends VBox {
+public class FoodView extends ItemView {
 
-    private final NameView nameView = new NameView();
-    private final DescriptionView descView = new DescriptionView();
-    private final HealView healView = new HealView();
-    private final ItemImageView imageView = new ItemImageView();
+    private final HealView healView;
 
     public FoodView(){
-        setSpacing(5);
+        super();
+
+        this.healView = new HealView();
+
         getChildren().addAll(
-            nameView,
-            imageView,
-            descView,
             healView
         );
-    }
-
-    public NameView getNameView(){
-        return nameView;
-    }
-
-    public DescriptionView getDescriptionView(){
-        return descView;
     }
     
     public HealView getHealView(){
         return healView;
     }
 
-    public ItemImageView getImageView() {
-    return imageView;
-    }
 }

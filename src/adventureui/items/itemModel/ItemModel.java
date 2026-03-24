@@ -5,7 +5,7 @@ import domain.items.Item;
 import javafx.beans.property.*;
 import javafx.scene.image.Image;
 
-public abstract class ItemModel {
+public abstract class ItemModel implements mvc.Model {
 
     protected final Item domain;
 
@@ -16,6 +16,11 @@ public abstract class ItemModel {
     public ItemModel(Item domain) {
         this.domain = domain;
         syncFromDomain();
+    }
+
+    @Override
+    public void run() {
+        // empty
     }
 
     public final void syncFromDomain() {

@@ -4,16 +4,35 @@ import domain.location.Location;
 import domain.character.combatants.heroes.Assassins;
 import domain.character.combatants.monsters.Trolls;
 
-import domain.items.food.Apple;
 import domain.items.food.CookedMeat;
 import domain.items.food.HealingPotion; 
-import adventureui.items.foodMVC.foodModel.AppleModel;
 import adventureui.items.foodMVC.foodModel.CookedMeatModel;
 import adventureui.items.foodMVC.foodModel.HealingPotionModel;
-import domain.items.food.CookedMeat;
-import domain.items.food.HealingPotion;
 import adventureui.items.foodMVC.foodView.FoodView; 
 import adventureui.items.foodMVC.foodController.FoodController;
+
+import domain.items.equipment.LeatherArmor;
+import domain.items.equipment.WoodenShield;
+import adventureui.items.equipmentMVC.equipmentController.EquipmentController;
+import adventureui.items.equipmentMVC.equipmentModel.LeatherArmorModel;
+import adventureui.items.equipmentMVC.equipmentModel.WoodenShieldModel;
+import adventureui.items.equipmentMVC.equipmentView.EquipmentView;
+
+import domain.items.weapons.IronSword;
+import domain.items.weapons.LongBow;
+import adventureui.items.weaponsMVC.weaponsModel.IronSwordModel;
+import adventureui.items.weaponsMVC.weaponsModel.LongBowModel;
+import adventureui.items.weaponsMVC.weaponsView.WeaponsView;
+import adventureui.items.weaponsMVC.weaponsController.WeaponsController;
+
+import domain.items.magic.FireWand;
+import domain.items.magic.HealingWand;
+import domain.items.magic.IceWand;
+import adventureui.items.magicMVC.magicView.MagicView;
+import adventureui.items.magicMVC.magicController.MagicController;
+import adventureui.items.magicMVC.magicModel.FireWandModel;
+import adventureui.items.magicMVC.magicModel.HealingWandModel;
+import adventureui.items.magicMVC.magicModel.IceWandModel;
 
 import adventureui.combatantsmvc.heroesmvc.assassins.AssassinsModel;
 import adventureui.combatantsmvc.heroesmvc.heroescontroller.HeroController;
@@ -54,13 +73,6 @@ public class MainApp extends Application {
         MonsterView monsterView = new MonsterView();
         new MonsterController(monster, monsterView);
 
-        // ----- FOOD (APPLE) ----- 
-        Apple appleDomain = new Apple(); 
-        AppleModel appleModel = new AppleModel(appleDomain);
-
-        FoodView appleView = new FoodView(); 
-        new FoodController(appleModel, appleView);
-
         // ----- FOOD (MEAT) -----
         CookedMeat meatDomain = new CookedMeat();
         CookedMeatModel meatModel = new CookedMeatModel(meatDomain);
@@ -75,6 +87,56 @@ public class MainApp extends Application {
         FoodView potionView = new FoodView();
         new FoodController(potionModel, potionView);
 
+        // ----- EQUIPMENT (ARMOR) -----
+        LeatherArmor armorDomain = new LeatherArmor();
+        LeatherArmorModel armorModel = new LeatherArmorModel(armorDomain);
+
+        EquipmentView armorView = new EquipmentView();
+        new EquipmentController(armorModel, armorView);
+
+
+        // ----- EQUIPMENT (SHIELD) -----
+        WoodenShield shieldDomain = new WoodenShield();
+        WoodenShieldModel shieldModel = new WoodenShieldModel(shieldDomain);
+
+        EquipmentView shieldView = new EquipmentView();
+        new EquipmentController(shieldModel, shieldView);
+
+        // ----- WEAPONS (SWORD) -----
+        IronSword swordDomain = new IronSword();
+        IronSwordModel swordModel = new IronSwordModel(swordDomain);
+
+        WeaponsView swordView = new WeaponsView();
+        new WeaponsController(swordModel, swordView);
+
+        // ----- WEAPONS (BOW) -----
+        LongBow bowDomain = new LongBow();
+        LongBowModel bowModel = new LongBowModel(bowDomain);
+
+        WeaponsView bowView = new WeaponsView();
+        new WeaponsController(bowModel, bowView);
+
+        // ----- MAGIC (HEALING WAND) -----
+        HealingWand healingWandDomain = new HealingWand();
+        HealingWandModel healingWandModel = new HealingWandModel(healingWandDomain);
+
+        MagicView healingWandView = new MagicView();
+        new MagicController(healingWandModel, healingWandView);
+
+        // ----- MAGIC (FIRE WAND) -----
+        FireWand fireWandDomain = new FireWand();
+        FireWandModel fireWandModel = new FireWandModel(fireWandDomain);
+
+        MagicView fireWandView = new MagicView();
+        new MagicController(fireWandModel, fireWandView);
+
+        // ----- MAGIC (ICE WAND) -----
+        IceWand iceWandDomain = new IceWand();
+        IceWandModel iceWandModel = new IceWandModel(iceWandDomain);
+
+        MagicView iceWandView = new MagicView();
+        new MagicController(iceWandModel, iceWandView);
+
         // ----- HERO TEST BUTTONS -----
         Button dmgHero = new Button("Hero takes 15 dmg");
         dmgHero.setOnAction(e -> hero.takeDamage(15));
@@ -88,12 +150,6 @@ public class MainApp extends Application {
         Button regenHero = new Button("Hero regen resource");
         regenHero.setOnAction(e -> hero.regenerateResource());
 
-        Button useApple = new Button("Use Apple");
-        useApple.setOnAction(e -> {
-            appleModel.use(assassinDomain);
-            hero.syncFromDomain();
-            hero.syncHeroProps();
-        });
 
         Button useMeat = new Button("Use Meat");
         useMeat.setOnAction(e -> {
@@ -109,6 +165,54 @@ public class MainApp extends Application {
             hero.syncHeroProps();
         });
         
+        Button equipArmor = new Button("Equip Armor");
+        equipArmor.setOnAction(e -> {
+            armorModel.use(assassinDomain);
+            hero.syncFromDomain();
+            hero.syncHeroProps();
+        });
+
+        Button equipShield = new Button("Equip Shield");
+        equipShield.setOnAction(e -> {
+            shieldModel.use(assassinDomain);
+            hero.syncFromDomain();
+            hero.syncHeroProps();
+        });
+
+        Button equipSword = new Button("Equip Sword");
+        equipSword.setOnAction(e -> {
+            swordModel.use(assassinDomain);
+            hero.syncFromDomain();
+            hero.syncHeroProps();
+        });
+
+        Button equipBow = new Button("Equip Bow");
+        equipBow.setOnAction(e -> {
+            bowModel.use(assassinDomain);
+            hero.syncFromDomain();
+            hero.syncHeroProps();
+        });
+
+        Button useHealingWand = new Button("Use Healing Wand");
+        useHealingWand.setOnAction(e -> {
+            healingWandModel.use(assassinDomain);
+            hero.syncFromDomain();
+            hero.syncHeroProps();
+        });
+
+        Button useFireWand = new Button("Use Fire Wand");
+        useFireWand.setOnAction(e -> {
+            fireWandModel.use(assassinDomain);
+            hero.syncFromDomain();
+            hero.syncHeroProps();
+        });
+
+        Button useIceWand = new Button("Use Ice Wand");
+        useIceWand.setOnAction(e -> {
+            iceWandModel.use(assassinDomain);
+            hero.syncFromDomain();
+            hero.syncHeroProps();
+        });
 
         HBox heroControls = new HBox(10, dmgHero, healHero, xpHero, regenHero);
 
@@ -127,8 +231,14 @@ public class MainApp extends Application {
         // ----- LAYOUT -----
         HBox panels = new HBox(30, heroView, monsterView);
         
-        HBox itemsPanel = new HBox(20, appleView, meatView, potionView);
-        HBox itemControls = new HBox(125, useApple, useMeat, usePotion);
+        HBox itemsPanel = new HBox(20, meatView, potionView, 
+            armorView, shieldView,
+            swordView, bowView,
+            healingWandView, fireWandView, iceWandView);
+        HBox itemControls = new HBox(75, useMeat, usePotion, 
+            equipArmor, equipShield,
+            equipSword, equipBow,
+            useHealingWand, useFireWand, useIceWand);
 
         VBox root = new VBox(15, panels, heroControls, fightControls, itemsPanel, itemControls);
         root.setPadding(new Insets(15));
