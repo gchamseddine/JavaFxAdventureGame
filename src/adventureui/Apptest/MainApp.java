@@ -25,6 +25,11 @@ import adventureui.items.weaponsMVC.weaponsModel.LongBowModel;
 import adventureui.items.weaponsMVC.weaponsView.WeaponsView;
 import adventureui.items.weaponsMVC.weaponsController.WeaponsController;
 
+import domain.items.bag.Bag;
+import adventureui.items.bagMVC.bagModel.BagModel;
+import adventureui.items.bagMVC.bagView.BagView;
+import adventureui.items.bagMVC.bagController.BagController;
+
 import domain.items.magic.FireWand;
 import domain.items.magic.HealingWand;
 import domain.items.magic.IceWand;
@@ -93,28 +98,13 @@ public class MainApp extends Application {
 
         EquipmentView armorView = new EquipmentView();
         new EquipmentController(armorModel, armorView);
-
-
-        // ----- EQUIPMENT (SHIELD) -----
-        WoodenShield shieldDomain = new WoodenShield();
-        WoodenShieldModel shieldModel = new WoodenShieldModel(shieldDomain);
-
-        EquipmentView shieldView = new EquipmentView();
-        new EquipmentController(shieldModel, shieldView);
-
+        
         // ----- WEAPONS (SWORD) -----
         IronSword swordDomain = new IronSword();
         IronSwordModel swordModel = new IronSwordModel(swordDomain);
 
         WeaponsView swordView = new WeaponsView();
         new WeaponsController(swordModel, swordView);
-
-        // ----- WEAPONS (BOW) -----
-        LongBow bowDomain = new LongBow();
-        LongBowModel bowModel = new LongBowModel(bowDomain);
-
-        WeaponsView bowView = new WeaponsView();
-        new WeaponsController(bowModel, bowView);
 
         // ----- MAGIC (HEALING WAND) -----
         HealingWand healingWandDomain = new HealingWand();
@@ -130,12 +120,12 @@ public class MainApp extends Application {
         MagicView fireWandView = new MagicView();
         new MagicController(fireWandModel, fireWandView);
 
-        // ----- MAGIC (ICE WAND) -----
-        IceWand iceWandDomain = new IceWand();
-        IceWandModel iceWandModel = new IceWandModel(iceWandDomain);
+        // ----- BAG -----
+        Bag bagDomain = assassinDomain.getBag();
 
-        MagicView iceWandView = new MagicView();
-        new MagicController(iceWandModel, iceWandView);
+        BagModel bagModel = new BagModel(bagDomain);
+        BagView bagView = new BagView();
+        new BagController(bagModel, bagView);
 
         // ----- HERO TEST BUTTONS -----
         Button dmgHero = new Button("Hero takes 15 dmg");
@@ -172,23 +162,9 @@ public class MainApp extends Application {
             hero.syncHeroProps();
         });
 
-        Button equipShield = new Button("Equip Shield");
-        equipShield.setOnAction(e -> {
-            shieldModel.use(assassinDomain);
-            hero.syncFromDomain();
-            hero.syncHeroProps();
-        });
-
         Button equipSword = new Button("Equip Sword");
         equipSword.setOnAction(e -> {
             swordModel.use(assassinDomain);
-            hero.syncFromDomain();
-            hero.syncHeroProps();
-        });
-
-        Button equipBow = new Button("Equip Bow");
-        equipBow.setOnAction(e -> {
-            bowModel.use(assassinDomain);
             hero.syncFromDomain();
             hero.syncHeroProps();
         });
@@ -207,11 +183,15 @@ public class MainApp extends Application {
             hero.syncHeroProps();
         });
 
-        Button useIceWand = new Button("Use Ice Wand");
-        useIceWand.setOnAction(e -> {
-            iceWandModel.use(assassinDomain);
-            hero.syncFromDomain();
-            hero.syncHeroProps();
+        Button openBag = new Button("Open Bag");
+        openBag.setOnAction(e -> {
+            bagModel.use(assassinDomain);
+            bagModel.syncBagProps();
+        });
+
+        Button addPotionToBag = new Button("Add Potion");
+        addPotionToBag.setOnAction(e -> {
+            bagDomain.addItem(new HealingPotion());
         });
 
         HBox heroControls = new HBox(10, dmgHero, healHero, xpHero, regenHero);
@@ -232,13 +212,15 @@ public class MainApp extends Application {
         HBox panels = new HBox(30, heroView, monsterView);
         
         HBox itemsPanel = new HBox(20, meatView, potionView, 
-            armorView, shieldView,
-            swordView, bowView,
-            healingWandView, fireWandView, iceWandView);
+            armorView,
+            swordView,
+            healingWandView, fireWandView,
+            bagView);
         HBox itemControls = new HBox(75, useMeat, usePotion, 
-            equipArmor, equipShield,
-            equipSword, equipBow,
-            useHealingWand, useFireWand, useIceWand);
+            equipArmor,
+            equipSword,
+            useHealingWand, useFireWand,
+            openBag, addPotionToBag);
 
         VBox root = new VBox(15, panels, heroControls, fightControls, itemsPanel, itemControls);
         root.setPadding(new Insets(15));

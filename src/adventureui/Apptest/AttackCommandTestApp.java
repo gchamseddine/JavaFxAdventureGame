@@ -9,6 +9,9 @@ import adventureui.combatantsmvc.monstersmvc.monsterscontroller.MonsterControlle
 import adventureui.combatantsmvc.monstersmvc.monstersmodel.MonstersModel;
 import adventureui.combatantsmvc.monstersmvc.monstersview.MonsterView;
 import adventureui.combatantsmvc.monstersmvc.trollsmvc.TrollsModel;
+import adventureui.items.bagMVC.bagController.BagController;
+import adventureui.items.bagMVC.bagModel.BagModel;
+import adventureui.items.bagMVC.bagView.BagView;
 
 import adventureui.gameplay.commandgui.attackcommandmvc.attackcommandcontroller.AttackCommandController;
 import adventureui.gameplay.commandgui.attackcommandmvc.attackcommandview.AttackCommandView;
@@ -20,10 +23,18 @@ import adventureui.gameplay.commandgui.quitcommandmvc.quitcommandview.QuitComman
 import adventureui.gameplay.commandgui.takecommandmvc.takecommandcontroller.TakeCommandController;
 import adventureui.gameplay.commandgui.takecommandmvc.takecommandview.TakeCommandView;
 
+import adventureui.gameplay.commandgui.bagcommandMVC.bagcommandController.BagCommandController;
+import adventureui.gameplay.commandgui.bagcommandMVC.bagcommandModel.BagCommandModel;
+import adventureui.gameplay.commandgui.bagcommandMVC.bagcommandView.BagCommandView;
+
 import domain.character.combatants.heroes.Assassins;
 import domain.character.combatants.monsters.Dragon;
 import domain.character.combatants.monsters.Trolls;
 import domain.location.Location;
+import domain.items.bag.Bag;
+import domain.items.food.HealingPotion;
+import domain.items.equipment.LeatherArmor;
+import domain.items.weapons.IronSword;
 import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
@@ -41,6 +52,12 @@ public class AttackCommandTestApp extends Application {
         Location start = new Location("StartRoom", "First room");
 
         Assassins heroDomain = new Assassins("Ezio", "Test assassin", start);
+        Bag bagDomain = heroDomain.getBag();
+        bagDomain.addItem(new HealingPotion());
+        bagDomain.addItem(new LeatherArmor());
+        bagDomain.addItem(new IronSword());
+
+        BagModel bagModel = new BagModel(bagDomain);
         Trolls trollDomain = new Trolls("Grom", "Big troll", start);
 
         // --- Models ---
@@ -58,6 +75,8 @@ public class AttackCommandTestApp extends Application {
         AttackCommandView attackView = new AttackCommandView("ATTACK", true);
         QuitCommandView quitView = new QuitCommandView();
         TakeCommandView takeView = new TakeCommandView();
+        BagCommandView bagView = new BagCommandView();
+
 
         // --- Controllers ---
         new HeroController(heroModel, heroView);
@@ -70,6 +89,9 @@ public class AttackCommandTestApp extends Application {
         new QuitCommandController(quitModel, quitView, stage);
 
         new TakeCommandController(heroModel, locationModel, takeView);
+
+        BagCommandModel bagCommandModel = new BagCommandModel();
+        new BagCommandController(bagCommandModel, bagView, stage, bagModel);
 
         // --- React to monster death ---
         attackController.monsterDeadProperty().addListener((obs, oldV, dead) -> {
@@ -88,7 +110,7 @@ public class AttackCommandTestApp extends Application {
         });
 
         // --- Command bar ---
-        HBox commands = new HBox(10, attackView, takeView, quitView);
+        HBox commands = new HBox(10, attackView, bagView, takeView, quitView);
 
         // --- Layout ---
         HBox panels = new HBox(30, heroView, monsterView);

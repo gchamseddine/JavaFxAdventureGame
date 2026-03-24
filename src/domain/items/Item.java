@@ -2,11 +2,6 @@ package domain.items;
 
 import domain.character.combatants.heroes.Heroes;
 
-
-/**
- * Classe de base abstraite pour tous les objets du jeu.
- * Les attributs sont privés, accessibles via getters (encapsulation).
- */
 public abstract class Item {
 
     private final String name;
@@ -20,10 +15,5 @@ public abstract class Item {
     public String getName()        { return name; }
     public String getDescription() { return description; }
 
-    /**
-     * Effet de l'objet lorsqu'il est utilisé par le héros.
-     * Chaque famille d'objets spécialise cette méthode (directement
-     * ou via un pattern Template Method).
-     */
     public abstract void use(Heroes  hero);
 }
