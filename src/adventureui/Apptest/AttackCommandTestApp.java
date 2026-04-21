@@ -100,7 +100,7 @@ public class AttackCommandTestApp extends Application {
         new TakeCommandController(heroModel, locationModel, takeView);
 
         BagCommandModel bagCommandModel = new BagCommandModel();
-        new BagCommandController(bagCommandModel, bagView, stage, bagModel);
+        new BagCommandController(bagCommandModel, bagView, stage, bagModel, heroDomain, heroModel);
         // --- React to monster death ---
         attackController.monsterDeadProperty().addListener((obs, oldV, dead) -> {
             if (dead) {

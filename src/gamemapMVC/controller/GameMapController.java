@@ -13,8 +13,8 @@ import adventureui.gameplay.commandgui.takecommandmvc.takecommandview.TakeComman
 import adventureui.gameplay.commandgui.quitcommandmvc.quitcommandcontroller.QuitCommandController;
 import adventureui.gameplay.commandgui.quitcommandmvc.quitcommandmodel.QuitCommandModel;
 import adventureui.gameplay.commandgui.quitcommandmvc.quitcommandview.QuitCommandView;
-import adventureui.gameplay.commandgui.bagcommandMVC.bagcommandcontroller.BagCommandController;
-import adventureui.gameplay.commandgui.bagcommandMVC.bagcommandmodel.BagCommandModel;
+import adventureui.gameplay.commandgui.bagcommandMVC.bagcommandController.BagCommandController;
+import adventureui.gameplay.commandgui.bagcommandMVC.bagcommandModel.BagCommandModel;
 import adventureui.gameplay.commandgui.bagcommandMVC.bagcommandView.BagCommandView;
 import adventureui.items.bagMVC.bagModel.BagModel;
 import javafx.event.ActionEvent;
@@ -89,7 +89,7 @@ public class GameMapController extends Controller {
             locationController.refresh();
         });
 
-        new BagCommandController(new BagCommandModel(), bagView, stage, bagModel);
+        new BagCommandController(new BagCommandModel(), bagView, stage, bagModel, hero.getHero(), hero);
 
         new QuitCommandController(new QuitCommandModel(), quitView, stage);
 

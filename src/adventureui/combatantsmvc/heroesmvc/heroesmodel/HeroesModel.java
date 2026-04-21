@@ -61,6 +61,10 @@
             return hero.getstartingRoom();
         }
 
+        public Heroes getHero() {
+            return hero;
+        }
+
        public boolean moveTo(Exit exit) {
             if (exit == null || hero.getstartingRoom() == null) {
                 return false;
