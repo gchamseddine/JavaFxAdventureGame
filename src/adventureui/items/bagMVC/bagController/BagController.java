@@ -5,6 +5,7 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
+import adventureui.combatantsmvc.heroesmvc.heroesmodel.HeroesModel;
 import adventureui.items.bagMVC.bagModel.BagModel;
 import adventureui.items.bagMVC.bagView.BagView;
 import adventureui.items.equipmentMVC.equipmentController.EquipmentController;
@@ -14,19 +15,24 @@ import adventureui.items.foodMVC.foodController.FoodController;
 import adventureui.items.foodMVC.foodModel.FoodModel;
 import adventureui.items.foodMVC.foodView.FoodView;
 import adventureui.items.itemController.ItemController;
-import adventureui.items.itemModel.ItemModel;
 import adventureui.items.magicMVC.magicController.MagicController;
 import adventureui.items.magicMVC.magicModel.MagicModel;
 import adventureui.items.magicMVC.magicView.MagicView;
 import adventureui.items.weaponsMVC.weaponsController.WeaponsController;
 import adventureui.items.weaponsMVC.weaponsModel.WeaponsModel;
 import adventureui.items.weaponsMVC.weaponsView.WeaponsView;
+import adventureui.gameplay.commandgui.usecommandmvc.usecommandController.UseCommandController;
+import adventureui.gameplay.commandgui.usecommandmvc.usecommandModel.UseCommandModel;
+import adventureui.gameplay.commandgui.usecommandmvc.usecommandView.UseCommandView;
+
+import domain.character.combatants.heroes.Heroes;
 import domain.items.Item;
 import domain.items.equipment.Equipment;
 import domain.items.food.Food;
 import domain.items.magic.MagicItem;
 import domain.items.weapons.Weapon;
 import javafx.scene.image.Image;
+import javafx.scene.layout.VBox;
 
 public class BagController extends ItemController {
 
@@ -35,6 +41,9 @@ public class BagController extends ItemController {
 
     private final BagCountController countController;
 
+    private Heroes heroDomain;
+    private HeroesModel heroModel;
+
     public BagController(BagModel model, BagView view) {
         super(model, view);
         this.model = model;
@@ -42,7 +51,15 @@ public class BagController extends ItemController {
 
         this.countController = new BagCountController(model, view.getCountView());
         subControllers.add(countController);
+    }
 
+    public void setUseContext(Heroes heroDomain, HeroesModel heroModel) {
+        this.heroDomain = heroDomain;
+        this.heroModel = heroModel;
+    }
+
+    public void refreshBagView() {
+        model.syncBagProps();
         refreshItemsView();
     }
 
@@ -60,9 +77,7 @@ public class BagController extends ItemController {
         for (Item item : model.domainBag().getItems()) {
             String itemName = item.getName();
 
-            if (displayed.contains(itemName)) {
-                continue;
-            }
+            if (displayed.contains(itemName)) continue;
             displayed.add(itemName);
 
             int quantity = counts.get(itemName);
@@ -77,9 +92,27 @@ public class BagController extends ItemController {
                 foodView.getNameView().textProperty().unbind();
                 foodView.getNameView().setText(itemName + " x" + quantity);
 
+                UseCommandModel useModel = new UseCommandModel();
+                UseCommandView useView = new UseCommandView();
+
+                UseCommandController useController = new UseCommandController(
+                        useModel,
+                        useView,
+                        foodModel,
+                        item,
+                        heroDomain,
+                        heroModel,
+                        model,
+                        this::refreshBagView
+                );
+
+                VBox box = new VBox(5, foodView, useView);
+
                 subControllers.add(foodController);
-                view.getItemsView().getChildren().add(foodView);
+                subControllers.add(useController);
+                view.getItemsView().getChildren().add(box);
             }
+
             else if (item instanceof Equipment equipment) {
                 EquipmentModel equipmentModel = new EquipmentModel(equipment);
                 equipmentModel.setImage(resolveImage(item));
@@ -90,9 +123,27 @@ public class BagController extends ItemController {
                 equipmentView.getNameView().textProperty().unbind();
                 equipmentView.getNameView().setText(itemName + " x" + quantity);
 
+                UseCommandModel useModel = new UseCommandModel();
+                UseCommandView useView = new UseCommandView();
+
+                UseCommandController useController = new UseCommandController(
+                        useModel,
+                        useView,
+                        equipmentModel,
+                        item,
+                        heroDomain,
+                        heroModel,
+                        model,
+                        this::refreshBagView
+                );
+
+                VBox box = new VBox(5, equipmentView, useView);
+
                 subControllers.add(equipmentController);
-                view.getItemsView().getChildren().add(equipmentView);
+                subControllers.add(useController);
+                view.getItemsView().getChildren().add(box);
             }
+
             else if (item instanceof Weapon weapon) {
                 WeaponsModel weaponModel = new WeaponsModel(weapon);
                 weaponModel.setImage(resolveImage(item));
@@ -103,9 +154,27 @@ public class BagController extends ItemController {
                 weaponView.getNameView().textProperty().unbind();
                 weaponView.getNameView().setText(itemName + " x" + quantity);
 
+                UseCommandModel useModel = new UseCommandModel();
+                UseCommandView useView = new UseCommandView();
+
+                UseCommandController useController = new UseCommandController(
+                        useModel,
+                        useView,
+                        weaponModel,
+                        item,
+                        heroDomain,
+                        heroModel,
+                        model,
+                        this::refreshBagView
+                );
+
+                VBox box = new VBox(5, weaponView, useView);
+
                 subControllers.add(weaponController);
-                view.getItemsView().getChildren().add(weaponView);
+                subControllers.add(useController);
+                view.getItemsView().getChildren().add(box);
             }
+
             else if (item instanceof MagicItem magicItem) {
                 MagicModel magicModel = new MagicModel(magicItem);
                 magicModel.setImage(resolveImage(item));
@@ -116,17 +185,34 @@ public class BagController extends ItemController {
                 magicView.getNameView().textProperty().unbind();
                 magicView.getNameView().setText(itemName + " x" + quantity);
 
+                UseCommandModel useModel = new UseCommandModel();
+                UseCommandView useView = new UseCommandView();
+
+                UseCommandController useController = new UseCommandController(
+                        useModel,
+                        useView,
+                        magicModel,
+                        item,
+                        heroDomain,
+                        heroModel,
+                        model,
+                        this::refreshBagView
+                );
+
+                VBox box = new VBox(5, magicView, useView);
+
                 subControllers.add(magicController);
-                view.getItemsView().getChildren().add(magicView);
+                subControllers.add(useController);
+                view.getItemsView().getChildren().add(box);
             }
         }
     }
 
-   private Image resolveImage(Item item) {
-        String path = switch (item.getName()) {
+    private Image resolveImage(Item item) {
+        String path = switch (item.getClass().getSimpleName()) {
             case "Apple" -> "/ressources/images/apple.png";
             case "CookedMeat" -> "/ressources/images/cookedmeat.png";
-            case "Potiondesoin" -> "/ressources/images/potion.png";
+            case "HealingPotion" -> "/ressources/images/potion.png";
             case "LeatherArmor" -> "/ressources/images/armor.png";
             case "WoodenShield" -> "/ressources/images/shield.png";
             case "IronSword" -> "/ressources/images/sword.png";
@@ -138,17 +224,11 @@ public class BagController extends ItemController {
             default -> "/ressources/images/apple.png";
         };
 
-        var stream = getClass().getResourceAsStream(path);
-        if (stream == null) {
-            throw new IllegalStateException("Image not found for item " + item.getName() + " at path: " + path);
-        }
-
-        return new Image(stream);
-    }
-
-    public void refreshBagView() {
-        model.syncBagProps();
-        refreshItemsView();
+        return new Image(
+                java.util.Objects.requireNonNull(
+                        getClass().getResourceAsStream(path)
+                )
+        );
     }
 
     @Override

@@ -35,9 +35,9 @@ import domain.items.bag.Bag;
 import domain.items.food.HealingPotion;
 import domain.items.food.Apple;
 import domain.items.magic.FireWand;
-import domain.items.magic.FireWand;
 import domain.items.equipment.LeatherArmor;
 import domain.items.weapons.IronSword;
+import domain.items.weapons.BattleAxe;
 import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
@@ -63,6 +63,7 @@ public class AttackCommandTestApp extends Application {
         bagDomain.addItem(new LeatherArmor());
         bagDomain.addItem(new IronSword());
         bagDomain.addItem(new IronSword());
+        bagDomain.addItem(new BattleAxe());
         bagDomain.addItem(new FireWand());
 
         BagModel bagModel = new BagModel(bagDomain);
@@ -99,8 +100,7 @@ public class AttackCommandTestApp extends Application {
         new TakeCommandController(heroModel, locationModel, takeView);
 
         BagCommandModel bagCommandModel = new BagCommandModel();
-        new BagCommandController(bagCommandModel, bagView, stage, bagModel);
-
+        new BagCommandController(bagCommandModel, bagView, stage, bagModel, heroDomain, heroModel);
         // --- React to monster death ---
         attackController.monsterDeadProperty().addListener((obs, oldV, dead) -> {
             if (dead) {
