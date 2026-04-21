@@ -2,10 +2,7 @@ package adventuretextui.combatantsmvc.combatantsmodel;
 
 import domain.character.combatants.Combatants;
 
-/**
- * Text/console version of the combatant model.
- * Wraps the domain entity and exposes read/write operations without JavaFX bindings.
- */
+
 public abstract class CombatantModel implements mvc.Model {
 
     protected final Combatants domain;
@@ -60,6 +57,16 @@ public abstract class CombatantModel implements mvc.Model {
     public int getMaxHealth() {
         // Max HP.
         return domain.getMaxHealth();
+    }
+
+    public void setCurrentHealth(int hp) {
+        // Set current HP.
+        domain.setCurrentHealth(hp);
+    }
+
+    public void setMaxHealth(int hp) {
+        // Set max HP.
+        domain.setMaxHealth(hp);
     }
 
     public int getBaseAttack() {
