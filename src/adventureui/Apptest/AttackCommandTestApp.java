@@ -65,7 +65,6 @@ public class AttackCommandTestApp extends Application {
 
         TakeCommandView takeView = GameplayWiring.wireTake(heroModel, locationModel, null);
 
-        BagCommandModel bagCommandModel = new BagCommandModel();
         BagCommandView bagView = GameplayWiring.wireBag(stage, bagModel, heroModel);
 
         attack.attackController.monsterDeadProperty().addListener((obs, oldV, dead) -> {
