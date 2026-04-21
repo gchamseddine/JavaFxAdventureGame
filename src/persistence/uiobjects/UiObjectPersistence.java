@@ -1,0 +1,53 @@
+package persistence.uiobjects;
+
+import domain.character.combatants.heroes.Heroes;
+import domain.location.Location;
+
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.util.List;
+
+public class UiObjectPersistence {
+
+    private UiObjectPersistence() {
+        // Utility class.
+    }
+
+    public static boolean save(String fileName, Heroes hero, List<Location> allLocations) {
+        // Save to a .dat file.
+        if (fileName == null || fileName.isBlank()) return false;
+        if (hero == null) return false;
+        if (allLocations == null) return false;
+
+        SaveGame save = new SaveGame();
+        save.hero = ObjectSaveSupport.buildHeroState(hero);
+        save.locations = ObjectSaveSupport.buildLocationStates(allLocations);
+
+        try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(fileName))) {
+            out.writeObject(save);
+            return true;
+        } catch (IOException e) {
+            return false;
+        }
+    }
+
+    public static SaveGame load(String fileName) {
+        // Load a save file.
+        if (fileName == null || fileName.isBlank()) return null;
+        File file = new File(fileName);
+        if (!file.exists()) return null;
+
+        try (ObjectInputStream in = new ObjectInputStream(new FileInputStream(file))) {
+            Object obj = in.readObject();
+            if (!(obj instanceof SaveGame)) return null;
+            return (SaveGame) obj;
+        } catch (IOException | ClassNotFoundException e) {
+            throw new RuntimeException("Load failed for " + file.getAbsolutePath(), e);
+        }
+    }
+}
+
