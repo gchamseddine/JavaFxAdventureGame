@@ -5,22 +5,30 @@ import adventureui.items.itemView.ItemView;
 public class BagView extends ItemView {
 
     private final BagCountView countView;
-    private final BagContentsView contentsView;
+    //private final BagContentsView contentsView;
+    private final BagItemsView itemsView;
 
     public BagView() {
         super();
 
         this.countView = new BagCountView();
-        this.contentsView = new BagContentsView();
+        this.itemsView = new BagItemsView();
 
-        getChildren().addAll(countView, contentsView);
+        getChildren().clear();
+        getChildren().addAll(
+            getNameView(),
+            countView,
+            itemsView
+        );
+
+        setSpacing(10);
     }
 
     public BagCountView getCountView() {
         return countView;
     }
 
-    public BagContentsView getContentsView() {
-        return contentsView;
+    public BagItemsView getItemsView() {
+        return itemsView;
     }
 }

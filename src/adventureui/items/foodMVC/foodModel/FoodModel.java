@@ -6,7 +6,7 @@ import domain.items.food.Food;
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 
-public abstract class FoodModel extends ItemModel {
+public class FoodModel extends ItemModel {
 
     protected final Food food;
 
