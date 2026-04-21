@@ -32,6 +32,9 @@ import adventuretextui.commands.load.LoadCommandView;
 import adventuretextui.commands.quit.QuitCommandController;
 import adventuretextui.commands.quit.QuitCommandModel;
 import adventuretextui.commands.quit.QuitCommandView;
+import adventuretextui.commands.restart.RestartCommandController;
+import adventuretextui.commands.restart.RestartCommandModel;
+import adventuretextui.commands.restart.RestartCommandView;
 import adventuretextui.commands.status.StatusCommandController;
 import adventuretextui.commands.status.StatusCommandModel;
 import adventuretextui.commands.status.StatusCommandView;
@@ -83,41 +86,52 @@ public class TextGameEngineController extends mvc.Controller {
     }
 
     public void start() {
-        // Load the world from a factory.
-        World world = WorldFactory.createDefaultWorld();
-
-        CommandParser parser = new CommandParser();
-
-        CommandManagerController cmdManager = new CommandManagerController(
-                new CommandManagerModel(),
-                new CommandManagerView()
-        );
-
+        // Main loop: quit ends the app, restart starts a new session.
         Scanner sc = new Scanner(System.in);
+        boolean sessionActive = true;
+        boolean firstSession = true;
 
-        model.setRunning(true);
-        view.showBanner();
+        while (sessionActive) {
+            World world = WorldFactory.createDefaultWorld();
+            CommandParser parser = new CommandParser();
+            CommandManagerController cmdManager = new CommandManagerController(
+                    new CommandManagerModel(),
+                    new CommandManagerView()
+            );
 
-        HeroesController hero = createHero(sc, world);
-        registerCommands(cmdManager, hero, world);
+            if (firstSession) {
+                view.showBanner();
+                firstSession = false;
+            } else {
+                view.showRestartSession();
+            }
 
-        startAutoSaveThread(hero, world, SAVE_FILE_UIOBJECTS, 30_000);
+            HeroesController hero = createHero(sc, world);
+            registerCommands(cmdManager, hero, world);
+            startAutoSaveThread(hero, world, SAVE_FILE_UIOBJECTS, 30_000);
 
-        while (model.isRunning()) {
-            cmdManager.getView().showPrompt();
-            String line = sc.nextLine();
-            var parsed = parser.parse(line);
-            boolean quit = cmdManager.handle(parsed);
-            if (quit) {
-                boolean saved = UiObjectPersistence.save(
-                        SAVE_FILE_UIOBJECTS,
-                        hero.getModel().domainHero(),
-                        world.getAllLocations()
-                );
-                view.showQuitSave(new File(SAVE_FILE_UIOBJECTS).getAbsolutePath(), saved);
-                model.setRunning(false);
+            model.setRunning(true);
+            while (model.isRunning()) {
+                cmdManager.getView().showPrompt();
+                String line = sc.nextLine();
+                var parsed = parser.parse(line);
+                boolean quit = cmdManager.handle(parsed);
+                if (quit) {
+                    boolean saved = UiObjectPersistence.save(
+                            SAVE_FILE_UIOBJECTS,
+                            hero.getModel().domainHero(),
+                            world.getAllLocations()
+                    );
+                    view.showQuitSave(new File(SAVE_FILE_UIOBJECTS).getAbsolutePath(), saved);
+                    sessionActive = false;
+                    model.setRunning(false);
+                } else if (model.consumeRestart()) {
+                    model.setRunning(false);
+                    break;
+                }
             }
         }
+        sc.close();
     }
 
     private static final String SAVE_FILE_UIOBJECTS = "savegame_uiobjects.dat";
@@ -279,6 +293,14 @@ public class TextGameEngineController extends mvc.Controller {
                 String file = args.length >= 1 ? args[0] : "";
                 new LoadCommandController(new LoadCommandModel(file), new LoadCommandView())
                         .execute(hero, world.getAllLocations(), SAVE_FILE_UIOBJECTS);
+                return false;
+            }
+        });
+
+        cmdManager.register(new Command() {
+            public String getName() { return "restart"; }
+            public boolean execute(String[] args) {
+                new RestartCommandController(new RestartCommandModel(), new RestartCommandView()).execute(model);
                 return false;
             }
         });

@@ -17,6 +17,7 @@ public class HelpCommandView implements mvc.View {
         System.out.println("- bag");
         System.out.println("- talk <name>");
         System.out.println("- load [file]");
+        System.out.println("- restart");
         System.out.println("- quit");
     }
 

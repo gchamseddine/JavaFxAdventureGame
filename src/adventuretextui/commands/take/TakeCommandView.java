@@ -13,7 +13,7 @@ public class TakeCommandView implements mvc.View {
     public void showNoItem() {
         // Item not found.
         if (!visible) return;
-        System.out.println("There’s no such item here.");
+        System.out.println("There is no such item here.");
     }
 
     public void showTaken(String itemName) {

@@ -1,8 +1,9 @@
-package adventureui.gameenginemvc.gameengineview;
+package adventureui.items.bagMVC.bagView;
 
-import javafx.scene.layout.BorderPane;
+import javafx.scene.control.Label;
+import mvc.View;
 
-public class UiGameEngineView extends BorderPane implements mvc.View {
+public class BagContentsView extends Label implements View {
 
     @Override
     public void hide() {
@@ -16,4 +17,3 @@ public class UiGameEngineView extends BorderPane implements mvc.View {
         setManaged(true);
     }
 }
-

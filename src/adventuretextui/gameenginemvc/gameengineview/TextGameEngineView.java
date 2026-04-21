@@ -12,6 +12,14 @@ public class TextGameEngineView implements mvc.View {
         System.out.println();
     }
 
+    public void showRestartSession() {
+        // New session after restart.
+        if (!visible) return;
+        System.out.println();
+        System.out.println("New game session.");
+        System.out.println();
+    }
+
     public void showHeroChoice() {
         // Ask the player to pick a hero.
         if (!visible) return;
