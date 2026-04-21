@@ -9,11 +9,10 @@ import gamemapMVC.controller.GameMapController;
 import mapselectorMVC.model.MapSelectorModel;
 import mapselectorMVC.view.MapSelectorView;
 import mapselectorMVC.controller.MapSelectorController;
-import javafx.scene.layout.VBox;
-import javafx.scene.control.Label;
 import adventureui.combatantsmvc.heroesmvc.assassins.AssassinsModel;
 import adventureui.combatantsmvc.heroesmvc.heroesmodel.HeroesModel;
 import domain.character.combatants.heroes.Assassins;
+import javafx.stage.Stage;
 
 public class GameController extends Controller {
 
@@ -46,7 +45,8 @@ public class GameController extends Controller {
 
         GameMapView       gameMapView       = new GameMapView();
         HeroesModel hero = new AssassinsModel(new Assassins("Player", "Default hero", selectedMap.getStartingLocation()));
-        GameMapController gameMapController = new GameMapController(hero, selectedMap, gameMapView);
+        Stage stage = (Stage) ((GameView) view).getScene().getWindow();
+        GameMapController gameMapController = new GameMapController(hero, stage, selectedMap, gameMapView);
 
         subControllers.add(gameMapController);
         gameMapController.start();
@@ -56,14 +56,9 @@ public class GameController extends Controller {
 
         ((GameView) view).showWithRightPanel(gameMapView);
 
-        // Panneau de commandes à droite (déplacements) via adventureui
-        if (gameMapController.getMoveCommandView() != null) {
-            VBox right = new VBox(12);
-            right.getChildren().addAll(
-                    new Label("COMMANDES"),
-                    gameMapController.getMoveCommandView()
-            );
-            ((GameView) view).setRightContent(right);
+        // Panneau de commandes à droite (Move/Bag/Take/Quit)
+        if (gameMapController.getCommandsPane() != null) {
+            ((GameView) view).setRightContent(gameMapController.getCommandsPane());
         }
     }
 }

@@ -1,8 +1,9 @@
 package adventureui.gameplay.commandgui.usecommandmvc.usecommandView;
 
 import javafx.scene.control.Button;
+import mvc.View;
 
-public class UseCommandView extends Button implements mvc.View {
+public class UseCommandView extends Button implements View {
 
     public UseCommandView() {
         super("USE");

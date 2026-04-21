@@ -7,8 +7,9 @@ import adventureui.items.bagMVC.bagModel.BagModel;
 import adventureui.items.itemModel.ItemModel;
 import domain.character.combatants.heroes.Heroes;
 import domain.items.Item;
+import mvc.Controller;
 
-public class UseCommandController extends mvc.Controller {
+public class UseCommandController extends Controller {
 
     private final UseCommandModel model;
     private final UseCommandView view;

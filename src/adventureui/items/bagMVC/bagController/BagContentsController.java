@@ -14,6 +14,6 @@ public class BagContentsController extends Controller {
         this.model = model;
         this.view = view;
 
-        view.textProperty().bind(model.contentsProperty());
+        //view.textProperty().bind(model.contentsProperty());
     }
 }

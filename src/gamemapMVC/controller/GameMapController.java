@@ -8,16 +8,33 @@ import domain.location.Location;
 import adventureui.combatantsmvc.heroesmvc.heroesmodel.HeroesModel;
 import adventureui.gameplay.commandgui.movecommandmvc.movecommandcontroller.MoveCommandController;
 import adventureui.gameplay.commandgui.movecommandmvc.movecommandview.MoveCommandView;
+import adventureui.gameplay.commandgui.takecommandmvc.takecommandcontroller.TakeCommandController;
+import adventureui.gameplay.commandgui.takecommandmvc.takecommandview.TakeCommandView;
+import adventureui.gameplay.commandgui.quitcommandmvc.quitcommandcontroller.QuitCommandController;
+import adventureui.gameplay.commandgui.quitcommandmvc.quitcommandmodel.QuitCommandModel;
+import adventureui.gameplay.commandgui.quitcommandmvc.quitcommandview.QuitCommandView;
+import adventureui.gameplay.commandgui.bagcommandMVC.bagcommandcontroller.BagCommandController;
+import adventureui.gameplay.commandgui.bagcommandMVC.bagcommandmodel.BagCommandModel;
+import adventureui.gameplay.commandgui.bagcommandMVC.bagcommandView.BagCommandView;
+import adventureui.items.bagMVC.bagModel.BagModel;
 import javafx.event.ActionEvent;
+import javafx.scene.Node;
+import javafx.scene.control.Label;
+import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
 
 public class GameMapController extends Controller {
 
     private final HeroesModel hero;
+    private final Stage stage;
     private MoveCommandController moveCommandController;
+    private LocationController locationController;
+    private VBox commandsPane;
 
-    public GameMapController(HeroesModel hero, GameMapModel model, GameMapView view) {
+    public GameMapController(HeroesModel hero, Stage stage, GameMapModel model, GameMapView view) {
         super(model, view);
         this.hero = hero;
+        this.stage = stage;
     }
 
     public void start() {
@@ -29,7 +46,7 @@ public class GameMapController extends Controller {
     }
 
     public void loadLocation(Location location) {
-        LocationController locationController = new LocationController(location);
+        locationController = new LocationController(location);
 
         // Passe le thème à la LocationView via le LocationController
         locationController.applyTheme(
@@ -51,6 +68,39 @@ public class GameMapController extends Controller {
 
         ((GameMapView) view).update(((GameMapModel) model).getNameOfMap(), location.getDesc());
         ((GameMapView) view).setLocationView(locationController.getLocationView());
+
+        rebuildCommandsPane();
+    }
+
+    private void rebuildCommandsPane() {
+        // --- Models for commands ---
+        BagModel bagModel = new BagModel(hero.getBag());
+
+        // --- Views for commands ---
+        MoveCommandView moveView = moveCommandController.getView();
+        TakeCommandView takeView = new TakeCommandView();
+        BagCommandView bagView = new BagCommandView();
+        QuitCommandView quitView = new QuitCommandView();
+
+        // --- Controllers for commands ---
+        new TakeCommandController(hero, locationController.getLocationModel(), takeView);
+        takeView.addEventHandler(ActionEvent.ACTION, e -> {
+            bagModel.syncBagProps();
+            locationController.refresh();
+        });
+
+        new BagCommandController(new BagCommandModel(), bagView, stage, bagModel);
+
+        new QuitCommandController(new QuitCommandModel(), quitView, stage);
+
+        commandsPane = new VBox(
+                12,
+                new Label("COMMANDES"),
+                moveView,
+                bagView,
+                takeView,
+                quitView
+        );
     }
 
     private void hookMoveRefresh(LocationController locationController, MoveCommandView moveView) {
@@ -81,5 +131,9 @@ public class GameMapController extends Controller {
 
     public MoveCommandView getMoveCommandView() {
         return moveCommandController == null ? null : moveCommandController.getView();
+    }
+
+    public Node getCommandsPane() {
+        return commandsPane;
     }
 }
