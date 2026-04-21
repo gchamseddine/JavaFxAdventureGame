@@ -12,8 +12,6 @@ public class LoadCommand implements Command {
 
     @Override
     public void execute(GameEngine engine, String[] args) {
-    	// on dffait juste un load des data du hero apas de  tout le jeu
-    	//dans SaveManager on a 2 classes SaveManager et LoadManager d ou l utilisationmj de 	SaveManager.LoadManager.load
     	SaveManager.LoadManager.load(engine);
     }
 }
