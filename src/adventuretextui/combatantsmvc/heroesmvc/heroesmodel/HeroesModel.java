@@ -127,9 +127,19 @@ public abstract class HeroesModel extends CombatantModel {
         return hero.getLevel();
     }
 
+    public void setLevel(int level) {
+        // Set hero level.
+        hero.setLevel(level);
+    }
+
     public int getXP() {
         // Current XP.
         return hero.getXP();
+    }
+
+    public void setXP(int xp) {
+        // Set current XP.
+        hero.setXP(xp);
     }
 
     public int getCurrentResource() {
@@ -137,14 +147,29 @@ public abstract class HeroesModel extends CombatantModel {
         return hero.getCurrentResource();
     }
 
+    public void setCurrentResource(int value) {
+        // Set current resource.
+        hero.setCurrentResource(value);
+    }
+
     public int getMaxResource() {
         // Max resource.
         return hero.getMaxResource();
     }
 
+    public void setMaxResource(int value) {
+        // Set max resource.
+        hero.setMaxResource(value);
+    }
+
     public String getResourceName() {
         // Resource name.
         return hero.getResourceName();
+    }
+
+    public void setResourceName(String name) {
+        // Set resource name.
+        hero.setResourceName(name);
     }
 
     public int getTotalAttack() {
