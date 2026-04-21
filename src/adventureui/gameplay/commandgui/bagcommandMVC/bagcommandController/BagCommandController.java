@@ -6,7 +6,9 @@ import adventureui.items.bagMVC.bagController.BagController;
 import adventureui.items.bagMVC.bagModel.BagModel;
 import adventureui.items.bagMVC.bagView.BagView;
 import javafx.scene.Scene;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.scene.control.Button;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
@@ -36,13 +38,24 @@ public class BagCommandController extends mvc.Controller {
         bagModel.syncBagProps();
 
         BagView popupBagView = new BagView();
-        new BagController(bagModel, popupBagView);
+        BagController bagController = new BagController(bagModel, popupBagView);
+        bagController.refreshBagView();
 
         Stage bagStage = new Stage();
         bagStage.initOwner(ownerStage);
         bagStage.initModality(Modality.WINDOW_MODAL);
         bagStage.setTitle("Bag");
-        bagStage.setScene(new Scene(new VBox(popupBagView), 350, 250));
+
+        Button okButton = new Button("OK");
+        okButton.setOnAction(e -> bagStage.close());
+
+        HBox buttonBar = new HBox(okButton);
+        buttonBar.setStyle("-fx-alignment: center;");
+
+        VBox root = new VBox(10, popupBagView, buttonBar);
+        root.setStyle("-fx-padding: 10;");
+
+        bagStage.setScene(new Scene(root, 700, 400));
         bagStage.showAndWait();
 
         model.reset();

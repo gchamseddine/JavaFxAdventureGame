@@ -33,6 +33,9 @@ import domain.character.combatants.monsters.Trolls;
 import domain.location.Location;
 import domain.items.bag.Bag;
 import domain.items.food.HealingPotion;
+import domain.items.food.Apple;
+import domain.items.magic.FireWand;
+import domain.items.magic.FireWand;
 import domain.items.equipment.LeatherArmor;
 import domain.items.weapons.IronSword;
 import javafx.application.Application;
@@ -54,8 +57,13 @@ public class AttackCommandTestApp extends Application {
         Assassins heroDomain = new Assassins("Ezio", "Test assassin", start);
         Bag bagDomain = heroDomain.getBag();
         bagDomain.addItem(new HealingPotion());
+        bagDomain.addItem(new Apple());
+        bagDomain.addItem(new Apple());
+        bagDomain.addItem(new Apple());
         bagDomain.addItem(new LeatherArmor());
         bagDomain.addItem(new IronSword());
+        bagDomain.addItem(new IronSword());
+        bagDomain.addItem(new FireWand());
 
         BagModel bagModel = new BagModel(bagDomain);
         Trolls trollDomain = new Trolls("Grom", "Big troll", start);
