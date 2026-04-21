@@ -53,7 +53,7 @@ public class UiGameEngineController extends mvc.Controller {
         MoveCommandView moveView = new MoveCommandView();
         new MoveCommandController(hero, locationModel, moveView);
 
-        AttackCommandView attackView = new AttackCommandView();
+        AttackCommandView attackView = new AttackCommandView("ATTACK", true);
         new AttackCommandController(hero, monster, attackView);
 
         QuitCommandView quitView = new QuitCommandView();

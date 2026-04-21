@@ -33,4 +33,16 @@ public class MonstersView extends CombatantView {
         if (!visible) return;
         System.out.println("The dwarf raises shield and braces.");
     }
+
+    public void showTrollSwing() {
+        // Troll attack text.
+        if (!visible) return;
+        System.out.println("The troll swings a crude club.");
+    }
+
+    public void showTrollAngry() {
+        // Troll special text.
+        if (!visible) return;
+        System.out.println("The troll roars and beats its chest.");
+    }
 }
