@@ -1,19 +1,15 @@
 package adventureui.gameenginemvc.gameenginecontroller;
 
-import adventureui.combatantsmvc.heroesmvc.heroescontroller.HeroController;
 import adventureui.combatantsmvc.heroesmvc.heroesmodel.HeroesModel;
-import adventureui.combatantsmvc.heroesmvc.heroesview.HeroView;
-import adventureui.combatantsmvc.monstersmvc.monsterscontroller.MonsterController;
 import adventureui.combatantsmvc.monstersmvc.monstersmodel.MonstersModel;
-import adventureui.combatantsmvc.monstersmvc.monstersview.MonsterView;
 import adventureui.gameenginemvc.gameenginemodel.UiGameEngineModel;
 import adventureui.gameenginemvc.gameengineview.UiGameEngineView;
-import adventureui.gameplay.commandgui.attackcommandmvc.attackcommandcontroller.AttackCommandController;
+import adventureui.gameplay.GameplayWiring;
+import adventureui.gameplay.GameplayWiring.HeroMonsterPanels;
+import adventureui.gameplay.GameplayWiring.WiredAttack;
 import adventureui.gameplay.commandgui.attackcommandmvc.attackcommandview.AttackCommandView;
 import adventureui.gameplay.commandgui.movecommandmvc.movecommandcontroller.MoveCommandController;
 import adventureui.gameplay.commandgui.movecommandmvc.movecommandview.MoveCommandView;
-import adventureui.gameplay.commandgui.quitcommandmvc.quitcommandcontroller.QuitCommandController;
-import adventureui.gameplay.commandgui.quitcommandmvc.quitcommandmodel.QuitCommandModel;
 import adventureui.gameplay.commandgui.quitcommandmvc.quitcommandview.QuitCommandView;
 import locationMVC.model.LocationModel;
 import javafx.scene.layout.HBox;
@@ -43,23 +39,17 @@ public class UiGameEngineController extends mvc.Controller {
     }
 
     public void wire(Stage stage, HeroesModel hero, MonstersModel monster, LocationModel locationModel) {
-        // Build the main UI layout and command controllers.
-        HeroView heroView = new HeroView();
-        new HeroController(hero, heroView);
-
-        MonsterView monsterView = new MonsterView();
-        new MonsterController(monster, monsterView);
+        HeroMonsterPanels panels = GameplayWiring.wireHeroAndMonster(hero, monster);
 
         MoveCommandView moveView = new MoveCommandView();
         new MoveCommandController(hero, locationModel, moveView);
 
-        AttackCommandView attackView = new AttackCommandView("ATTACK", true);
-        new AttackCommandController(hero, monster, attackView);
+        WiredAttack attack = GameplayWiring.wireAttack(hero, monster);
+        AttackCommandView attackView = attack.attackView;
 
-        QuitCommandView quitView = new QuitCommandView();
-        new QuitCommandController(new QuitCommandModel(), quitView, stage);
+        QuitCommandView quitView = GameplayWiring.wireQuit(stage).quitView;
 
-        HBox top = new HBox(20, heroView, monsterView);
+        HBox top = new HBox(20, panels.heroView, panels.monsterView);
         VBox bottom = new VBox(10, moveView, attackView, quitView);
 
         view.setCenter(top);

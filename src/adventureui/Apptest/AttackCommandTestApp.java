@@ -1,34 +1,17 @@
 package adventureui.Apptest;
 
 import adventureui.combatantsmvc.heroesmvc.assassins.AssassinsModel;
-import adventureui.combatantsmvc.heroesmvc.heroescontroller.HeroController;
 import adventureui.combatantsmvc.heroesmvc.heroesmodel.HeroesModel;
-import adventureui.combatantsmvc.heroesmvc.heroesview.HeroView;
-import adventureui.combatantsmvc.monstersmvc.dragonsmvc.DragonModel;
-import adventureui.combatantsmvc.monstersmvc.monsterscontroller.MonsterController;
 import adventureui.combatantsmvc.monstersmvc.monstersmodel.MonstersModel;
-import adventureui.combatantsmvc.monstersmvc.monstersview.MonsterView;
 import adventureui.combatantsmvc.monstersmvc.trollsmvc.TrollsModel;
-import adventureui.items.bagMVC.bagController.BagController;
-import adventureui.items.bagMVC.bagModel.BagModel;
-import adventureui.items.bagMVC.bagView.BagView;
-
-import adventureui.gameplay.commandgui.attackcommandmvc.attackcommandcontroller.AttackCommandController;
-import adventureui.gameplay.commandgui.attackcommandmvc.attackcommandview.AttackCommandView;
-
-import adventureui.gameplay.commandgui.quitcommandmvc.quitcommandcontroller.QuitCommandController;
-import adventureui.gameplay.commandgui.quitcommandmvc.quitcommandmodel.QuitCommandModel;
+import adventureui.gameplay.GameplayWiring;
+import adventureui.gameplay.GameplayWiring.HeroMonsterPanels;
+import adventureui.gameplay.GameplayWiring.WiredAttack;
 import adventureui.gameplay.commandgui.quitcommandmvc.quitcommandview.QuitCommandView;
-
-import adventureui.gameplay.commandgui.takecommandmvc.takecommandcontroller.TakeCommandController;
 import adventureui.gameplay.commandgui.takecommandmvc.takecommandview.TakeCommandView;
-
-import adventureui.gameplay.commandgui.bagcommandMVC.bagcommandController.BagCommandController;
-import adventureui.gameplay.commandgui.bagcommandMVC.bagcommandModel.BagCommandModel;
 import adventureui.gameplay.commandgui.bagcommandMVC.bagcommandView.BagCommandView;
-
+import adventureui.items.bagMVC.bagModel.BagModel;
 import domain.character.combatants.heroes.Assassins;
-import domain.character.combatants.monsters.Dragon;
 import domain.character.combatants.monsters.Trolls;
 import domain.location.Location;
 import domain.items.bag.Bag;
@@ -46,12 +29,13 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import locationMVC.model.LocationModel;
 
+/**
+ * Standalone JavaFX smoke test: hero vs troll, attack / bag / take / quit.
+ */
 public class AttackCommandTestApp extends Application {
 
     @Override
     public void start(Stage stage) {
-
-        // --- Domain objects ---
         Location start = new Location("StartRoom", "First room");
 
         Assassins heroDomain = new Assassins("Ezio", "Test assassin", start);
@@ -69,60 +53,38 @@ public class AttackCommandTestApp extends Application {
         BagModel bagModel = new BagModel(bagDomain);
         Trolls trollDomain = new Trolls("Grom", "Big troll", start);
 
-        // --- Models ---
         HeroesModel heroModel = new AssassinsModel(heroDomain);
         MonstersModel monsterModel = new TrollsModel(trollDomain);
 
-        // --- Current location model ---
         LocationModel locationModel = new LocationModel(start);
         locationModel.run();
 
-        // --- Views ---
-        HeroView heroView = new HeroView();
-        MonsterView monsterView = new MonsterView();
+        HeroMonsterPanels panels = GameplayWiring.wireHeroAndMonster(heroModel, monsterModel);
+        WiredAttack attack = GameplayWiring.wireAttack(heroModel, monsterModel);
+        QuitCommandView quitView = GameplayWiring.wireQuit(stage).quitView;
 
-        AttackCommandView attackView = new AttackCommandView("ATTACK", true);
-        QuitCommandView quitView = new QuitCommandView();
-        TakeCommandView takeView = new TakeCommandView();
-        BagCommandView bagView = new BagCommandView();
-
-
-        // --- Controllers ---
-        new HeroController(heroModel, heroView);
-        new MonsterController(monsterModel, monsterView);
-
-        AttackCommandController attackController =
-                new AttackCommandController(heroModel, monsterModel, attackView);
-
-        QuitCommandModel quitModel = new QuitCommandModel();
-        new QuitCommandController(quitModel, quitView, stage);
-
-        new TakeCommandController(heroModel, locationModel, takeView);
+        TakeCommandView takeView = GameplayWiring.wireTake(heroModel, locationModel, null);
 
         BagCommandModel bagCommandModel = new BagCommandModel();
-        new BagCommandController(bagCommandModel, bagView, stage, bagModel, heroDomain, heroModel);
-        // --- React to monster death ---
-        attackController.monsterDeadProperty().addListener((obs, oldV, dead) -> {
+        BagCommandView bagView = GameplayWiring.wireBag(stage, bagModel, heroModel);
+
+        attack.attackController.monsterDeadProperty().addListener((obs, oldV, dead) -> {
             if (dead) {
-                monsterView.hide();
+                panels.monsterView.hide();
             }
         });
 
-        // --- React to hero death ---
-        attackController.heroDeadProperty().addListener((obs, oldV, dead) -> {
+        attack.attackController.heroDeadProperty().addListener((obs, oldV, dead) -> {
             if (dead) {
                 stage.setTitle("GAME OVER");
-                attackView.setDisable(true);
+                attack.attackView.setDisable(true);
                 takeView.setDisable(true);
             }
         });
 
-        // --- Command bar ---
-        HBox commands = new HBox(10, attackView, bagView, takeView, quitView);
-
-        // --- Layout ---
-        HBox panels = new HBox(30, heroView, monsterView);
-        VBox root = new VBox(15, panels, commands);
+        HBox commands = new HBox(10, attack.attackView, bagView, takeView, quitView);
+        HBox combatRow = new HBox(30, panels.heroView, panels.monsterView);
+        VBox root = new VBox(15, combatRow, commands);
         root.setPadding(new Insets(15));
 
         Scene scene = new Scene(root, 1000, 520);
