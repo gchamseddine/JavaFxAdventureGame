@@ -25,7 +25,13 @@ public class GoCommandView implements mvc.View {
     public void showNeedSecretCodeHint() {
         // Coded door needs a code.
         if (!visible) return;
-        System.out.println("That exit needs a secret code. Try: go <place-or-direction> <code>");
+        System.out.print("This door needs a secret code. Enter code: ");
+    }
+
+    public void showBadCodeInput() {
+        // Code was not a number.
+        if (!visible) return;
+        System.out.println("Code must be a number.");
     }
 
     public void showMoved(String roomName) {

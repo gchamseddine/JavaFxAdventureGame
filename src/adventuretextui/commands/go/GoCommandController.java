@@ -5,6 +5,7 @@ import domain.location.Location;
 import domain.location.exits.Exit;
 import domain.location.exits.SecretCodeExit;
 
+import java.util.Scanner;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
@@ -60,7 +61,13 @@ public class GoCommandController extends mvc.Controller {
             Integer code = model.getOptionalCode();
             if (code == null) {
                 view.showNeedSecretCodeHint();
-                return;
+                String line = new Scanner(System.in).nextLine();
+                try {
+                    code = Integer.parseInt(line.trim());
+                } catch (Exception e) {
+                    view.showBadCodeInput();
+                    return;
+                }
             }
             if (!hero.tryUnlock(sce, code)) {
                 return;

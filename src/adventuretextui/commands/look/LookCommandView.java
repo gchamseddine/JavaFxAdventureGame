@@ -6,7 +6,9 @@ import domain.items.Item;
 import domain.location.Location;
 import domain.location.exits.Exit;
 
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 
 public class LookCommandView implements mvc.View {
 
@@ -28,7 +30,14 @@ public class LookCommandView implements mvc.View {
             return;
         }
         System.out.print("Exits: ");
-        for (String dir : exits.keySet()) System.out.print(dir + " ");
+        Set<String> names = new HashSet<>();
+        for (Exit ex : exits.values()) {
+            if (ex == null || ex.getDestination() == null) continue;
+            String n = ex.getDestination().getName();
+            if (n == null) continue;
+            names.add(n.trim());
+        }
+        for (String n : names) System.out.print(n + " ");
         System.out.println();
     }
 
