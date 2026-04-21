@@ -1,7 +1,6 @@
 package adventuretextui.commands.status;
 
 import adventuretextui.combatantsmvc.heroesmvc.heroescontroller.HeroesController;
-import adventuretextui.combatantsmvc.monstersmvc.monsterscontroller.MonstersController;
 
 public class StatusCommandController extends mvc.Controller {
 
@@ -27,11 +26,10 @@ public class StatusCommandController extends mvc.Controller {
         return view;
     }
 
-    public void execute(HeroesController hero, MonstersController monster) {
-        // Print hero and monster status.
+    public void execute(HeroesController hero) {
+        // Print hero status.
         view.showHeader();
         if (hero != null) hero.render();
-        if (monster != null) monster.render();
     }
 }
 

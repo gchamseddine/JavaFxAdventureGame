@@ -1,7 +1,15 @@
 package adventuretextui.commands.attack;
 
 import adventuretextui.combatantsmvc.heroesmvc.heroescontroller.HeroesController;
-import adventuretextui.combatantsmvc.monstersmvc.monsterscontroller.MonstersController;
+import adventuretextui.combatantsmvc.monstersmvc.dragons.DragonModel;
+import adventuretextui.combatantsmvc.monstersmvc.dwarfs.DwarfsModel;
+import adventuretextui.combatantsmvc.monstersmvc.monstersmodel.MonstersModel;
+import adventuretextui.combatantsmvc.monstersmvc.trolls.TrollsModel;
+import domain.character.combatants.monsters.Dragon;
+import domain.character.combatants.monsters.Dwarfs;
+import domain.character.combatants.monsters.Monsters;
+import domain.character.combatants.monsters.Trolls;
+import domain.location.Location;
 
 public class AttackCommandController extends mvc.Controller {
 
@@ -27,9 +35,9 @@ public class AttackCommandController extends mvc.Controller {
         return view;
     }
 
-    public void execute(HeroesController hero, MonstersController monster) {
+    public void execute(HeroesController hero) {
         // Run the fight.
-        if (hero == null || monster == null) return;
+        if (hero == null) return;
 
         String targetName = model.getTargetName();
         if (targetName.isBlank()) {
@@ -37,35 +45,61 @@ public class AttackCommandController extends mvc.Controller {
             return;
         }
 
-        String monsterName = monster.getModel().getName();
-        if (monsterName == null || !monsterName.equalsIgnoreCase(targetName)) {
+        Location current = hero.getModel().getCurrentLocation();
+        if (current == null) {
             view.showNoMonster();
             return;
         }
 
-        view.showCombatStart(hero.getModel().getName(), monsterName);
+        Monsters targetDomain = current.getMonsters().stream()
+                .filter(m -> m.getName().equalsIgnoreCase(targetName))
+                .findFirst()
+                .orElse(null);
 
-        while (hero.getModel().isAlive() && monster.getModel().isAlive()) {
+        if (targetDomain == null) {
+            view.showNoMonster();
+            return;
+        }
+
+        MonstersModel target = wrapMonster(targetDomain);
+        if (target == null) {
+            view.showNoMonster();
+            return;
+        }
+
+        view.showCombatStart(hero.getModel().getName(), target.getName());
+
+        while (hero.getModel().isAlive() && target.isAlive()) {
             view.showNewRound();
 
+            // Specials are prepared automatically if possible.
             if (!hero.getModel().isSpecialReady()) hero.specialAction();
-            if (!monster.getModel().isSpecialReady()) monster.specialAction();
+            if (!target.isSpecialReady()) target.specialAction();
 
-            hero.attack(monster.getModel());
-            if (!monster.getModel().isAlive()) break;
+            hero.attack(target);
+            if (!target.isAlive()) break;
 
-            monster.attack(hero.getModel());
+            target.attack(hero.getModel());
             if (!hero.getModel().isAlive()) break;
 
             hero.regenerateResource();
         }
 
-        if (!monster.getModel().isAlive()) {
-            hero.gainXP(monster.getModel().getXpReward());
-            view.showMonsterDefeated(monsterName);
+        if (!target.isAlive()) {
+            current.getMonsters().remove(targetDomain);
+            hero.gainXP(target.getXpReward());
+            view.showMonsterDefeated(target.getName());
         } else if (!hero.getModel().isAlive()) {
             view.showHeroDefeated(hero.getModel().getName());
         }
+    }
+
+    private MonstersModel wrapMonster(Monsters m) {
+        // Wrap domain monster into the right text-ui model.
+        if (m instanceof Dragon d) return new DragonModel(d);
+        if (m instanceof Trolls t) return new TrollsModel(t);
+        if (m instanceof Dwarfs dw) return new DwarfsModel(dw);
+        return null;
     }
 }
 

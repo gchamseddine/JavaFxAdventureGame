@@ -3,9 +3,6 @@ package adventuretextui.gameenginemvc.gameenginecontroller;
 import adventuretextui.combatantsmvc.heroesmvc.heroesview.HeroesView;
 import adventuretextui.combatantsmvc.heroesmvc.mages.MagesController;
 import adventuretextui.combatantsmvc.heroesmvc.mages.MagesModel;
-import adventuretextui.combatantsmvc.monstersmvc.dragons.DragonController;
-import adventuretextui.combatantsmvc.monstersmvc.dragons.DragonModel;
-import adventuretextui.combatantsmvc.monstersmvc.monstersview.MonstersView;
 import adventuretextui.commandmanagermvc.commandmanagercontroller.CommandManagerController;
 import adventuretextui.commandmanagermvc.commandmanagermodel.Command;
 import adventuretextui.commandmanagermvc.commandmanagermodel.CommandManagerModel;
@@ -43,11 +40,9 @@ import adventuretextui.commands.use.UseCommandView;
 import adventuretextui.gameenginemvc.gameenginemodel.TextGameEngineModel;
 import adventuretextui.gameenginemvc.gameengineview.TextGameEngineView;
 import adventuretextui.parser.CommandParser;
+import adventuretextui.world.World;
+import adventuretextui.world.WorldFactory;
 import domain.character.combatants.heroes.Mages;
-import domain.character.combatants.monsters.Dragon;
-import domain.location.Direction;
-import domain.location.Location;
-import domain.location.exits.SimpleExit;
 
 import java.util.Scanner;
 
@@ -76,22 +71,14 @@ public class TextGameEngineController extends mvc.Controller {
     }
 
     public void start() {
-        // Create a tiny world and start the loop.
-        Location roomA = new Location("Start", "A simple test room.");
-        Location roomB = new Location("Hall", "Another room to test moves.");
-        roomA.addExits("north", new SimpleExit(Direction.NORTH, roomB));
-        roomB.addExits("south", new SimpleExit(Direction.SOUTH, roomA));
+        // Load the world from a factory.
+        World world = WorldFactory.createDefaultWorld();
 
-        Mages heroDomain = new Mages("Merlin", "A test mage.", roomA);
-        Dragon monsterDomain = new Dragon("Smaug", "A test dragon.", roomB);
+        Mages heroDomain = new Mages("Merlin", "A test mage.", world.getStartingLocation());
 
         MagesModel heroModel = new MagesModel(heroDomain);
         HeroesView heroView = new HeroesView();
         MagesController hero = new MagesController(heroModel, heroView);
-
-        DragonModel monsterModel = new DragonModel(monsterDomain);
-        MonstersView monsterView = new MonstersView();
-        DragonController monster = new DragonController(monsterModel, monsterView);
 
         CommandParser parser = new CommandParser();
 
@@ -100,7 +87,7 @@ public class TextGameEngineController extends mvc.Controller {
                 new CommandManagerView()
         );
 
-        registerCommands(cmdManager, hero, monster);
+        registerCommands(cmdManager, hero);
 
         model.setRunning(true);
         view.showBanner();
@@ -116,12 +103,12 @@ public class TextGameEngineController extends mvc.Controller {
         }
     }
 
-    private void registerCommands(CommandManagerController cmdManager, MagesController hero, DragonController monster) {
+    private void registerCommands(CommandManagerController cmdManager, MagesController hero) {
         // Register all commands.
         cmdManager.register(new Command() {
             public String getName() { return "status"; }
             public boolean execute(String[] args) {
-                new StatusCommandController(new StatusCommandModel(), new StatusCommandView()).execute(hero, monster);
+                new StatusCommandController(new StatusCommandModel(), new StatusCommandView()).execute(hero);
                 return false;
             }
         });
@@ -130,7 +117,7 @@ public class TextGameEngineController extends mvc.Controller {
             public String getName() { return "attack"; }
             public boolean execute(String[] args) {
                 String target = args.length >= 1 ? args[0] : "";
-                new AttackCommandController(new AttackCommandModel(target), new AttackCommandView()).execute(hero, monster);
+                new AttackCommandController(new AttackCommandModel(target), new AttackCommandView()).execute(hero);
                 return false;
             }
         });
@@ -139,15 +126,6 @@ public class TextGameEngineController extends mvc.Controller {
             public String getName() { return "look"; }
             public boolean execute(String[] args) {
                 new LookCommandController(new LookCommandModel(), new LookCommandView()).execute(hero);
-                return false;
-            }
-        });
-
-        cmdManager.register(new Command() {
-            public String getName() { return "special"; }
-            public boolean execute(String[] args) {
-                hero.specialAction();
-                hero.render();
                 return false;
             }
         });
