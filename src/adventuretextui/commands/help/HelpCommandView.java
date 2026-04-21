@@ -10,7 +10,7 @@ public class HelpCommandView implements mvc.View {
         System.out.println("Available commands:");
         System.out.println("- status");
         System.out.println("- look");
-        System.out.println("- go <dir>");
+        System.out.println("- go <direction-or-room> [code]");
         System.out.println("- take <item>");
         System.out.println("- use <item>");
         System.out.println("- attack <monster>");

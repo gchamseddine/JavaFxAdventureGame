@@ -19,6 +19,7 @@ import domain.items.weapons.IronSword;
 import domain.items.weapons.LongBow;
 import domain.location.Direction;
 import domain.location.Location;
+import domain.location.exits.Exit;
 import domain.location.exits.SecretCodeExit;
 import domain.location.exits.SimpleExit;
 
@@ -60,21 +61,64 @@ public class WorldFactory {
         l.temple = new Location("Losttemple", "this temple as 30 years old");
         l.cavern = new Location("rootcavern", "this cavern ");
         l.village = new Location("village", "the village is ok");
-        l.start = new Location("tower ", "this is the starting's point of the game");
+        l.start = new Location("tower", "this is the starting's point of the game");
         return l;
     }
 
     private static void addExits(Locations l) {
         // Add exits in a separate step.
-        l.dragonLair.addExits("north", new SecretCodeExit(Direction.NORTH, l.cave, 13445));
-        l.cave.addExits("west", new SimpleExit(Direction.WEST, l.oasis));
-        l.oasis.addExits("south", new SimpleExit(Direction.SOUTH, l.temple));
-        l.temple.addExits("east", new SecretCodeExit(Direction.EAST, l.cavern, 1234));
-        l.cavern.addExits("north", new SimpleExit(Direction.NORTH, l.village));
-        l.village.addExits("south", new SecretCodeExit(Direction.SOUTH, l.dragonLair, 2313));
+        registerExit(l.dragonLair, new SecretCodeExit(Direction.NORTH, l.cave, 13445));
+        registerExit(l.cave, new SimpleExit(Direction.WEST, l.oasis));
+        registerExit(l.oasis, new SimpleExit(Direction.SOUTH, l.temple));
+        registerExit(l.temple, new SecretCodeExit(Direction.EAST, l.cavern, 1234));
+        registerExit(l.cavern, new SimpleExit(Direction.NORTH, l.village));
+        registerExit(l.village, new SecretCodeExit(Direction.SOUTH, l.dragonLair, 2313));
 
-        l.start.addExits("east", new SecretCodeExit(Direction.EAST, l.oasis, 234));
-        l.start.addExits("west", new SimpleExit(Direction.WEST, l.village));
+        registerExit(l.start, new SecretCodeExit(Direction.EAST, l.oasis, 234));
+        registerExit(l.start, new SimpleExit(Direction.WEST, l.village));
+    }
+
+    private static void registerExit(Location from, Exit exit) {
+        // Register one exit under direction keys and destination room name.
+        if (from == null || exit == null) return;
+
+        addExitKey(from, exit, directionKey(exit.getExit()));
+        addExitKey(from, exit, directionShort(exit.getExit()));
+
+        Location dest = exit.getDestination();
+        if (dest != null && dest.getName() != null) {
+            String dn = dest.getName().trim().toLowerCase();
+            if (!dn.isEmpty()) {
+                addExitKey(from, exit, dn);
+                addExitKey(from, exit, dn.replace(" ", ""));
+            }
+        }
+    }
+
+    private static void addExitKey(Location from, Exit exit, String key) {
+        // Add a single lookup key for an exit.
+        if (from == null || exit == null || key == null) return;
+        String k = key.trim().toLowerCase();
+        if (k.isEmpty()) return;
+        from.addExits(k, exit);
+    }
+
+    private static String directionKey(Direction d) {
+        // Full direction name.
+        return d == null ? "" : d.name().toLowerCase();
+    }
+
+    private static String directionShort(Direction d) {
+        // Short direction letter.
+        if (d == null) return "";
+        return switch (d) {
+            case NORTH -> "n";
+            case SOUTH -> "s";
+            case EAST -> "e";
+            case WEST -> "w";
+            case UP -> "u";
+            case DOWN -> "d";
+        };
     }
 
     private static void addItems(Locations l) {

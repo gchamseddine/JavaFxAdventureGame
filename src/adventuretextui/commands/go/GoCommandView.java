@@ -22,6 +22,12 @@ public class GoCommandView implements mvc.View {
         System.out.println("No exit " + dir + ".");
     }
 
+    public void showNeedSecretCodeHint() {
+        // Coded door needs a code.
+        if (!visible) return;
+        System.out.println("That exit needs a secret code. Try: go <place-or-direction> <code>");
+    }
+
     public void showMoved(String roomName) {
         // Move success.
         if (!visible) return;

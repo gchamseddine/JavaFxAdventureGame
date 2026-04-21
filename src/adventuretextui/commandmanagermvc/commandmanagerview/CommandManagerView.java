@@ -5,9 +5,8 @@ public class CommandManagerView implements mvc.View {
     private boolean visible = true;
 
     public void showBanner() {
-        // Start text.
+        // Optional banner (welcome is shown by the game engine view).
         if (!visible) return;
-        System.out.println("Text MVC test. Type 'help' for commands.");
     }
 
     public void showPrompt() {

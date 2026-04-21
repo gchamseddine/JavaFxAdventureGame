@@ -37,6 +37,13 @@ public class TextGameEngineView implements mvc.View {
         System.out.println();
     }
 
+    public void showQuitSave(String absolutePath, boolean ok) {
+        // Auto-save when quitting.
+        if (!visible) return;
+        if (ok) System.out.println("Game saved to: " + absolutePath);
+        else System.out.println("Could not save game to: " + absolutePath);
+    }
+
     @Override
     public void hide() {
         // Stop showing this view.

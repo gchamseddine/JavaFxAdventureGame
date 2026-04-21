@@ -2,11 +2,11 @@ package adventuretextui.commands.go;
 
 public class GoCommandModel implements mvc.Model {
 
-    private final String direction;
+    private final String[] args;
 
-    public GoCommandModel(String direction) {
-        // Store direction.
-        this.direction = direction == null ? "" : direction;
+    public GoCommandModel(String[] args) {
+        // Store go arguments (place name or direction, optional code).
+        this.args = args == null ? new String[0] : args;
     }
 
     @Override
@@ -14,9 +14,18 @@ public class GoCommandModel implements mvc.Model {
         // Nothing to run.
     }
 
-    public String getDirection() {
-        // Direction word.
-        return direction;
+    public String getTarget() {
+        // First word: direction or room name.
+        return args.length >= 1 ? args[0] : "";
+    }
+
+    public Integer getOptionalCode() {
+        // Second word: secret code if present.
+        if (args.length < 2) return null;
+        try {
+            return Integer.parseInt(args[1].trim());
+        } catch (NumberFormatException e) {
+            return null;
+        }
     }
 }
-

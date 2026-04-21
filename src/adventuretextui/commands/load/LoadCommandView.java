@@ -7,7 +7,7 @@ public class LoadCommandView implements mvc.View {
     public void showNoSave() {
         // No save file.
         if (!visible) return;
-        System.out.println("No save found.");
+        System.out.println("No save found. Use 'save' first, or pass the full path to 'load'.");
     }
 
     public void showLookingForSave(String absolutePath) {

@@ -53,7 +53,9 @@ import domain.character.combatants.heroes.Assassins;
 import domain.character.combatants.heroes.Mages;
 import domain.character.combatants.heroes.Warriors;
 import adventuretextui.combatantsmvc.heroesmvc.heroescontroller.HeroesController;
+import persistence.uiobjects.UiObjectPersistence;
 
+import java.io.File;
 import java.util.Scanner;
 
 public class TextGameEngineController extends mvc.Controller {
@@ -99,17 +101,43 @@ public class TextGameEngineController extends mvc.Controller {
         HeroesController hero = createHero(sc, world);
         registerCommands(cmdManager, hero, world);
 
-        cmdManager.getView().showBanner();
+        startAutoSaveThread(hero, world, SAVE_FILE_UIOBJECTS, 30_000);
+
         while (model.isRunning()) {
             cmdManager.getView().showPrompt();
             String line = sc.nextLine();
             var parsed = parser.parse(line);
             boolean quit = cmdManager.handle(parsed);
-            if (quit) model.setRunning(false);
+            if (quit) {
+                boolean saved = UiObjectPersistence.save(
+                        SAVE_FILE_UIOBJECTS,
+                        hero.getModel().domainHero(),
+                        world.getAllLocations()
+                );
+                view.showQuitSave(new File(SAVE_FILE_UIOBJECTS).getAbsolutePath(), saved);
+                model.setRunning(false);
+            }
         }
     }
 
     private static final String SAVE_FILE_UIOBJECTS = "savegame_uiobjects.dat";
+
+    private void startAutoSaveThread(HeroesController hero, World world, String fileName, long sleepMs) {
+        // Auto-save in the background while the game runs.
+        Thread t = new Thread(() -> {
+            while (model.isRunning()) {
+                try {
+                    Thread.sleep(sleepMs);
+                } catch (InterruptedException e) {
+                    return;
+                }
+                if (!model.isRunning()) return;
+                UiObjectPersistence.save(fileName, hero.getModel().domainHero(), world.getAllLocations());
+            }
+        });
+        t.setDaemon(true);
+        t.start();
+    }
 
     private HeroesController createHero(Scanner sc, World world) {
         // Build the chosen hero MVC.
@@ -207,8 +235,7 @@ public class TextGameEngineController extends mvc.Controller {
         cmdManager.register(new Command() {
             public String getName() { return "go"; }
             public boolean execute(String[] args) {
-                String dir = args.length >= 1 ? args[0] : "";
-                new GoCommandController(new GoCommandModel(dir), new GoCommandView()).execute(hero);
+                new GoCommandController(new GoCommandModel(args), new GoCommandView()).execute(hero);
                 return false;
             }
         });
@@ -216,8 +243,7 @@ public class TextGameEngineController extends mvc.Controller {
         cmdManager.register(new Command() {
             public String getName() { return "move"; }
             public boolean execute(String[] args) {
-                String dir = args.length >= 1 ? args[0] : "";
-                new GoCommandController(new GoCommandModel(dir), new GoCommandView()).execute(hero);
+                new GoCommandController(new GoCommandModel(args), new GoCommandView()).execute(hero);
                 return false;
             }
         });
