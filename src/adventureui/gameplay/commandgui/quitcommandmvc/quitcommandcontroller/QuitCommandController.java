@@ -5,8 +5,9 @@ import adventureui.gameplay.commandgui.quitcommandmvc.quitcommandview.QuitComman
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.stage.Stage;
+import mvc.Controller;
 
-public class QuitCommandController extends mvc.Controller {
+public class QuitCommandController extends Controller {
 
     private final QuitCommandModel model;
     private final QuitCommandView view;

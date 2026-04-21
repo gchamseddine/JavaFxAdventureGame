@@ -1,8 +1,9 @@
 package adventureui.items.itemView;
 
 import javafx.scene.layout.VBox;
+import mvc.View;
 
-public abstract class ItemView extends VBox implements mvc.View {
+public abstract class ItemView extends VBox implements View {
 
     protected final NameView nameView;
     protected final DescriptionView descView;

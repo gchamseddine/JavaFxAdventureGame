@@ -1,8 +1,9 @@
 package adventureui.items.itemView;
 
-import javafx.scene.control.Label;;
+import javafx.scene.control.Label;
+import mvc.View;
 
-public class NameView extends Label implements mvc.View{
+public class NameView extends Label implements View{
     public NameView() {
         setStyle("-fx-font-size: 10px; -fx-font-weight: bold;");
         setMinWidth(50);

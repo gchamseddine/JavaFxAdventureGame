@@ -2,8 +2,9 @@ package adventureui.gameplay.commandgui.attackcommandmvc.attackcommandview;
 
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import mvc.View;
 
-public class AttackCommandView extends Button implements mvc.View {
+public class AttackCommandView extends Button implements View {
 
     public AttackCommandView(String text, boolean enabled) {
         super(text);

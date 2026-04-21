@@ -3,8 +3,9 @@ package adventureui.combatantsmvc.combatantscontroller;
 import adventureui.combatantsmvc.combatantsmodel.CombatantModel;
 import adventureui.combatantsmvc.combatantsview.HealthBarView;
 import javafx.beans.binding.Bindings;
+import mvc.Controller;
 
-public class HealthBarController extends mvc.Controller{
+public class HealthBarController extends Controller{
 
     private final CombatantModel model;
     private final HealthBarView view;

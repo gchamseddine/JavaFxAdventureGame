@@ -1,8 +1,10 @@
 package adventureui.combatantsmvc.combatantsview;
 
 import javafx.scene.control.Label;
+import mvc.View;
 
-public class BaseAttackView extends Label implements mvc.View {
+public class BaseAttackView extends Label implements View {
+
   public BaseAttackView() {
     setMinWidth(200);
     }

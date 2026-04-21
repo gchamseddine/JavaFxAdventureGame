@@ -2,8 +2,9 @@ package adventureui.gameplay.commandgui.takecommandmvc.takecommandview;
 
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import mvc.View;
 
-public class TakeCommandView extends Button implements mvc.View {
+public class TakeCommandView extends Button implements View {
 
     public TakeCommandView() {
         super("TAKE");

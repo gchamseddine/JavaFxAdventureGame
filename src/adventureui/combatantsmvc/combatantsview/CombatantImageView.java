@@ -1,8 +1,9 @@
 package adventureui.combatantsmvc.combatantsview;
 
 import javafx.scene.image.ImageView;
+import mvc.View;
 
-public class CombatantImageView extends ImageView implements mvc.View{
+public class CombatantImageView extends ImageView implements View{
 
     public CombatantImageView() {
         setFitWidth(140);

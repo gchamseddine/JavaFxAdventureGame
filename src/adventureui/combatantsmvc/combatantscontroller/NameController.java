@@ -2,8 +2,9 @@ package adventureui.combatantsmvc.combatantscontroller;
 
 import adventureui.combatantsmvc.combatantsmodel.CombatantModel;
 import adventureui.combatantsmvc.combatantsview.NameView;
+import mvc.Controller;
 
-public class NameController extends mvc.Controller {
+public class NameController extends Controller {
 
     private final CombatantModel model;
     private final NameView view;

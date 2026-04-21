@@ -9,8 +9,9 @@ import javafx.scene.Scene;
 import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import mvc.Controller;
 
-public class BagCommandController extends mvc.Controller {
+public class BagCommandController extends Controller {
 
     private final BagCommandModel model;
     private final BagCommandView view;

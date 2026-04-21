@@ -4,8 +4,9 @@ import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
+import mvc.View;
 
-public class MoveCommandView extends VBox implements mvc.View {
+public class MoveCommandView extends VBox implements View {
 
     private final Button northWestButton = new Button("↖");
     private final Button northButton     = new Button("↑");

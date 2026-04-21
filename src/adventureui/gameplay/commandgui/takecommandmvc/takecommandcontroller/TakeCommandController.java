@@ -4,8 +4,9 @@ import adventureui.combatantsmvc.heroesmvc.heroesmodel.HeroesModel;
 import adventureui.gameplay.commandgui.takecommandmvc.takecommandmodel.TakeCommandModel;
 import adventureui.gameplay.commandgui.takecommandmvc.takecommandview.TakeCommandView;
 import locationMVC.model.LocationModel;
+import mvc.Controller;
 
-public class TakeCommandController extends mvc.Controller {
+public class TakeCommandController extends Controller {
 
     private final TakeCommandModel model;
     private final TakeCommandView view;

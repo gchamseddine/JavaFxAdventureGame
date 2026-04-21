@@ -1,8 +1,9 @@
 package adventureui.items.itemView;
 
 import javafx.scene.control.Label;
+import mvc.View;
 
-public class DescriptionView extends Label implements mvc.View {
+public class DescriptionView extends Label implements View {
     public DescriptionView() {
         setStyle("-fx-font-size: 10px");
         setMinWidth(50);

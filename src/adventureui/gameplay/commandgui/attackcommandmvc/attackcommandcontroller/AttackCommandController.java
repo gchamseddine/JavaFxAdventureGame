@@ -8,8 +8,9 @@ import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.beans.property.SimpleIntegerProperty;
+import mvc.Controller;
 
-public class AttackCommandController extends mvc.Controller {
+public class AttackCommandController extends Controller {
 
     private final HeroesModel hero;
     private MonstersModel target;

@@ -1,8 +1,9 @@
 package adventureui.items.magicMVC.magicView;
 
 import javafx.scene.control.Label;
+import mvc.View;
 
-public class PowerView extends Label implements mvc.View {
+public class PowerView extends Label implements View {
     
     @Override
     public void hide() {

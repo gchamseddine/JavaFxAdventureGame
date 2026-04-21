@@ -1,7 +1,6 @@
 package gamemapMVC.view;
 
 import mvc.View;
-import gamemapMVC.model.GameMapModel;
 import locationMVC.view.LocationView;
 
 import javafx.geometry.Insets;
@@ -28,16 +27,27 @@ public class GameMapView extends BorderPane implements View {
         this.setTop(header);
     }
 
-    @Override public void show() { this.setVisible(true); }
-    @Override public void hide() { this.setVisible(false); }
-
-    // --- Le controller applique le thème de la map ---
-    public void applyTheme(GameMapModel model) {
-        this.setStyle("-fx-background-color: " + model.getBackgroundColor() + ";");
+    @Override
+    public void show() {
+        setVisible(true);
+        setManaged(true);
+        setDisable(false);
     }
 
-    public void update(GameMapModel model, String currentLocationDesc) {
-        mapName.setText(model.getNameOfMap());
+    @Override
+    public void hide() {
+        setVisible(false);
+        setManaged(false);
+        setDisable(true);
+    }
+
+    // --- Le controller applique le thème de la map ---
+    public void applyTheme(String backgroundColor) {
+        this.setStyle("-fx-background-color: " + backgroundColor + ";");
+    }
+
+    public void update(String mapDisplayName, String currentLocationDesc) {
+        mapName.setText(mapDisplayName);
         locationDesc.setText(currentLocationDesc);
     }
 

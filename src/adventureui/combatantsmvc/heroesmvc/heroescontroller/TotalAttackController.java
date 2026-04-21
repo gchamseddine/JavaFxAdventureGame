@@ -3,8 +3,9 @@ package adventureui.combatantsmvc.heroesmvc.heroescontroller;
 import adventureui.combatantsmvc.heroesmvc.heroesmodel.HeroesModel;
 import adventureui.combatantsmvc.heroesmvc.heroesview.TotalAttackView;
 import javafx.beans.binding.Bindings;
+import mvc.Controller;
 
-public class TotalAttackController extends mvc.Controller {
+public class TotalAttackController extends Controller {
 
     private final HeroesModel model;
     private final TotalAttackView view;

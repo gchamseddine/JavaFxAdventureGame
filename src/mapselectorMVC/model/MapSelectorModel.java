@@ -17,6 +17,7 @@ public class MapSelectorModel implements Model {
 
     @Override
     public void run() {
+        availableMaps.clear();
         availableMaps.add(new JungleMapModel());
         availableMaps.add(new DungeonMapModel());
     }

@@ -4,8 +4,9 @@ import domain.character.combatants.heroes.Heroes;
 import domain.items.Item;
 import javafx.beans.property.*;
 import javafx.scene.image.Image;
+import mvc.Model;
 
-public abstract class ItemModel implements mvc.Model {
+public abstract class ItemModel implements Model {
 
     protected final Item domain;
 

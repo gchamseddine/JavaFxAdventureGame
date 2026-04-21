@@ -9,6 +9,11 @@ import gamemapMVC.controller.GameMapController;
 import mapselectorMVC.model.MapSelectorModel;
 import mapselectorMVC.view.MapSelectorView;
 import mapselectorMVC.controller.MapSelectorController;
+import javafx.scene.layout.VBox;
+import javafx.scene.control.Label;
+import adventureui.combatantsmvc.heroesmvc.assassins.AssassinsModel;
+import adventureui.combatantsmvc.heroesmvc.heroesmodel.HeroesModel;
+import domain.character.combatants.heroes.Assassins;
 
 public class GameController extends Controller {
 
@@ -40,7 +45,8 @@ public class GameController extends Controller {
         ((GameModel) model).setSelectedMap(selectedMap);
 
         GameMapView       gameMapView       = new GameMapView();
-        GameMapController gameMapController = new GameMapController(selectedMap, gameMapView);
+        HeroesModel hero = new AssassinsModel(new Assassins("Player", "Default hero", selectedMap.getStartingLocation()));
+        GameMapController gameMapController = new GameMapController(hero, selectedMap, gameMapView);
 
         subControllers.add(gameMapController);
         gameMapController.start();
@@ -49,5 +55,15 @@ public class GameController extends Controller {
         ((GameView) view).getBackButton().setOnAction(e -> showSelector());
 
         ((GameView) view).showWithRightPanel(gameMapView);
+
+        // Panneau de commandes à droite (déplacements) via adventureui
+        if (gameMapController.getMoveCommandView() != null) {
+            VBox right = new VBox(12);
+            right.getChildren().addAll(
+                    new Label("COMMANDES"),
+                    gameMapController.getMoveCommandView()
+            );
+            ((GameView) view).setRightContent(right);
+        }
     }
 }

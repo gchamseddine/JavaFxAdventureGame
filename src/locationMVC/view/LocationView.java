@@ -1,7 +1,6 @@
 package locationMVC.view;
 
 import mvc.View;
-import locationMVC.model.LocationModel;
 import domain.location.exits.Exit;
 import domain.items.Item;
 import domain.character.combatants.monsters.Monsters;
@@ -10,13 +9,22 @@ import domain.character.npcs.Creatures;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 
+import java.util.Map;
+
 public class LocationView extends GridPane implements View {
 
-    private static final int GRID_SIZE = LocationModel.GRID_SIZE;
+    private static final int GRID_SIZE = 9;
     private static final int CELL_SIZE = 64;
+
+    @FunctionalInterface
+    public interface CellContentProvider {
+        Object getCellContent(int row, int col);
+    }
 
     // --- Thème visuel ---
     private String backgroundColor = "#1a1a2e";
@@ -33,10 +41,18 @@ public class LocationView extends GridPane implements View {
     // --- mvc.View ---
 
     @Override
-    public void show() { this.setVisible(true); }
+    public void show() {
+        setVisible(true);
+        setManaged(true);
+        setDisable(false);
+    }
 
     @Override
-    public void hide() { this.setVisible(false); }
+    public void hide() {
+        setVisible(false);
+        setManaged(false);
+        setDisable(true);
+    }
 
     // --- Thème ---
 
@@ -53,16 +69,16 @@ public class LocationView extends GridPane implements View {
 
     // --- Mise à jour ---
 
-    public void update(LocationModel model) {
+    public void update(CellContentProvider contentProvider, int playerRow, int playerCol) {
         this.getChildren().clear();
         for (int row = 0; row < GRID_SIZE; row++)
             for (int col = 0; col < GRID_SIZE; col++)
-                this.add(buildCell(row, col, model.getCellContent(row, col)), col, row);
+                this.add(buildCell(row, col, contentProvider.getCellContent(row, col), row == playerRow && col == playerCol), col, row);
     }
 
     // --- Construction d'une case ---
 
-    private StackPane buildCell(int row, int col, Object content) {
+    private StackPane buildCell(int row, int col, Object content, boolean isPlayerHere) {
         StackPane cell = new StackPane();
         cell.setPrefSize(CELL_SIZE, CELL_SIZE);
 
@@ -73,11 +89,28 @@ public class LocationView extends GridPane implements View {
         cell.setStyle("-fx-background-color: " + bg + "; -fx-border-color: " + borderColor + "; -fx-border-width: 1;");
 
         if (content != null) {
-            Label label = new Label(getCellText(content));
-            label.setWrapText(true);
-            label.setAlignment(Pos.CENTER);
-            label.setStyle(getCellStyle(content));
-            cell.getChildren().add(label);
+            Image img = resolveImage(content);
+            if (img != null) {
+                ImageView iv = new ImageView(img);
+                iv.setFitWidth(44);
+                iv.setFitHeight(44);
+                iv.setPreserveRatio(true);
+                iv.setSmooth(true);
+                cell.getChildren().add(iv);
+            } else {
+                Label label = new Label(getCellText(content));
+                label.setWrapText(true);
+                label.setAlignment(Pos.CENTER);
+                label.setStyle(getCellStyle(content));
+                cell.getChildren().add(label);
+            }
+        }
+
+        if (isPlayerHere) {
+            Label player = new Label("🙂");
+            player.setStyle("-fx-font-size: 18;");
+            StackPane.setAlignment(player, Pos.TOP_LEFT);
+            cell.getChildren().add(player);
         }
 
         return cell;
@@ -97,5 +130,35 @@ public class LocationView extends GridPane implements View {
         if (content instanceof Monsters)  return "-fx-text-fill: #ff4444; -fx-font-size: 10;";
         if (content instanceof Creatures) return "-fx-text-fill: #44aaff; -fx-font-size: 10;";
         return "";
+    }
+
+    private static final Map<Class<?>, String> IMAGE_BY_DOMAIN_CLASS = Map.ofEntries(
+            Map.entry(domain.items.weapons.LongBow.class, "/ressources/images/longbow.png"),
+            Map.entry(domain.items.weapons.IronSword.class, "/ressources/images/sword.png"),
+            Map.entry(domain.items.weapons.BattleAxe.class, "/ressources/images/battleaxe.png"),
+
+            Map.entry(domain.items.magic.IceWand.class, "/ressources/images/icewand.png"),
+            Map.entry(domain.items.magic.HealingWand.class, "/ressources/images/healingwand.png"),
+            Map.entry(domain.items.magic.FireWand.class, "/ressources/images/firewand.png"),
+
+            Map.entry(domain.items.food.CookedMeat.class, "/ressources/images/cookedmeat.png"),
+            Map.entry(domain.items.food.HealingPotion.class, "/ressources/images/potion.png"),
+            Map.entry(domain.items.food.Apple.class, "/ressources/images/apple.png"),
+
+            Map.entry(domain.items.equipment.WoodenShield.class, "/ressources/images/shield.png"),
+            Map.entry(domain.items.equipment.LeatherArmor.class, "/ressources/images/armor.png"),
+
+            Map.entry(domain.character.combatants.monsters.Dragon.class, "/ressources/images/dragon.jpg"),
+            Map.entry(domain.character.combatants.monsters.Trolls.class, "/ressources/images/troll.jpg")
+    );
+
+    private Image resolveImage(Object content) {
+        String path = IMAGE_BY_DOMAIN_CLASS.get(content.getClass());
+        if (path == null) return null;
+        try {
+            return new Image(java.util.Objects.requireNonNull(getClass().getResourceAsStream(path)));
+        } catch (Exception e) {
+            return null;
+        }
     }
 }

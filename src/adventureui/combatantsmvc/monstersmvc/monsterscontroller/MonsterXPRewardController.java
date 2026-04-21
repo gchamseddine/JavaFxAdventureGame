@@ -3,8 +3,9 @@ package adventureui.combatantsmvc.monstersmvc.monsterscontroller;
 import adventureui.combatantsmvc.monstersmvc.monstersmodel.MonstersModel;
 import adventureui.combatantsmvc.monstersmvc.monstersview.MonsterXPRewardView;
 import javafx.beans.binding.Bindings;
+import mvc.Controller;
 
-public class MonsterXPRewardController extends mvc.Controller {
+public class MonsterXPRewardController extends Controller {
 
     private final MonstersModel model;
     private final MonsterXPRewardView view;

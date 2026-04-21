@@ -1,8 +1,9 @@
 package adventureui.items.foodMVC.foodView;
 
 import javafx.scene.control.Label;
+import mvc.View;
 
-public class HealView extends Label implements mvc.View {
+public class HealView extends Label implements View {
 
     @Override
     public void hide() {

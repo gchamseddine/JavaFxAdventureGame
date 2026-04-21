@@ -16,9 +16,16 @@ public class LocationController extends Controller {
     }
 
     public void start() {
-        ((LocationModel) model).run();
-        ((LocationView) view).update((LocationModel) model);
+        LocationModel m = (LocationModel) model;
+        m.run();
+        refresh();
         view.show();
+    }
+
+    public void refresh() {
+        LocationModel m = (LocationModel) model;
+        LocationView v = (LocationView) view;
+        v.update(m::getCellContent, m.getPlayerRow(), m.getPlayerCol());
     }
 
     // --- Le controller applique le thème à la vue ---

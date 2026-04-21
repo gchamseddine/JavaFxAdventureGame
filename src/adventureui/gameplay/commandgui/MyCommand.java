@@ -1,4 +1,6 @@
 package adventureui.gameplay.commandgui;
 
-public interface MyCommand extends mvc.Model {
+import mvc.Model;
+
+public interface MyCommand extends Model {
 }

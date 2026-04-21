@@ -1,8 +1,9 @@
 package adventureui.items.bagMVC.bagView;
 
 import javafx.scene.control.Label;
+import mvc.View;
 
-public class BagCountView extends Label implements mvc.View {
+public class BagCountView extends Label implements View {
 
     @Override
     public void hide() {

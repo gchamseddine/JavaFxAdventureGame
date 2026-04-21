@@ -1,8 +1,9 @@
 package adventureui.combatantsmvc.combatantsview;
 
 import javafx.scene.layout.VBox;
+import mvc.View;
 
-public abstract class CombatantView extends VBox implements mvc.View {
+public abstract class CombatantView extends VBox implements View {
 
     protected final CombatantImageView imageView;
     protected final NameView nameView;

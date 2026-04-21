@@ -1,8 +1,9 @@
 package adventureui.items.equipmentMVC.equipmentView;
 
 import javafx.scene.control.Label;
+import mvc.View;
 
-public class DefenseView extends Label implements mvc.View {
+public class DefenseView extends Label implements View {
     
     @Override
     public void hide() {

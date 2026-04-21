@@ -3,8 +3,9 @@ package adventureui.gameplay.commandgui.movecommandmvc.movecommandmodel;
 import adventureui.combatantsmvc.heroesmvc.heroesmodel.HeroesModel;
 import domain.location.exits.Exit;
 import locationMVC.model.LocationModel;
+import mvc.Model;
 
-public class MoveCommandModel implements mvc.Model {
+public class MoveCommandModel implements Model {
 
     private final HeroesModel hero;
     private LocationModel locationModel;

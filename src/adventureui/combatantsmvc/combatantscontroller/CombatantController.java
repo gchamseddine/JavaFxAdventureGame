@@ -2,8 +2,9 @@ package adventureui.combatantsmvc.combatantscontroller;
 
 import adventureui.combatantsmvc.combatantsmodel.CombatantModel;
 import adventureui.combatantsmvc.combatantsview.CombatantView;
+import mvc.Controller;
 
-public abstract class CombatantController extends mvc.Controller {
+public abstract class CombatantController extends Controller {
 
     protected final CombatantModel model;
     protected final CombatantView view;

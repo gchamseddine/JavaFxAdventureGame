@@ -34,8 +34,19 @@ public class MapSelectorView extends VBox implements View {
         this.getChildren().addAll(title, subtitle, buttonsBox);
     }
 
-    @Override public void show() { this.setVisible(true); }
-    @Override public void hide() { this.setVisible(false); }
+    @Override
+    public void show() {
+        setVisible(true);
+        setManaged(true);
+        setDisable(false);
+    }
+
+    @Override
+    public void hide() {
+        setVisible(false);
+        setManaged(false);
+        setDisable(true);
+    }
 
     public void addMapButton(String name, String emptyCellColor, String borderColor) {
         Button btn = new Button(name);

@@ -3,8 +3,9 @@ package adventureui.combatantsmvc.heroesmvc.heroescontroller;
 import adventureui.combatantsmvc.heroesmvc.heroesmodel.HeroesModel;
 import adventureui.combatantsmvc.heroesmvc.heroesview.LocationView;
 import javafx.beans.binding.Bindings;
+import mvc.Controller;
 
-public class LocationController extends mvc.Controller{
+public class LocationController extends Controller{
 
     private final HeroesModel model;
     private final LocationView view;

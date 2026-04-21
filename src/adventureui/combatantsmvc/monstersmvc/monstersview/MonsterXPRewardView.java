@@ -1,8 +1,9 @@
 package adventureui.combatantsmvc.monstersmvc.monstersview;
 
 import javafx.scene.control.Label;
+import mvc.View;
 
-public class MonsterXPRewardView extends Label implements mvc.View {
+public class MonsterXPRewardView extends Label implements View {
 
 
     public MonsterXPRewardView() {

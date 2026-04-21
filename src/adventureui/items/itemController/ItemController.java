@@ -2,8 +2,9 @@ package adventureui.items.itemController;
 
 import adventureui.items.itemModel.ItemModel;
 import adventureui.items.itemView.ItemView;
+import mvc.Controller;
 
-public class ItemController extends mvc.Controller {
+public class ItemController extends Controller {
     private final ItemModel model;
     private final ItemView view;
 

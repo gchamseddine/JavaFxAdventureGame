@@ -4,8 +4,9 @@ import adventureui.combatantsmvc.heroesmvc.heroesmodel.HeroesModel;
 import adventureui.gameplay.commandgui.movecommandmvc.movecommandmodel.MoveCommandModel;
 import adventureui.gameplay.commandgui.movecommandmvc.movecommandview.MoveCommandView;
 import locationMVC.model.LocationModel;
+import mvc.Controller;
 
-public class MoveCommandController extends mvc.Controller {
+public class MoveCommandController extends Controller {
 
     private final HeroesModel hero;
     private final MoveCommandView view;
