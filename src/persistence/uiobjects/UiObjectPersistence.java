@@ -46,7 +46,7 @@ public class UiObjectPersistence {
             if (!(obj instanceof SaveGame)) return null;
             return (SaveGame) obj;
         } catch (IOException | ClassNotFoundException e) {
-            return null;
+            throw new RuntimeException("Load failed for " + file.getAbsolutePath(), e);
         }
     }
 }

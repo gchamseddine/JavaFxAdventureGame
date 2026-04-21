@@ -10,6 +10,18 @@ public class LoadCommandView implements mvc.View {
         System.out.println("No save found.");
     }
 
+    public void showLookingForSave(String absolutePath) {
+        // Print where we look for the file.
+        if (!visible) return;
+        System.out.println("Looking for save at: " + absolutePath);
+    }
+
+    public void showLoadFailed(String reason) {
+        // Load failed for a reason.
+        if (!visible) return;
+        System.out.println("Load failed: " + reason);
+    }
+
     public void showLoadedHero(String name, int level, int hp, int maxHp, String room) {
         // Loaded hero summary.
         if (!visible) return;

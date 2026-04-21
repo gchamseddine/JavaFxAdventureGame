@@ -66,15 +66,15 @@ public class WorldFactory {
 
     private static void addExits(Locations l) {
         // Add exits in a separate step.
-        l.dragonLair.addExits(l.cave.getName(), new SecretCodeExit(Direction.NORTH, l.cave, 13445));
-        l.cave.addExits(l.oasis.getName(), new SimpleExit(Direction.WEST, l.oasis));
-        l.oasis.addExits(l.temple.getName(), new SimpleExit(Direction.SOUTH, l.temple));
-        l.temple.addExits(l.cavern.getName(), new SecretCodeExit(Direction.EAST, l.cavern, 1234));
-        l.cavern.addExits(l.village.getName(), new SimpleExit(Direction.NORTH, l.village));
-        l.village.addExits(l.dragonLair.getName(), new SecretCodeExit(Direction.SOUTH, l.dragonLair, 2313));
+        l.dragonLair.addExits("north", new SecretCodeExit(Direction.NORTH, l.cave, 13445));
+        l.cave.addExits("west", new SimpleExit(Direction.WEST, l.oasis));
+        l.oasis.addExits("south", new SimpleExit(Direction.SOUTH, l.temple));
+        l.temple.addExits("east", new SecretCodeExit(Direction.EAST, l.cavern, 1234));
+        l.cavern.addExits("north", new SimpleExit(Direction.NORTH, l.village));
+        l.village.addExits("south", new SecretCodeExit(Direction.SOUTH, l.dragonLair, 2313));
 
-        l.start.addExits(l.oasis.getName(), new SecretCodeExit(Direction.EAST, l.oasis, 234));
-        l.start.addExits(l.village.getName(), new SimpleExit(Direction.WEST, l.village));
+        l.start.addExits("east", new SecretCodeExit(Direction.EAST, l.oasis, 234));
+        l.start.addExits("west", new SimpleExit(Direction.WEST, l.village));
     }
 
     private static void addItems(Locations l) {

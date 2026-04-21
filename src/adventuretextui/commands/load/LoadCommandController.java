@@ -9,6 +9,7 @@ import persistence.uiobjects.DomainFactories;
 import persistence.uiobjects.SaveGame;
 import persistence.uiobjects.UiObjectPersistence;
 
+import java.io.File;
 import java.util.List;
 
 public class LoadCommandController extends mvc.Controller {
@@ -39,7 +40,14 @@ public class LoadCommandController extends mvc.Controller {
         if (allLocations == null) return;
 
         String file = model.getFileName().isBlank() ? defaultFileName : model.getFileName();
-        SaveGame save = UiObjectPersistence.load(file);
+        view.showLookingForSave(new File(file).getAbsolutePath());
+        SaveGame save;
+        try {
+            save = UiObjectPersistence.load(file);
+        } catch (RuntimeException e) {
+            view.showLoadFailed(e.getMessage());
+            return;
+        }
         if (save == null || save.hero == null) {
             view.showNoSave();
             return;
