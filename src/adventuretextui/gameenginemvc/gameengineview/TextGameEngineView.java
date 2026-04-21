@@ -7,7 +7,34 @@ public class TextGameEngineView implements mvc.View {
     public void showBanner() {
         // Start message.
         if (!visible) return;
-        System.out.println("Text MVC game.");
+        System.out.println("Welcome to the Adventure Jungle Game!");
+        System.out.println("Type 'help' to see available commands.");
+        System.out.println();
+    }
+
+    public void showHeroChoice() {
+        // Ask the player to pick a hero.
+        if (!visible) return;
+        System.out.println("Choose your hero type:");
+        System.out.println("1) Warrior");
+        System.out.println("2) Mage");
+        System.out.println("3) Assassin");
+        System.out.print("> ");
+    }
+
+    public void showInvalidHeroChoice() {
+        // Invalid hero selection.
+        if (!visible) return;
+        System.out.println("Invalid choice. Default hero: Warrior.");
+    }
+
+    public void showHeroChosen(String heroName, String roomName) {
+        // Confirm chosen hero.
+        if (!visible) return;
+        System.out.println();
+        System.out.println("Starting in: " + roomName);
+        System.out.println("Good luck, " + heroName + "!");
+        System.out.println();
     }
 
     @Override

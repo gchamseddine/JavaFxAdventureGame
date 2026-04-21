@@ -28,6 +28,12 @@ public class AttackCommandView implements mvc.View {
         System.out.println("\nNew Round");
     }
 
+    public void showRoundStatus() {
+        // Status header for the round.
+        if (!visible) return;
+        System.out.println("Status:");
+    }
+
     public void showMonsterDefeated(String name) {
         // Monster death message.
         if (!visible) return;

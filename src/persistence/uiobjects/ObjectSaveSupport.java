@@ -28,11 +28,15 @@ public class ObjectSaveSupport {
         s.roomName = hero.getstartingRoom() == null ? null : hero.getstartingRoom().getName();
 
         for (Item it : hero.getBag().getItems()) {
-            if (it != null) s.bagItemNames.add(it.getName());
+            if (it == null) continue;
+            s.bagItemNames.add(it.getName());
+            s.bagItemTypes.add(it.getClass().getName());
         }
 
         s.equippedWeaponName = hero.getEquippedWeapon() == null ? null : hero.getEquippedWeapon().getName();
         s.equippedArmorName = hero.getEquippedEquipment() == null ? null : hero.getEquippedEquipment().getName();
+        s.equippedWeaponType = hero.getEquippedWeapon() == null ? null : hero.getEquippedWeapon().getClass().getName();
+        s.equippedArmorType = hero.getEquippedEquipment() == null ? null : hero.getEquippedEquipment().getClass().getName();
         return s;
     }
 
@@ -43,13 +47,16 @@ public class ObjectSaveSupport {
         s.desc = loc.getDesc();
 
         for (Item it : loc.getObjects()) {
-            if (it != null) s.itemNames.add(it.getName());
+            if (it == null) continue;
+            s.itemNames.add(it.getName());
+            s.itemTypes.add(it.getClass().getName());
         }
 
         for (Monsters m : loc.getMonsters()) {
             if (m == null) continue;
             SaveGame.MonsterState ms = new SaveGame.MonsterState();
             ms.name = m.getName();
+            ms.type = m.getClass().getName();
             ms.currentHp = m.getCurrentHealth();
             ms.maxHp = m.getMaxHealth();
             ms.xpReward = m.getXpReward();

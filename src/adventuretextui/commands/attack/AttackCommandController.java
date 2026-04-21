@@ -1,6 +1,8 @@
 package adventuretextui.commands.attack;
 
 import adventuretextui.combatantsmvc.heroesmvc.heroescontroller.HeroesController;
+import adventuretextui.combatantsmvc.monstersmvc.monsterscontroller.MonstersController;
+import adventuretextui.combatantsmvc.monstersmvc.monstersview.MonstersView;
 import adventuretextui.combatantsmvc.monstersmvc.dragons.DragonModel;
 import adventuretextui.combatantsmvc.monstersmvc.dwarfs.DwarfsModel;
 import adventuretextui.combatantsmvc.monstersmvc.monstersmodel.MonstersModel;
@@ -67,10 +69,15 @@ public class AttackCommandController extends mvc.Controller {
             return;
         }
 
+        MonstersController targetController = new MonstersController(target, new MonstersView());
+
         view.showCombatStart(hero.getModel().getName(), target.getName());
 
         while (hero.getModel().isAlive() && target.isAlive()) {
             view.showNewRound();
+            view.showRoundStatus();
+            hero.render();
+            targetController.render();
 
             // Specials are prepared automatically if possible.
             if (!hero.getModel().isSpecialReady()) hero.specialAction();

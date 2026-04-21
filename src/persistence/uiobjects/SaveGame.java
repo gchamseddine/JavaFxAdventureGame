@@ -27,8 +27,11 @@ public class SaveGame implements Serializable {
         public String roomName;
 
         public List<String> bagItemNames = new ArrayList<>();
+        public List<String> bagItemTypes = new ArrayList<>();
         public String equippedWeaponName;
         public String equippedArmorName;
+        public String equippedWeaponType;
+        public String equippedArmorType;
     }
 
     public static class LocationState implements Serializable {
@@ -37,6 +40,7 @@ public class SaveGame implements Serializable {
         public String name;
         public String desc;
         public List<String> itemNames = new ArrayList<>();
+        public List<String> itemTypes = new ArrayList<>();
         public List<MonsterState> monsters = new ArrayList<>();
     }
 
@@ -44,6 +48,7 @@ public class SaveGame implements Serializable {
         @Serial private static final long serialVersionUID = 1L;
 
         public String name;
+        public String type;
         public int currentHp;
         public int maxHp;
         public int xpReward;

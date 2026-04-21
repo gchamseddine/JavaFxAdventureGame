@@ -1,8 +1,12 @@
 package adventuretextui.gameenginemvc.gameenginecontroller;
 
 import adventuretextui.combatantsmvc.heroesmvc.heroesview.HeroesView;
+import adventuretextui.combatantsmvc.heroesmvc.assassins.AssassinsController;
+import adventuretextui.combatantsmvc.heroesmvc.assassins.AssassinsModel;
 import adventuretextui.combatantsmvc.heroesmvc.mages.MagesController;
 import adventuretextui.combatantsmvc.heroesmvc.mages.MagesModel;
+import adventuretextui.combatantsmvc.heroesmvc.warriors.WarriorsController;
+import adventuretextui.combatantsmvc.heroesmvc.warriors.WarriorsModel;
 import adventuretextui.commandmanagermvc.commandmanagercontroller.CommandManagerController;
 import adventuretextui.commandmanagermvc.commandmanagermodel.Command;
 import adventuretextui.commandmanagermvc.commandmanagermodel.CommandManagerModel;
@@ -22,6 +26,9 @@ import adventuretextui.commands.help.HelpCommandView;
 import adventuretextui.commands.look.LookCommandController;
 import adventuretextui.commands.look.LookCommandModel;
 import adventuretextui.commands.look.LookCommandView;
+import adventuretextui.commands.load.LoadCommandController;
+import adventuretextui.commands.load.LoadCommandModel;
+import adventuretextui.commands.load.LoadCommandView;
 import adventuretextui.commands.quit.QuitCommandController;
 import adventuretextui.commands.quit.QuitCommandModel;
 import adventuretextui.commands.quit.QuitCommandView;
@@ -42,7 +49,10 @@ import adventuretextui.gameenginemvc.gameengineview.TextGameEngineView;
 import adventuretextui.parser.CommandParser;
 import adventuretextui.world.World;
 import adventuretextui.world.WorldFactory;
+import domain.character.combatants.heroes.Assassins;
 import domain.character.combatants.heroes.Mages;
+import domain.character.combatants.heroes.Warriors;
+import adventuretextui.combatantsmvc.heroesmvc.heroescontroller.HeroesController;
 
 import java.util.Scanner;
 
@@ -74,12 +84,6 @@ public class TextGameEngineController extends mvc.Controller {
         // Load the world from a factory.
         World world = WorldFactory.createDefaultWorld();
 
-        Mages heroDomain = new Mages("Merlin", "A test mage.", world.getStartingLocation());
-
-        MagesModel heroModel = new MagesModel(heroDomain);
-        HeroesView heroView = new HeroesView();
-        MagesController hero = new MagesController(heroModel, heroView);
-
         CommandParser parser = new CommandParser();
 
         CommandManagerController cmdManager = new CommandManagerController(
@@ -87,12 +91,14 @@ public class TextGameEngineController extends mvc.Controller {
                 new CommandManagerView()
         );
 
-        registerCommands(cmdManager, hero);
+        Scanner sc = new Scanner(System.in);
 
         model.setRunning(true);
         view.showBanner();
 
-        Scanner sc = new Scanner(System.in);
+        HeroesController hero = createHero(sc, world);
+        registerCommands(cmdManager, hero, world);
+
         cmdManager.getView().showBanner();
         while (model.isRunning()) {
             cmdManager.getView().showPrompt();
@@ -103,7 +109,57 @@ public class TextGameEngineController extends mvc.Controller {
         }
     }
 
-    private void registerCommands(CommandManagerController cmdManager, MagesController hero) {
+    private static final String SAVE_FILE_UIOBJECTS = "savegame_uiobjects.dat";
+
+    private HeroesController createHero(Scanner sc, World world) {
+        // Build the chosen hero MVC.
+        if (sc == null) throw new IllegalArgumentException("scanner required");
+        if (world == null) throw new IllegalArgumentException("world required");
+
+        view.showHeroChoice();
+        int choice;
+        try {
+            choice = Integer.parseInt(sc.nextLine().trim());
+        } catch (Exception e) {
+            choice = 1;
+        }
+
+        HeroesView heroView = new HeroesView();
+
+        return switch (choice) {
+            case 2 -> {
+                Mages heroDomain = new Mages("Merlin", "Wise and powerful", world.getStartingLocation());
+                MagesModel heroModel = new MagesModel(heroDomain);
+                HeroesController hero = new MagesController(heroModel, heroView);
+                view.showHeroChosen(heroDomain.getName(), heroDomain.getstartingRoom().getName());
+                yield hero;
+            }
+            case 3 -> {
+                Assassins heroDomain = new Assassins("Legolas", "Swift and precise", world.getStartingLocation());
+                AssassinsModel heroModel = new AssassinsModel(heroDomain);
+                HeroesController hero = new AssassinsController(heroModel, heroView);
+                view.showHeroChosen(heroDomain.getName(), heroDomain.getstartingRoom().getName());
+                yield hero;
+            }
+            case 1 -> {
+                Warriors heroDomain = new Warriors("Hercule", "Strong and fearless", world.getStartingLocation());
+                WarriorsModel heroModel = new WarriorsModel(heroDomain);
+                HeroesController hero = new WarriorsController(heroModel, heroView);
+                view.showHeroChosen(heroDomain.getName(), heroDomain.getstartingRoom().getName());
+                yield hero;
+            }
+            default -> {
+                view.showInvalidHeroChoice();
+                Warriors heroDomain = new Warriors("Hercule", "Strong and fearless", world.getStartingLocation());
+                WarriorsModel heroModel = new WarriorsModel(heroDomain);
+                HeroesController hero = new WarriorsController(heroModel, heroView);
+                view.showHeroChosen(heroDomain.getName(), heroDomain.getstartingRoom().getName());
+                yield hero;
+            }
+        };
+    }
+
+    private void registerCommands(CommandManagerController cmdManager, HeroesController hero, World world) {
         // Register all commands.
         cmdManager.register(new Command() {
             public String getName() { return "status"; }
@@ -187,6 +243,16 @@ public class TextGameEngineController extends mvc.Controller {
             public String getName() { return "help"; }
             public boolean execute(String[] args) {
                 new HelpCommandController(new HelpCommandModel(), new HelpCommandView()).execute();
+                return false;
+            }
+        });
+
+        cmdManager.register(new Command() {
+            public String getName() { return "load"; }
+            public boolean execute(String[] args) {
+                String file = args.length >= 1 ? args[0] : "";
+                new LoadCommandController(new LoadCommandModel(file), new LoadCommandView())
+                        .execute(hero, world.getAllLocations(), SAVE_FILE_UIOBJECTS);
                 return false;
             }
         });
