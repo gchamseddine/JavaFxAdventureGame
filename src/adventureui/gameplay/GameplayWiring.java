@@ -46,9 +46,17 @@ public final class GameplayWiring {
 
     public static HeroMonsterPanels wireHeroAndMonster(HeroesModel hero, MonstersModel monster) {
         HeroView heroView = new HeroView();
-        new HeroController(hero, heroView);
+        if (hero != null) {
+            new HeroController(hero, heroView);
+        } else {
+            heroView.hide();
+        }
         MonsterView monsterView = new MonsterView();
-        new MonsterController(monster, monsterView);
+        if (monster != null) {
+            new MonsterController(monster, monsterView);
+        } else {
+            monsterView.hide();
+        }
         return new HeroMonsterPanels(heroView, monsterView);
     }
 
@@ -68,7 +76,12 @@ public final class GameplayWiring {
 
     public static WiredAttack wireAttack(HeroesModel hero, MonstersModel monster) {
         AttackCommandView attackView = newAttackCommandView();
-        AttackCommandController attackController = new AttackCommandController(hero, monster, attackView);
+        AttackCommandController attackController = null;
+        if (hero != null && monster != null) {
+            attackController = new AttackCommandController(hero, monster, attackView);
+        } else {
+            attackView.hide();
+        }
         return new WiredAttack(attackView, attackController);
     }
 
@@ -97,7 +110,11 @@ public final class GameplayWiring {
             LocationModel locationModel,
             EventHandler<ActionEvent> afterTake) {
         TakeCommandView takeView = new TakeCommandView();
-        new TakeCommandController(hero, locationModel, takeView);
+        if (hero != null && locationModel != null) {
+            new TakeCommandController(hero, locationModel, takeView);
+        } else {
+            takeView.hide();
+        }
         if (afterTake != null) {
             takeView.addEventHandler(ActionEvent.ACTION, afterTake);
         }
@@ -106,7 +123,11 @@ public final class GameplayWiring {
 
     public static BagCommandView wireBag(Stage stage, BagModel bagModel, HeroesModel hero) {
         BagCommandView bagView = new BagCommandView();
-        new BagCommandController(new BagCommandModel(), bagView, stage, bagModel, hero.getHero(), hero);
+        if (stage != null && bagModel != null && hero != null && hero.getHero() != null) {
+            new BagCommandController(new BagCommandModel(), bagView, stage, bagModel, hero.getHero(), hero);
+        } else {
+            bagView.hide();
+        }
         return bagView;
     }
 }

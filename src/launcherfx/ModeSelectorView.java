@@ -47,5 +47,17 @@ public class ModeSelectorView extends VBox implements View {
     public Button getGraphicButton() {
         return graphicButton;
     }
+
+    @Override
+    public void hide() {
+        setVisible(false);
+        setManaged(false);
+    }
+
+    @Override
+    public void show() {
+        setVisible(true);
+        setManaged(true);
+    }
 }
 
