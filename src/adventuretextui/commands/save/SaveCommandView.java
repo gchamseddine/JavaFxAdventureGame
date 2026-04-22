@@ -1,5 +1,7 @@
 package adventuretextui.commands.save;
 
+import languagesettings.GeneralLanguageSettings;
+
 public class SaveCommandView implements mvc.View {
 
     private boolean visible = true;
@@ -7,13 +9,13 @@ public class SaveCommandView implements mvc.View {
     public void showSaved(String absolutePath) {
         // Save worked.
         if (!visible) return;
-        System.out.println("Game saved to: " + absolutePath);
+        System.out.println(GeneralLanguageSettings.format("save.ok", absolutePath));
     }
 
     public void showSaveFailed(String absolutePath) {
         // Save failed.
         if (!visible) return;
-        System.out.println("Save failed (could not write): " + absolutePath);
+        System.out.println(GeneralLanguageSettings.format("save.failed", absolutePath));
     }
 
     @Override

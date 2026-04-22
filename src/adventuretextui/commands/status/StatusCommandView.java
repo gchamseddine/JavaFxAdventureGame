@@ -1,5 +1,7 @@
 package adventuretextui.commands.status;
 
+import languagesettings.GeneralLanguageSettings;
+
 public class StatusCommandView implements mvc.View {
 
     private boolean visible = true;
@@ -7,7 +9,7 @@ public class StatusCommandView implements mvc.View {
     public void showHeader() {
         // Small header.
         if (!visible) return;
-        System.out.println("Status:");
+        System.out.println(GeneralLanguageSettings.text("status.header"));
     }
 
     @Override

@@ -26,6 +26,12 @@ import adventuretextui.commands.help.HelpCommandView;
 import adventuretextui.commands.look.LookCommandController;
 import adventuretextui.commands.look.LookCommandModel;
 import adventuretextui.commands.look.LookCommandView;
+import adventuretextui.commands.language.LanguageCommandController;
+import adventuretextui.commands.language.LanguageCommandModel;
+import adventuretextui.commands.language.LanguageCommandView;
+import adventuretextui.commands.music.MusicCommandController;
+import adventuretextui.commands.music.MusicCommandModel;
+import adventuretextui.commands.music.MusicCommandView;
 import adventuretextui.commands.load.LoadCommandController;
 import adventuretextui.commands.load.LoadCommandModel;
 import adventuretextui.commands.load.LoadCommandView;
@@ -283,6 +289,24 @@ public class TextGameEngineController extends mvc.Controller {
             public String getName() { return "help"; }
             public boolean execute(String[] args) {
                 new HelpCommandController(new HelpCommandModel(), new HelpCommandView()).execute();
+                return false;
+            }
+        });
+
+        cmdManager.register(new Command() {
+            public String getName() { return "lang"; }
+            public boolean execute(String[] args) {
+                String choice = args.length >= 1 ? args[0] : "";
+                new LanguageCommandController(new LanguageCommandModel(choice), new LanguageCommandView()).execute();
+                return false;
+            }
+        });
+
+        cmdManager.register(new Command() {
+            public String getName() { return "music"; }
+            public boolean execute(String[] args) {
+                String arg = args.length >= 1 ? args[0] : "";
+                new MusicCommandController(new MusicCommandModel(arg), new MusicCommandView()).execute();
                 return false;
             }
         });

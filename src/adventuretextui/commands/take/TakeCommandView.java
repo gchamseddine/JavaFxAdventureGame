@@ -1,5 +1,7 @@
 package adventuretextui.commands.take;
 
+import languagesettings.GeneralLanguageSettings;
+
 public class TakeCommandView implements mvc.View {
 
     private boolean visible = true;
@@ -7,20 +9,20 @@ public class TakeCommandView implements mvc.View {
     public void showTakeWhat() {
         // Missing item name.
         if (!visible) return;
-        System.out.println("Take what?");
+        System.out.println(GeneralLanguageSettings.text("take.what"));
     }
 
     public void showNoItem() {
         // Item not found.
         if (!visible) return;
-        System.out.println("There is no such item here.");
+        System.out.println(GeneralLanguageSettings.text("take.no_item"));
     }
 
     public void showTaken(String itemName) {
         // Item picked.
         if (!visible) return;
         if (itemName == null || itemName.isBlank()) return;
-        System.out.println("Taken: " + itemName);
+        System.out.println(GeneralLanguageSettings.format("take.taken", itemName));
     }
 
     @Override

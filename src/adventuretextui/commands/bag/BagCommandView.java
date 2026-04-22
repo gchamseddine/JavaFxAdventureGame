@@ -1,5 +1,7 @@
 package adventuretextui.commands.bag;
 
+import languagesettings.GeneralLanguageSettings;
+
 public class BagCommandView implements mvc.View {
 
     private boolean visible = true;
@@ -7,7 +9,7 @@ public class BagCommandView implements mvc.View {
     public void showHeader() {
         // Bag header.
         if (!visible) return;
-        System.out.println("Bag:");
+        System.out.println(GeneralLanguageSettings.text("bag.header"));
     }
 
     @Override

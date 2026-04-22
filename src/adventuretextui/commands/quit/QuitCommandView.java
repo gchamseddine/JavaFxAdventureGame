@@ -1,5 +1,7 @@
 package adventuretextui.commands.quit;
 
+import languagesettings.GeneralLanguageSettings;
+
 public class QuitCommandView implements mvc.View {
 
     private boolean visible = true;
@@ -7,7 +9,7 @@ public class QuitCommandView implements mvc.View {
     public void showBye() {
         // Exit message.
         if (!visible) return;
-        System.out.println("Thanks for playing! See you next time.");
+        System.out.println(GeneralLanguageSettings.text("quit.bye"));
     }
 
     @Override

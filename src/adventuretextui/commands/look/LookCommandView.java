@@ -5,6 +5,7 @@ import domain.character.npcs.Creatures;
 import domain.items.Item;
 import domain.location.Location;
 import domain.location.exits.Exit;
+import languagesettings.GeneralLanguageSettings;
 
 import java.util.HashSet;
 import java.util.Map;
@@ -18,7 +19,7 @@ public class LookCommandView implements mvc.View {
         // Print room name and description.
         if (!visible) return;
         if (loc == null) return;
-        System.out.println("you are in: " + loc.getName());
+        System.out.println(GeneralLanguageSettings.format("look.you_are_in", loc.getName()));
         System.out.println(loc.getDesc());
     }
 
@@ -26,10 +27,10 @@ public class LookCommandView implements mvc.View {
         // Print exits.
         if (!visible) return;
         if (exits == null || exits.isEmpty()) {
-            System.out.println("No visible exits.");
+            System.out.println(GeneralLanguageSettings.text("look.no_exits"));
             return;
         }
-        System.out.print("Exits: ");
+        System.out.print(GeneralLanguageSettings.text("look.exits"));
         Set<String> names = new HashSet<>();
         for (Exit ex : exits.values()) {
             if (ex == null || ex.getDestination() == null) continue;
@@ -45,16 +46,16 @@ public class LookCommandView implements mvc.View {
         // Print items.
         if (!visible) return;
         if (items == null) {
-            System.out.println("No items here.");
+            System.out.println(GeneralLanguageSettings.text("look.no_items"));
             return;
         }
         boolean any = false;
         for (Item i : items) any = true;
         if (!any) {
-            System.out.println("No items here.");
+            System.out.println(GeneralLanguageSettings.text("look.no_items"));
             return;
         }
-        System.out.println("Items:");
+        System.out.println(GeneralLanguageSettings.text("look.items"));
         for (Item i : items) System.out.println(" - " + i.getName() + ": " + i.getDescription());
     }
 
@@ -62,16 +63,16 @@ public class LookCommandView implements mvc.View {
         // Print monsters.
         if (!visible) return;
         if (monsters == null) {
-            System.out.println("No Monsters around.");
+            System.out.println(GeneralLanguageSettings.text("look.no_monsters"));
             return;
         }
         boolean any = false;
         for (Monsters m : monsters) any = true;
         if (!any) {
-            System.out.println("No Monsters around.");
+            System.out.println(GeneralLanguageSettings.text("look.no_monsters"));
             return;
         }
-        System.out.println("Monsters:");
+        System.out.println(GeneralLanguageSettings.text("look.monsters"));
         for (Monsters m : monsters) System.out.println(" - " + m.getName());
     }
 
@@ -79,18 +80,18 @@ public class LookCommandView implements mvc.View {
         // Print npcs.
         if (!visible) return;
         if (npcs == null) {
-            System.out.println("No creatures around.");
+            System.out.println(GeneralLanguageSettings.text("look.no_creatures"));
             return;
         }
         boolean any = false;
         for (Creatures c : npcs) any = true;
         if (!any) {
-            System.out.println("No creatures around.");
+            System.out.println(GeneralLanguageSettings.text("look.no_creatures"));
             return;
         }
-        System.out.println("You see the following creatures:");
+        System.out.println(GeneralLanguageSettings.text("look.creatures"));
         for (Creatures c : npcs) {
-            String friendlyTag = c.isFriendly() ? "(friendly)" : "(hostile)";
+            String friendlyTag = c.isFriendly() ? GeneralLanguageSettings.text("look.friendly") : GeneralLanguageSettings.text("look.hostile");
             System.out.println(" - " + c.getName() + " " + friendlyTag + ": " + c.getDescription());
         }
     }

@@ -1,5 +1,7 @@
 package adventuretextui.commands.talk;
 
+import languagesettings.GeneralLanguageSettings;
+
 public class TalkCommandView implements mvc.View {
 
     private boolean visible = true;
@@ -7,13 +9,13 @@ public class TalkCommandView implements mvc.View {
     public void showTalkToWhom() {
         // Missing target.
         if (!visible) return;
-        System.out.println("Talk to whom?");
+        System.out.println(GeneralLanguageSettings.text("talk.to_whom"));
     }
 
     public void showNoOne(String name) {
         // Npc not found.
         if (!visible) return;
-        System.out.println("There is no one named " + name + " here.");
+        System.out.println(GeneralLanguageSettings.format("talk.no_one", name));
     }
 
     @Override

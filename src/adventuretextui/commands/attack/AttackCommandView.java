@@ -1,5 +1,7 @@
 package adventuretextui.commands.attack;
 
+import languagesettings.GeneralLanguageSettings;
+
 public class AttackCommandView implements mvc.View {
 
     private boolean visible = true;
@@ -7,43 +9,44 @@ public class AttackCommandView implements mvc.View {
     public void showAttackWho() {
         // Ask for a target.
         if (!visible) return;
-        System.out.println("Attack who?");
+        System.out.println(GeneralLanguageSettings.text("attack.who"));
     }
 
     public void showNoMonster() {
         // No target found.
         if (!visible) return;
-        System.out.println("There is no such monster here!");
+        System.out.println(GeneralLanguageSettings.text("attack.no_monster"));
     }
 
     public void showCombatStart(String heroName, String monsterName) {
         // Start message.
         if (!visible) return;
-        System.out.println("Combat begins between " + heroName + " and " + monsterName + "!");
+        System.out.println(GeneralLanguageSettings.format("attack.combat_start", heroName, monsterName));
     }
 
     public void showNewRound() {
         // Round title.
         if (!visible) return;
-        System.out.println("\nNew Round");
+        System.out.println();
+        System.out.println(GeneralLanguageSettings.text("attack.new_round"));
     }
 
     public void showRoundStatus() {
         // Status header for the round.
         if (!visible) return;
-        System.out.println("Status:");
+        System.out.println(GeneralLanguageSettings.text("attack.status"));
     }
 
     public void showMonsterDefeated(String name) {
         // Monster death message.
         if (!visible) return;
-        System.out.println(name + " has been defeated!");
+        System.out.println(GeneralLanguageSettings.format("attack.monster_defeated", name));
     }
 
     public void showHeroDefeated(String name) {
         // Hero death message.
         if (!visible) return;
-        System.out.println(name + " has been slain...");
+        System.out.println(GeneralLanguageSettings.format("attack.hero_defeated", name));
     }
 
     @Override

@@ -1,5 +1,7 @@
 package adventuretextui.commandmanagermvc.commandmanagerview;
 
+import languagesettings.GeneralLanguageSettings;
+
 public class CommandManagerView implements mvc.View {
 
     private boolean visible = true;
@@ -18,7 +20,7 @@ public class CommandManagerView implements mvc.View {
     public void showUnknownCommand() {
         // Unknown command.
         if (!visible) return;
-        System.out.println("Unknown command.");
+        System.out.println(GeneralLanguageSettings.text("cmd.unknown"));
     }
 
     @Override

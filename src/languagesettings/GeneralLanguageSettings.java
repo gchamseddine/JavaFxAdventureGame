@@ -1,0 +1,266 @@
+package languagesettings;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Objects;
+
+public final class GeneralLanguageSettings {
+
+    private static AppLanguage current = AppLanguage.EN;
+
+    private static final Map<String, String> EN = new HashMap<>();
+    private static final Map<String, String> FR = new HashMap<>();
+
+    static {
+        // ---------- Language command ----------
+        EN.put("lang.title", "Choose a language:");
+        EN.put("lang.hint", "Type: lang <number> or lang <en|fr>");
+        EN.put("lang.changed", "Language changed to: %s");
+
+        FR.put("lang.title", "Choisissez une langue :");
+        FR.put("lang.hint", "Tapez : lang <numéro> ou lang <en|fr>");
+        FR.put("lang.changed", "Langue changée : %s");
+
+        // ---------- Common / engine ----------
+        EN.put("engine.welcome", "Welcome to the Adventure Jungle Game!");
+        EN.put("engine.help_hint", "Type 'help' to see available commands.");
+        EN.put("engine.new_session", "New game session.");
+        EN.put("engine.choose_hero", "Choose your hero type:");
+        EN.put("engine.hero_choice_1", "1) Warrior");
+        EN.put("engine.hero_choice_2", "2) Mage");
+        EN.put("engine.hero_choice_3", "3) Assassin");
+        EN.put("engine.invalid_hero_choice", "Invalid choice. Default hero: Warrior.");
+        EN.put("engine.starting_in", "Starting in: %s");
+        EN.put("engine.good_luck", "Good luck, %s!");
+        EN.put("engine.quit_saved", "Game saved to: %s");
+        EN.put("engine.quit_save_failed", "Could not save game to: %s");
+
+        FR.put("engine.welcome", "Bienvenue dans le jeu d'aventure (Jungle) !");
+        FR.put("engine.help_hint", "Tapez 'help' pour voir les commandes disponibles.");
+        FR.put("engine.new_session", "Nouvelle session de jeu.");
+        FR.put("engine.choose_hero", "Choisissez votre type de héros :");
+        FR.put("engine.hero_choice_1", "1) Guerrier");
+        FR.put("engine.hero_choice_2", "2) Mage");
+        FR.put("engine.hero_choice_3", "3) Assassin");
+        FR.put("engine.invalid_hero_choice", "Choix invalide. Héros par défaut : Guerrier.");
+        FR.put("engine.starting_in", "Départ dans : %s");
+        FR.put("engine.good_luck", "Bonne chance, %s !");
+        FR.put("engine.quit_saved", "Partie sauvegardée : %s");
+        FR.put("engine.quit_save_failed", "Impossible de sauvegarder : %s");
+
+        // ---------- Command manager ----------
+        EN.put("cmd.unknown", "Unknown command.");
+        FR.put("cmd.unknown", "Commande inconnue.");
+
+        // ---------- Help ----------
+        EN.put("help.available", "Available commands:");
+        FR.put("help.available", "Commandes disponibles :");
+
+        // ---------- Go ----------
+        EN.put("go.where", "Go where?");
+        EN.put("go.no_room", "No room.");
+        EN.put("go.no_exit", "No exit %s.");
+        EN.put("go.need_code", "This door needs a secret code. Enter code: ");
+        EN.put("go.bad_code", "Code must be a number.");
+        EN.put("go.moved", "Moved to: %s");
+
+        FR.put("go.where", "Aller où ?");
+        FR.put("go.no_room", "Aucun lieu.");
+        FR.put("go.no_exit", "Aucune sortie %s.");
+        FR.put("go.need_code", "Cette porte a besoin d'un code secret. Entrez le code : ");
+        FR.put("go.bad_code", "Le code doit être un nombre.");
+        FR.put("go.moved", "Déplacé vers : %s");
+
+        // ---------- Attack ----------
+        EN.put("attack.who", "Attack who?");
+        EN.put("attack.no_monster", "There is no such monster here!");
+        EN.put("attack.combat_start", "Combat begins between %s and %s!");
+        EN.put("attack.new_round", "New Round");
+        EN.put("attack.status", "Status:");
+        EN.put("attack.monster_defeated", "%s has been defeated!");
+        EN.put("attack.hero_defeated", "%s has been slain...");
+
+        FR.put("attack.who", "Attaquer qui ?");
+        FR.put("attack.no_monster", "Il n'y a pas ce monstre ici !");
+        FR.put("attack.combat_start", "Le combat commence entre %s et %s !");
+        FR.put("attack.new_round", "Nouveau tour");
+        FR.put("attack.status", "Statut :");
+        FR.put("attack.monster_defeated", "%s a été vaincu !");
+        FR.put("attack.hero_defeated", "%s a été tué...");
+
+        // ---------- Take / Use ----------
+        EN.put("take.what", "Take what?");
+        EN.put("take.no_item", "There is no such item here.");
+        EN.put("take.taken", "Taken: %s");
+        EN.put("use.what", "Use what?");
+        EN.put("use.no_item", "You don’t have that item.");
+        EN.put("use.used", "Used: %s");
+
+        FR.put("take.what", "Prendre quoi ?");
+        FR.put("take.no_item", "Il n'y a pas cet objet ici.");
+        FR.put("take.taken", "Pris : %s");
+        FR.put("use.what", "Utiliser quoi ?");
+        FR.put("use.no_item", "Vous n'avez pas cet objet.");
+        FR.put("use.used", "Utilisé : %s");
+
+        // ---------- Talk ----------
+        EN.put("talk.to_whom", "Talk to whom?");
+        EN.put("talk.no_one", "There is no one named %s here.");
+        FR.put("talk.to_whom", "Parler à qui ?");
+        FR.put("talk.no_one", "Il n'y a personne nommé %s ici.");
+
+        // ---------- Look ----------
+        EN.put("look.you_are_in", "You are in: %s");
+        EN.put("look.no_exits", "No visible exits.");
+        EN.put("look.exits", "Exits: ");
+        EN.put("look.no_items", "No items here.");
+        EN.put("look.items", "Items:");
+        EN.put("look.no_monsters", "No monsters around.");
+        EN.put("look.monsters", "Monsters:");
+        EN.put("look.no_creatures", "No creatures around.");
+        EN.put("look.creatures", "You see the following creatures:");
+        EN.put("look.friendly", "(friendly)");
+        EN.put("look.hostile", "(hostile)");
+
+        FR.put("look.you_are_in", "Vous êtes dans : %s");
+        FR.put("look.no_exits", "Aucune sortie visible.");
+        FR.put("look.exits", "Sorties : ");
+        FR.put("look.no_items", "Aucun objet ici.");
+        FR.put("look.items", "Objets :");
+        FR.put("look.no_monsters", "Aucun monstre aux alentours.");
+        FR.put("look.monsters", "Monstres :");
+        FR.put("look.no_creatures", "Aucune créature aux alentours.");
+        FR.put("look.creatures", "Vous voyez les créatures suivantes :");
+        FR.put("look.friendly", "(amical)");
+        FR.put("look.hostile", "(hostile)");
+
+        // ---------- Status / Bag ----------
+        EN.put("status.header", "Status:");
+        EN.put("bag.header", "Bag:");
+        EN.put("bag.empty", "Bag: empty");
+        FR.put("status.header", "Statut :");
+        FR.put("bag.header", "Sac :");
+        FR.put("bag.empty", "Sac : vide");
+
+        // ---------- Quit / Restart ----------
+        EN.put("quit.bye", "Thanks for playing! See you next time.");
+        EN.put("restart.restarting", "Restarting the game...");
+        FR.put("quit.bye", "Merci d'avoir joué ! À la prochaine.");
+        FR.put("restart.restarting", "Redémarrage du jeu...");
+
+        // ---------- Load / Save ----------
+        EN.put("load.no_save", "No save found. Use 'save' first, or pass the full path to 'load'.");
+        EN.put("load.looking", "Looking for save at: %s");
+        EN.put("load.failed", "Load failed: %s");
+        EN.put("load.loaded_hero", "Loaded hero: %s (Lvl %d) HP %d/%d Room: %s");
+        EN.put("save.ok", "Game saved to: %s");
+        EN.put("save.failed", "Save failed (could not write): %s");
+
+        FR.put("load.no_save", "Aucune sauvegarde trouvée. Utilisez 'save' d'abord, ou donnez le chemin complet à 'load'.");
+        FR.put("load.looking", "Recherche de la sauvegarde : %s");
+        FR.put("load.failed", "Échec du chargement : %s");
+        FR.put("load.loaded_hero", "Héros chargé : %s (Niv %d) PV %d/%d Lieu : %s");
+        FR.put("save.ok", "Partie sauvegardée : %s");
+        FR.put("save.failed", "Échec de la sauvegarde (écriture impossible) : %s");
+
+        // ---------- Combatant / Hero / Monster views ----------
+        EN.put("combatant.line", "%s | HP %d/%d | ATK %d");
+        EN.put("hero.extras", "Lvl %d | ATK %d | DEF %d | XP %d | Room: %s");
+        EN.put("hero.resource", "%s %d/%d");
+        EN.put("hero.move_failed", "Move failed.");
+        EN.put("hero.wrong_code", "Wrong code.");
+        EN.put("hero.picked_up", "Picked up: %s");
+        EN.put("hero.item_not_found", "Item not found.");
+        EN.put("hero.level_up", "Level up!");
+        EN.put("hero.weapon_equipped", "Weapon equipped: %s");
+        EN.put("hero.armor_equipped", "Armor equipped: %s");
+        EN.put("hero.weapon_removed", "Weapon removed.");
+        EN.put("hero.armor_removed", "Armor removed.");
+        EN.put("hero.assassin_attack", "You strike fast.");
+        EN.put("hero.assassin_special", "You hide in the shadows...");
+        EN.put("hero.warrior_attack", "You swing your weapon hard.");
+        EN.put("hero.warrior_special", "You shout a war cry!");
+        EN.put("hero.mage_attack", "You cast a spell.");
+        EN.put("hero.mage_special", "You focus your magic...");
+        EN.put("monster.xp_reward", "XP reward: %d");
+        EN.put("monster.dragon_strike", "The dragon lashes with claws and tail.");
+        EN.put("monster.dragon_prepare_fire", "The dragon inhales, throat glowing...");
+        EN.put("monster.dwarf_swing", "The dwarf swings a heavy axe.");
+        EN.put("monster.dwarf_defensive", "The dwarf raises shield and braces.");
+        EN.put("monster.troll_swing", "The troll swings a crude club.");
+        EN.put("monster.troll_angry", "The troll roars and beats its chest.");
+
+        FR.put("combatant.line", "%s | PV %d/%d | ATQ %d");
+        FR.put("hero.extras", "Niv %d | ATQ %d | DEF %d | XP %d | Lieu : %s");
+        FR.put("hero.resource", "%s %d/%d");
+        FR.put("hero.move_failed", "Déplacement impossible.");
+        FR.put("hero.wrong_code", "Mauvais code.");
+        FR.put("hero.picked_up", "Ramassé : %s");
+        FR.put("hero.item_not_found", "Objet introuvable.");
+        FR.put("hero.level_up", "Niveau supérieur !");
+        FR.put("hero.weapon_equipped", "Arme équipée : %s");
+        FR.put("hero.armor_equipped", "Armure équipée : %s");
+        FR.put("hero.weapon_removed", "Arme retirée.");
+        FR.put("hero.armor_removed", "Armure retirée.");
+        FR.put("hero.assassin_attack", "Vous frappez rapidement.");
+        FR.put("hero.assassin_special", "Vous vous cachez dans l'ombre...");
+        FR.put("hero.warrior_attack", "Vous frappez très fort.");
+        FR.put("hero.warrior_special", "Vous poussez un cri de guerre !");
+        FR.put("hero.mage_attack", "Vous lancez un sort.");
+        FR.put("hero.mage_special", "Vous concentrez votre magie...");
+        FR.put("monster.xp_reward", "Récompense XP : %d");
+        FR.put("monster.dragon_strike", "Le dragon attaque avec griffes et queue.");
+        FR.put("monster.dragon_prepare_fire", "Le dragon inspire, la gorge luisante...");
+        FR.put("monster.dwarf_swing", "Le nain balance une lourde hache.");
+        FR.put("monster.dwarf_defensive", "Le nain se met en position défensive.");
+        FR.put("monster.troll_swing", "Le troll frappe avec une massue.");
+        FR.put("monster.troll_angry", "Le troll rugit et se frappe la poitrine.");
+
+        // ---------- Music command ----------
+        EN.put("music.usage", "Usage: music [on|off|mute|unmute]");
+        EN.put("music.muted", "Music muted.");
+        EN.put("music.unmuted", "Music unmuted.");
+        EN.put("music.current_muted", "Music is currently muted.");
+        EN.put("music.current_playing", "Music is currently playing.");
+
+        FR.put("music.usage", "Usage : music [on|off|mute|unmute]");
+        FR.put("music.muted", "Musique coupée.");
+        FR.put("music.unmuted", "Musique activée.");
+        FR.put("music.current_muted", "La musique est actuellement coupée.");
+        FR.put("music.current_playing", "La musique est actuellement en lecture.");
+
+        // ---------- Launcher ----------
+        EN.put("launcher.title", "Choose game mode:");
+        EN.put("launcher.option_console", "1) Console (Text UI)");
+        EN.put("launcher.option_graphic", "2) Graphic (JavaFX)");
+        EN.put("launcher.prompt", "> ");
+        EN.put("launcher.invalid", "Invalid choice. Type 1 or 2.");
+
+        FR.put("launcher.title", "Choisissez le mode de jeu :");
+        FR.put("launcher.option_console", "1) Console (Text UI)");
+        FR.put("launcher.option_graphic", "2) Graphique (JavaFX)");
+        FR.put("launcher.prompt", "> ");
+        FR.put("launcher.invalid", "Choix invalide. Tapez 1 ou 2.");
+    }
+
+    private GeneralLanguageSettings() {}
+
+    public static AppLanguage getCurrentLanguage() {
+        return current;
+    }
+
+    public static void setCurrentLanguage(AppLanguage language) {
+        current = Objects.requireNonNullElse(language, AppLanguage.EN);
+    }
+
+    public static String text(String key) {
+        if (key == null) return "";
+        Map<String, String> dict = current == AppLanguage.FR ? FR : EN;
+        return dict.getOrDefault(key, key);
+    }
+
+    public static String format(String key, Object... args) {
+        return String.format(text(key), args);
+    }
+}
+

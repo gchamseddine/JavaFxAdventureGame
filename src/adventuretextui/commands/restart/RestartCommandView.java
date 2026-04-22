@@ -1,5 +1,7 @@
 package adventuretextui.commands.restart;
 
+import languagesettings.GeneralLanguageSettings;
+
 public class RestartCommandView implements mvc.View {
 
     private boolean visible = true;
@@ -7,7 +9,7 @@ public class RestartCommandView implements mvc.View {
     public void showRestarting() {
         // Tell the player we restart.
         if (!visible) return;
-        System.out.println("Restarting the game...");
+        System.out.println(GeneralLanguageSettings.text("restart.restarting"));
     }
 
     @Override

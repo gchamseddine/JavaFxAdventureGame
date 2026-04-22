@@ -1,5 +1,6 @@
 package locationMVC;
 
+import audio.BackgroundMusic;
 import gameMVC.controller.GameController;
 import gameMVC.model.GameModel;
 import gameMVC.view.GameView;
@@ -25,6 +26,9 @@ public class Main extends Application {
         stage.setTitle("Colossal Cave Adventure");
         stage.setScene(new Scene(rootPane, 640, 700));
         stage.show();
+
+        BackgroundMusic.startLoop(0.25);
+        stage.setOnHidden(e -> BackgroundMusic.stop());
     }
 
     public static void main(String[] args) {

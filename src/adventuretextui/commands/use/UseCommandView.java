@@ -1,5 +1,7 @@
 package adventuretextui.commands.use;
 
+import languagesettings.GeneralLanguageSettings;
+
 public class UseCommandView implements mvc.View {
 
     private boolean visible = true;
@@ -7,20 +9,20 @@ public class UseCommandView implements mvc.View {
     public void showUseWhat() {
         // Missing item name.
         if (!visible) return;
-        System.out.println("Use what?");
+        System.out.println(GeneralLanguageSettings.text("use.what"));
     }
 
     public void showNoItem() {
         // Item not in bag.
         if (!visible) return;
-        System.out.println("You don’t have that item.");
+        System.out.println(GeneralLanguageSettings.text("use.no_item"));
     }
 
     public void showUsed(String itemName) {
         // Item used.
         if (!visible) return;
         if (itemName == null || itemName.isBlank()) return;
-        System.out.println("Used: " + itemName);
+        System.out.println(GeneralLanguageSettings.format("use.used", itemName));
     }
 
     @Override

@@ -1,5 +1,6 @@
 package adventuretextui.combatantsmvc.combatantsview;
 
+import languagesettings.GeneralLanguageSettings;
 
 public class CombatantView implements mvc.View {
 
@@ -8,7 +9,7 @@ public class CombatantView implements mvc.View {
     public void render(String name, int hp, int maxHp, int attack) {
         // Print one simple status line.
         if (!visible) return;
-        System.out.printf("%s | HP %d/%d | ATK %d%n", name, hp, maxHp, attack);
+        System.out.println(GeneralLanguageSettings.format("combatant.line", name, hp, maxHp, attack));
     }
 
     @Override
