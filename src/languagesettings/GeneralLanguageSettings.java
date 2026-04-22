@@ -1,5 +1,7 @@
 package languagesettings;
 
+import domain.items.Item;
+import domain.location.Location;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -216,6 +218,99 @@ public final class GeneralLanguageSettings {
         FR.put("monster.troll_swing", "Le troll frappe avec une massue.");
         FR.put("monster.troll_angry", "Le troll rugit et se frappe la poitrine.");
 
+        // ---------- Domain objects (items / locations) ----------
+        // Items (by class simple name)
+        EN.put("item.Apple.name", "Apple");
+        FR.put("item.Apple.name", "Pomme");
+        EN.put("item.Apple.desc", "A simple apple.");
+        FR.put("item.Apple.desc", "Une simple pomme.");
+
+        EN.put("item.CookedMeat.name", "Cooked meat");
+        FR.put("item.CookedMeat.name", "Viande cuite");
+        EN.put("item.CookedMeat.desc", "A piece of cooked meat.");
+        FR.put("item.CookedMeat.desc", "Un morceau de viande cuite.");
+
+        EN.put("item.HealingPotion.name", "Healing potion");
+        FR.put("item.HealingPotion.name", "Potion de soin");
+        EN.put("item.HealingPotion.desc", "Restores some health.");
+        FR.put("item.HealingPotion.desc", "Restaure des points de vie.");
+
+        EN.put("item.FireWand.name", "Fire wand");
+        FR.put("item.FireWand.name", "Baguette de feu");
+        EN.put("item.FireWand.desc", "A wand that channels fire magic.");
+        FR.put("item.FireWand.desc", "Une baguette qui canalise la magie du feu.");
+
+        EN.put("item.IceWand.name", "Ice wand");
+        FR.put("item.IceWand.name", "Baguette de glace");
+        EN.put("item.IceWand.desc", "A wand that channels ice magic.");
+        FR.put("item.IceWand.desc", "Une baguette qui canalise la magie de glace.");
+
+        EN.put("item.HealingWand.name", "Healing wand");
+        FR.put("item.HealingWand.name", "Baguette de soin");
+        EN.put("item.HealingWand.desc", "A wand that can heal its user.");
+        FR.put("item.HealingWand.desc", "Une baguette capable de soigner son utilisateur.");
+
+        EN.put("item.IronSword.name", "Iron sword");
+        FR.put("item.IronSword.name", "Épée en fer");
+        EN.put("item.IronSword.desc", "A basic iron sword.");
+        FR.put("item.IronSword.desc", "Une épée simple en fer.");
+
+        EN.put("item.LongBow.name", "Long bow");
+        FR.put("item.LongBow.name", "Arc long");
+        EN.put("item.LongBow.desc", "A long bow for ranged attacks.");
+        FR.put("item.LongBow.desc", "Un arc long pour attaquer à distance.");
+
+        EN.put("item.BattleAxe.name", "Battle axe");
+        FR.put("item.BattleAxe.name", "Hache de guerre");
+        EN.put("item.BattleAxe.desc", "A heavy battle axe.");
+        FR.put("item.BattleAxe.desc", "Une lourde hache de guerre.");
+
+        EN.put("item.LeatherArmor.name", "Leather armor");
+        FR.put("item.LeatherArmor.name", "Armure en cuir");
+        EN.put("item.LeatherArmor.desc", "Light armor made of leather.");
+        FR.put("item.LeatherArmor.desc", "Une armure légère en cuir.");
+
+        EN.put("item.WoodenShield.name", "Wooden shield");
+        FR.put("item.WoodenShield.name", "Bouclier en bois");
+        EN.put("item.WoodenShield.desc", "A simple wooden shield.");
+        FR.put("item.WoodenShield.desc", "Un simple bouclier en bois.");
+
+        // Locations (by location name, normalized with safeKey: lower + spaces -> _)
+        EN.put("location.tower.name", "Tower");
+        FR.put("location.tower.name", "Tour");
+        EN.put("location.tower.desc", "This is the starting point of the game.");
+        FR.put("location.tower.desc", "C'est le point de départ du jeu.");
+
+        EN.put("location.village.name", "Village");
+        FR.put("location.village.name", "Village");
+        EN.put("location.village.desc", "The village is ok.");
+        FR.put("location.village.desc", "Le village est correct.");
+
+        EN.put("location.bigcave.name", "Big cave");
+        FR.put("location.bigcave.name", "Grande grotte");
+        EN.put("location.bigcave.desc", "Here, we can find important objects.");
+        FR.put("location.bigcave.desc", "Ici, on peut trouver des objets importants.");
+
+        EN.put("location.mirage.name", "Mirage");
+        FR.put("location.mirage.name", "Mirage");
+        EN.put("location.mirage.desc", "We can drink here.");
+        FR.put("location.mirage.desc", "On peut boire ici.");
+
+        EN.put("location.losttemple.name", "Lost temple");
+        FR.put("location.losttemple.name", "Temple perdu");
+        EN.put("location.losttemple.desc", "This temple is 30 years old.");
+        FR.put("location.losttemple.desc", "Ce temple a 30 ans.");
+
+        EN.put("location.rootcavern.name", "Root cavern");
+        FR.put("location.rootcavern.name", "Caverne des racines");
+        EN.put("location.rootcavern.desc", "This cavern...");
+        FR.put("location.rootcavern.desc", "Cette caverne...");
+
+        EN.put("location.dragonlairzone.name", "Dragon lair");
+        FR.put("location.dragonlairzone.name", "Antre du dragon");
+        EN.put("location.dragonlairzone.desc", "This is the location with the final boss.");
+        FR.put("location.dragonlairzone.desc", "C'est le lieu du boss final.");
+
         // ---------- Music command ----------
         EN.put("music.usage", "Usage: music [on|off|mute|unmute]");
         EN.put("music.muted", "Music muted.");
@@ -261,6 +356,42 @@ public final class GeneralLanguageSettings {
 
     public static String format(String key, Object... args) {
         return String.format(text(key), args);
+    }
+
+    // ---------- Domain localization helpers ----------
+    // Centralized here so callers don't depend on any other localization class.
+
+    public static String itemName(Item item) {
+        if (item == null) return "";
+        String key = "item." + item.getClass().getSimpleName() + ".name";
+        String translated = text(key);
+        return translated.equals(key) ? item.getName() : translated;
+    }
+
+    public static String itemDescription(Item item) {
+        if (item == null) return "";
+        String key = "item." + item.getClass().getSimpleName() + ".desc";
+        String translated = text(key);
+        return translated.equals(key) ? item.getDescription() : translated;
+    }
+
+    public static String locationName(Location location) {
+        if (location == null) return "";
+        String key = "location." + safeKey(location.getName()) + ".name";
+        String translated = text(key);
+        return translated.equals(key) ? location.getName() : translated;
+    }
+
+    public static String locationDescription(Location location) {
+        if (location == null) return "";
+        String key = "location." + safeKey(location.getName()) + ".desc";
+        String translated = text(key);
+        return translated.equals(key) ? location.getDesc() : translated;
+    }
+
+    private static String safeKey(String raw) {
+        if (raw == null) return "unknown";
+        return raw.trim().toLowerCase().replaceAll("\\s+", "_");
     }
 }
 

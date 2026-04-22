@@ -19,8 +19,8 @@ public class LookCommandView implements mvc.View {
         // Print room name and description.
         if (!visible) return;
         if (loc == null) return;
-        System.out.println(GeneralLanguageSettings.format("look.you_are_in", loc.getName()));
-        System.out.println(loc.getDesc());
+        System.out.println(GeneralLanguageSettings.format("look.you_are_in", GeneralLanguageSettings.locationName(loc)));
+        System.out.println(GeneralLanguageSettings.locationDescription(loc));
     }
 
     public void showExits(Map<String, Exit> exits) {
@@ -56,7 +56,7 @@ public class LookCommandView implements mvc.View {
             return;
         }
         System.out.println(GeneralLanguageSettings.text("look.items"));
-        for (Item i : items) System.out.println(" - " + i.getName() + ": " + i.getDescription());
+        for (Item i : items) System.out.println(" - " + GeneralLanguageSettings.itemName(i) + ": " + GeneralLanguageSettings.itemDescription(i));
     }
 
     public void showMonsters(Iterable<Monsters> monsters) {

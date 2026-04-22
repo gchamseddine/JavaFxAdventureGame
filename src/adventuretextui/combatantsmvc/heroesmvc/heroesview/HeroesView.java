@@ -34,7 +34,7 @@ public class HeroesView extends CombatantView {
         }
         System.out.println(GeneralLanguageSettings.text("bag.header"));
         for (Item i : items) {
-            if (i != null) System.out.println("- " + i.getName());
+            if (i != null) System.out.println("- " + GeneralLanguageSettings.itemName(i));
         }
     }
 
