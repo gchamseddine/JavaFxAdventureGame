@@ -11,7 +11,7 @@ import javafx.util.Duration;
  */
 public final class BackgroundMusic {
 
-    private static final String TRACK_RESOURCE = "/ressources/audio/pirates_of_carribean.mp3";
+    private static final String TRACK_RESOURCE = "/ressources/audio/pirates_of_carribean2.mp3";
     private static MediaPlayer player;
 
     private BackgroundMusic() {}
