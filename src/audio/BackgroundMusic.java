@@ -8,8 +8,11 @@ import javafx.scene.media.MediaPlayer;
 import javafx.scene.media.MediaPlayer.Status;
 import javafx.util.Duration;
 import javax.sound.sampled.AudioInputStream;
+import javax.sound.sampled.AudioFormat;
 import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.Clip;
+import javax.sound.sampled.DataLine;
+import javax.sound.sampled.FloatControl;
 import javax.sound.sampled.LineUnavailableException;
 import javax.sound.sampled.UnsupportedAudioFileException;
 
@@ -87,15 +90,16 @@ public final class BackgroundMusic {
     }
 
     public static void stop() {
-        if (player == null) return;
         try {
-            player.stop();
-            player.dispose();
+            if (player != null) {
+                player.stop();
+                player.dispose();
+            }
+        } catch (RuntimeException ignored) {
         } finally {
             player = null;
+            stopWavFallback();
         }
-
-        stopWavFallback();
     }
 
     private static boolean startWavFallback() {
@@ -112,11 +116,39 @@ public final class BackgroundMusic {
             return false;
         }
 
-        try (AudioInputStream in = wavUrl != null
+        try (AudioInputStream rawIn = wavUrl != null
                 ? AudioSystem.getAudioInputStream(wavUrl)
                 : AudioSystem.getAudioInputStream(wavFile)) {
-            Clip clip = AudioSystem.getClip();
+
+            // Many WAV exports are not directly playable by JavaSound Clip.
+            // Convert to PCM_SIGNED 16-bit if needed.
+            AudioFormat base = rawIn.getFormat();
+            AudioFormat pcm16 = new AudioFormat(
+                    AudioFormat.Encoding.PCM_SIGNED,
+                    base.getSampleRate(),
+                    16,
+                    base.getChannels(),
+                    base.getChannels() * 2,
+                    base.getSampleRate(),
+                    false
+            );
+
+            AudioInputStream in = AudioSystem.isConversionSupported(pcm16, base)
+                    ? AudioSystem.getAudioInputStream(pcm16, rawIn)
+                    : rawIn;
+
+            DataLine.Info info = new DataLine.Info(Clip.class, in.getFormat());
+            Clip clip = (Clip) AudioSystem.getLine(info);
             clip.open(in);
+
+            // Best-effort volume (still depends on platform/mixer).
+            if (clip.isControlSupported(FloatControl.Type.MASTER_GAIN)) {
+                FloatControl gain = (FloatControl) clip.getControl(FloatControl.Type.MASTER_GAIN);
+                // Set a conservative gain boost (0 dB) if possible.
+                float clamped = Math.max(gain.getMinimum(), Math.min(0.0f, gain.getMaximum()));
+                gain.setValue(clamped);
+            }
+
             clip.loop(Clip.LOOP_CONTINUOUSLY);
             wavClip = clip;
             System.err.println("BackgroundMusic: using WAV fallback (" + (wavUrl != null ? "resource" : "file") + ").");
