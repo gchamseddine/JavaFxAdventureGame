@@ -21,10 +21,12 @@ public final class GeneralLanguageSettings {
         EN.put("lang.title", "Choose a language:");
         EN.put("lang.hint", "Type: lang <number> or lang <en|fr>");
         EN.put("lang.changed", "Language changed to: %s");
+        EN.put("authors.content", "Adventure Game\nAuthors :\n\nABRINY Charbel\nABOU Pierre\nCHAMSEDDINE Ghadi");
 
         FR.put("lang.title", "Choisissez une langue :");
         FR.put("lang.hint", "Tapez : lang <numéro> ou lang <en|fr>");
         FR.put("lang.changed", "Langue changée : %s");
+        FR.put("authors.content", "Jeu d'aventure\nAuteurs :\n\nABRINY Charbel\nABOU Pierre\nCHAMSEDDINE Ghadi");
 
         // ---------- Commun / moteur ----------
         EN.put("engine.welcome", "Welcome to the Adventure Jungle Game!");

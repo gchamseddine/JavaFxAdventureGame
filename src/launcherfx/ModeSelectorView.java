@@ -22,7 +22,7 @@ public class ModeSelectorView extends VBox implements View {
 
     private final LanguageCommandView languageButton = new LanguageCommandView();
     private final HallOfFameCommandView hallButton = new HallOfFameCommandView();
-    private final Button authorsButton = new Button();
+    private final Button authorsButton = new Button("Authors");
     private final QuitCommandView quitButton = new QuitCommandView();
 
     public ModeSelectorView() {
@@ -65,13 +65,8 @@ public class ModeSelectorView extends VBox implements View {
         quitButton.setPrefWidth(90);
 
         authorsButton.setPrefHeight(40);
-        authorsButton.setStyle("-fx-background-color: #444444; -fx-text-fill: white; -fx-cursor: hand;");
-        authorsButton.textProperty().bind(
-            Bindings.createStringBinding(
-                () -> GeneralLanguageSettings.text("authors.button"),
-                GeneralLanguageSettings.currentLanguageProperty()
-            )
-        );
+        authorsButton.setStyle( "-fx-background-color: #dddddd; " + "-fx-text-fill: black;");
+        authorsButton.setText("AUTHORS");
 
         HBox bottomBar = new HBox(10, languageButton, hallButton, authorsButton, quitButton);
         bottomBar.setAlignment(Pos.CENTER);
