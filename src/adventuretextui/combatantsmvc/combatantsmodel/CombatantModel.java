@@ -1,6 +1,6 @@
 package adventuretextui.combatantsmvc.combatantsmodel;
 
-import domain.character.combatants.Combatants;
+import oldgame.domain.character.combatants.Combatants;
 
 
 public abstract class CombatantModel implements mvc.Model {
@@ -8,13 +8,13 @@ public abstract class CombatantModel implements mvc.Model {
     protected final Combatants domain;
 
     public CombatantModel(Combatants domain) {
-        // Keep a link to the domain fighter.
+        // Garde un lien vers le combattant du domaine.
         this.domain = domain;
     }
 
     @Override
     public void run() {
-        // Nothing to run here.
+        // Rien a lancer ici.
     }
 
     public abstract void attack(CombatantModel target);
@@ -22,7 +22,7 @@ public abstract class CombatantModel implements mvc.Model {
     public abstract void specialAction();
 
     public void dealDamage(CombatantModel target, int damage) {
-        // Hurt the target without printing from the domain.
+        // Inflige des degats sans prints du domaine.
         if (target == null) return;
         if (damage <= 0) return;
         if (!target.isAlive()) return;
@@ -31,7 +31,7 @@ public abstract class CombatantModel implements mvc.Model {
     }
 
     public void takeDamage(int amount) {
-        // Lower HP here; the view handles prints.
+        // Baisse les PV ici; la vue s'occupe d'afficher.
         if (amount <= 0) return;
         if (!isAlive()) return;
 
@@ -40,52 +40,52 @@ public abstract class CombatantModel implements mvc.Model {
     }
 
     public boolean isAlive() {
-        // True if HP is above 0.
+        // Vrai si les PV sont au-dessus de 0.
         return domain.isAlive();
     }
 
     public String getName() {
-        // Name for display.
+        // Nom pour l'affichage.
         return domain.getName();
     }
 
     public int getCurrentHealth() {
-        // Current HP.
+        // PV actuels.
         return domain.getCurrentHealth();
     }
 
     public int getMaxHealth() {
-        // Max HP.
+        // PV max.
         return domain.getMaxHealth();
     }
 
     public void setCurrentHealth(int hp) {
-        // Set current HP.
+        // Modifie les PV actuels.
         domain.setCurrentHealth(hp);
     }
 
     public void setMaxHealth(int hp) {
-        // Set max HP.
+        // Modifie les PV max.
         domain.setMaxHealth(hp);
     }
 
     public int getBaseAttack() {
-        // Base attack.
+        // Attaque de base.
         return domain.getBaseAttack();
     }
 
     public boolean isSpecialReady() {
-        // Can use special move.
+        // Peut utiliser le special.
         return domain.isSpecialReady();
     }
 
     public void setSpecialReady(boolean ready) {
-        // Set if special move is ready.
+        // Modifie l'etat du special.
         domain.setSpecialReady(ready);
     }
 
     public Combatants domainCombatant() {
-        // Get the domain object.
+        // Recupere l'objet du domaine.
         return domain;
     }
 }

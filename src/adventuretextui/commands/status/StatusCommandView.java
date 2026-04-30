@@ -7,20 +7,20 @@ public class StatusCommandView implements mvc.View {
     private boolean visible = true;
 
     public void showHeader() {
-        // Small header.
+        // Petit entete.
         if (!visible) return;
         System.out.println(GeneralLanguageSettings.text("status.header"));
     }
 
     @Override
     public void hide() {
-        // Stop showing this view.
+        // On arrete d'afficher la vue.
         visible = false;
     }
 
     @Override
     public void show() {
-        // Start showing this view.
+        // On re-affiche la vue.
         visible = true;
     }
 }

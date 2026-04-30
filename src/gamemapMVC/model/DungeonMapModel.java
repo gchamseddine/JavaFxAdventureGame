@@ -1,15 +1,15 @@
 package gamemapMVC.model;
 
-import domain.location.Location;
-import domain.location.Direction;
-import domain.location.exits.SimpleExit;
-import domain.location.exits.SecretCodeExit;
-import domain.items.equipment.*;
-import domain.items.weapons.*;
-import domain.items.food.*;
-import domain.items.magic.*;
-import domain.character.combatants.monsters.*;
-import domain.character.npcs.*;
+import oldgame.domain.location.Location;
+import oldgame.domain.location.Direction;
+import oldgame.domain.location.exits.SimpleExit;
+import oldgame.domain.location.exits.SecretCodeExit;
+import oldgame.domain.items.equipment.*;
+import oldgame.domain.items.weapons.*;
+import oldgame.domain.items.food.*;
+import oldgame.domain.items.magic.*;
+import oldgame.domain.character.combatants.monsters.*;
+import oldgame.domain.character.npcs.*;
 
 public class DungeonMapModel extends GameMapModel {
 
@@ -24,7 +24,7 @@ public class DungeonMapModel extends GameMapModel {
     @Override
     public void run() {
 
-        // --- Création des locations ---
+        // --- Creation des lieux ---
         Location entrance    = new Location("DarkEntrance",    "A cold dark entrance. Torches flicker on the walls.");
         Location crypt       = new Location("AncientCrypt",    "Old coffins line the walls. The air smells of death.");
         Location armory      = new Location("ForgottenArmory", "Rusty weapons hang everywhere. Some still look usable.");
@@ -43,7 +43,7 @@ public class DungeonMapModel extends GameMapModel {
         prison.addExits(throneRoom.getName(),   new SecretCodeExit(Direction.EAST,  throneRoom, 4242));
         tunnel.addExits(prison.getName(),       new SimpleExit(Direction.NORTH,     prison));
 
-        // --- Ajout des items ---
+        // --- Ajout des objets ---
         entrance.addObject(new HealingPotion());
         entrance.addObject(new LongBow());
         crypt.addObject(new IronSword());
@@ -68,12 +68,12 @@ public class DungeonMapModel extends GameMapModel {
         throneRoom.addMonster(new Dragon("DarkLord", "the final boss — master of the dungeon", throneRoom));
         tunnel.addMonster(new Dwarfs("Sneaky", "lurks in the shadows",     tunnel));
 
-        // --- Ajout des NPCs ---
+        // --- Ajout des PNJ ---
         entrance.addNPC(new Guide("OldGhost",  "the ghost of a former adventurer", entrance, "Beware the DarkLord... he destroyed us all."));
         armory.addNPC(new Trader("BlackSmith", "a mysterious trader",              armory,   new IronSword()));
         prison.addNPC(new Healer("Prisoner",   "a wounded prisoner",               prison,   20));
 
-        // --- Ajout des locations à la liste ---
+        // --- Ajout des lieux a la liste ---
         this.locations.add(entrance);
         this.locations.add(crypt);
         this.locations.add(armory);
@@ -82,7 +82,7 @@ public class DungeonMapModel extends GameMapModel {
         this.locations.add(throneRoom);
         this.locations.add(tunnel);
 
-        // --- Location de départ ---
+        // --- Lieu de depart ---
         this.startingLocation = entrance;
     }
 }

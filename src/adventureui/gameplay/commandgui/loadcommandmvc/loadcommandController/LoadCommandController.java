@@ -3,14 +3,14 @@ package adventureui.gameplay.commandgui.loadcommandmvc.loadcommandController;
 import adventureui.combatantsmvc.heroesmvc.heroesmodel.HeroesModel;
 import adventureui.gameplay.commandgui.loadcommandmvc.loadcommandModel.LoadCommandModel;
 import adventureui.gameplay.commandgui.loadcommandmvc.loadcommandView.LoadCommandView;
-import domain.character.combatants.monsters.Monsters;
-import domain.items.Item;
-import domain.items.bag.Bag;
-import domain.location.Location;
 import gamemapMVC.model.GameMapModel;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import mvc.Controller;
+import oldgame.domain.character.combatants.monsters.Monsters;
+import oldgame.domain.items.Item;
+import oldgame.domain.items.bag.Bag;
+import oldgame.domain.location.Location;
 import persistence.uiobjects.DomainFactories;
 import persistence.uiobjects.SaveGame;
 import persistence.uiobjects.UiObjectPersistence;
@@ -136,7 +136,7 @@ public class LoadCommandController extends Controller {
             s.equippedWeaponType != null ? s.equippedWeaponType : s.equippedWeaponName
         );
 
-        if (weapon instanceof domain.items.weapons.Weapon w) {
+        if (weapon instanceof oldgame.domain.items.weapons.Weapon w) {
             heroModel.getHero().equipWeapon(w);
         }
 
@@ -144,7 +144,7 @@ public class LoadCommandController extends Controller {
             s.equippedArmorType != null ? s.equippedArmorType : s.equippedArmorName
         );
 
-        if (armor instanceof domain.items.equipment.Equipment e) {
+        if (armor instanceof oldgame.domain.items.equipment.Equipment e) {
             heroModel.getHero().equipEquipment(e);
         }
 

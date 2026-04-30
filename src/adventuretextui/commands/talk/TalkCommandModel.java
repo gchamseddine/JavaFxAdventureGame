@@ -5,17 +5,17 @@ public class TalkCommandModel implements mvc.Model {
     private final String targetName;
 
     public TalkCommandModel(String targetName) {
-        // Store npc name.
+        // Stocke le nom du PNJ.
         this.targetName = targetName == null ? "" : targetName;
     }
 
     @Override
     public void run() {
-        // Nothing to run.
+        // Rien a lancer.
     }
 
     public String getTargetName() {
-        // Npc name.
+        // Nom du PNJ.
         return targetName;
     }
 }

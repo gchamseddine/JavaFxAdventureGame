@@ -2,21 +2,21 @@ package adventuretextui.combatantsmvc.heroesmvc.assassins;
 
 import adventuretextui.combatantsmvc.combatantsmodel.CombatantModel;
 import adventuretextui.combatantsmvc.heroesmvc.heroesmodel.HeroesModel;
-import domain.character.combatants.heroes.Assassins;
+import oldgame.domain.character.combatants.heroes.Assassins;
 
 public class AssassinsModel extends HeroesModel {
 
     private final Assassins assassin;
 
     public AssassinsModel(Assassins assassin) {
-        // Keep a typed link to the domain assassin.
+        // Garde un lien type vers l'assassin du domaine.
         super(assassin);
         this.assassin = assassin;
     }
 
     @Override
     public void attack(CombatantModel target) {
-        // Normal hit, or backstab if special is ready.
+        // Coup normal, ou backstab si le special est pret.
         if (target == null || !target.isAlive()) return;
 
         if (assassin.isSpecialReady()) {
@@ -33,13 +33,13 @@ public class AssassinsModel extends HeroesModel {
 
     @Override
     public void specialAction() {
-        // Prepare the next hit.
+        // Prepare le prochain coup.
         if (!spendResource(12)) return;
         assassin.setSpecialReady(true);
     }
 
     public void useBackstab(CombatantModel target) {
-        // Strong hit used when special is ready.
+        // Gros coup quand le special est pret.
         if (target == null || !target.isAlive()) return;
         int damage = (assassin.getTotalAttack() + 10) * 2;
         dealDamage(target, damage);
@@ -47,7 +47,7 @@ public class AssassinsModel extends HeroesModel {
 
     @Override
     public boolean spendResource(int amount) {
-        // Spend energy if possible.
+        // Depense de l'energie si possible.
         if (amount <= 0) return true;
         if (assassin.getCurrentResource() < amount) return false;
         assassin.setCurrentResource(assassin.getCurrentResource() - amount);
@@ -56,7 +56,7 @@ public class AssassinsModel extends HeroesModel {
 
     @Override
     public void recoverResource(int amount) {
-        // Add energy up to max.
+        // Ajoute de l'energie sans depasser le max.
         if (amount <= 0) return;
         int newValue = Math.min(assassin.getCurrentResource() + amount, assassin.getMaxResource());
         assassin.setCurrentResource(newValue);
@@ -64,7 +64,7 @@ public class AssassinsModel extends HeroesModel {
 
     @Override
     public int getRegenRate() {
-        // Fast regen.
+        // Regen rapide.
         return 5;
     }
 }

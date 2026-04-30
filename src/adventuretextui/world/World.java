@@ -1,6 +1,6 @@
 package adventuretextui.world;
 
-import domain.location.Location;
+import oldgame.domain.location.Location;
 
 import java.util.List;
 
@@ -10,18 +10,18 @@ public class World {
     private final Location startingLocation;
 
     public World(List<Location> allLocations, Location startingLocation) {
-        // Store world data.
+        // Stocke les donnees du monde.
         this.allLocations = allLocations;
         this.startingLocation = startingLocation;
     }
 
     public List<Location> getAllLocations() {
-        // All locations of the map.
+        // Toutes les locations de la map.
         return allLocations;
     }
 
     public Location getStartingLocation() {
-        // Start location.
+        // Location de depart.
         return startingLocation;
     }
 }

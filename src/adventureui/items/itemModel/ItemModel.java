@@ -1,7 +1,7 @@
 package adventureui.items.itemModel;
 
-import domain.character.combatants.heroes.Heroes;
-import domain.items.Item;
+import oldgame.domain.character.combatants.heroes.Heroes;
+import oldgame.domain.items.Item;
 import javafx.beans.property.*;
 import javafx.scene.image.Image;
 import mvc.Model;

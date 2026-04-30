@@ -3,11 +3,11 @@ package adventureui.gameplay.commandgui.savecommandmvc.savecommandController;
 import adventureui.combatantsmvc.heroesmvc.heroesmodel.HeroesModel;
 import adventureui.gameplay.commandgui.savecommandmvc.savecommandModel.SaveCommandModel;
 import adventureui.gameplay.commandgui.savecommandmvc.savecommandView.SaveCommandView;
-import domain.location.Location;
 import gamemapMVC.model.GameMapModel;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import mvc.Controller;
+import oldgame.domain.location.Location;
 import persistence.uiobjects.UiObjectPersistence;
 
 import java.io.File;

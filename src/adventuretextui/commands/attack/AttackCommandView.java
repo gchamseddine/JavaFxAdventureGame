@@ -7,57 +7,57 @@ public class AttackCommandView implements mvc.View {
     private boolean visible = true;
 
     public void showAttackWho() {
-        // Ask for a target.
+        // Demande sur qui attaquer.
         if (!visible) return;
         System.out.println(GeneralLanguageSettings.text("attack.who"));
     }
 
     public void showNoMonster() {
-        // No target found.
+        // Aucun monstre trouve avec ce nom.
         if (!visible) return;
         System.out.println(GeneralLanguageSettings.text("attack.no_monster"));
     }
 
     public void showCombatStart(String heroName, String monsterName) {
-        // Start message.
+        // Message de debut de combat.
         if (!visible) return;
         System.out.println(GeneralLanguageSettings.format("attack.combat_start", heroName, monsterName));
     }
 
     public void showNewRound() {
-        // Round title.
+        // Titre de tour.
         if (!visible) return;
         System.out.println();
         System.out.println(GeneralLanguageSettings.text("attack.new_round"));
     }
 
     public void showRoundStatus() {
-        // Status header for the round.
+        // En-tete \"statut\" du tour.
         if (!visible) return;
         System.out.println(GeneralLanguageSettings.text("attack.status"));
     }
 
     public void showMonsterDefeated(String name) {
-        // Monster death message.
+        // Message quand le monstre meurt.
         if (!visible) return;
         System.out.println(GeneralLanguageSettings.format("attack.monster_defeated", name));
     }
 
     public void showHeroDefeated(String name) {
-        // Hero death message.
+        // Message quand le heros meurt.
         if (!visible) return;
         System.out.println(GeneralLanguageSettings.format("attack.hero_defeated", name));
     }
 
     @Override
     public void hide() {
-        // Stop showing this view.
+        // On arrete d'afficher la vue.
         visible = false;
     }
 
     @Override
     public void show() {
-        // Start showing this view.
+        // On re-affiche la vue.
         visible = true;
     }
 }

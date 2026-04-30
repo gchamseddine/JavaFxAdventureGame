@@ -1,14 +1,14 @@
 package adventuretextui.combatantsmvc.heroesmvc.heroesmodel;
 
 import adventuretextui.combatantsmvc.combatantsmodel.CombatantModel;
-import domain.character.combatants.heroes.Heroes;
-import domain.items.Item;
-import domain.items.bag.Bag;
-import domain.items.equipment.Equipment;
-import domain.items.weapons.Weapon;
-import domain.location.Location;
-import domain.location.exits.Exit;
-import domain.location.exits.SecretCodeExit;
+import oldgame.domain.character.combatants.heroes.Heroes;
+import oldgame.domain.items.Item;
+import oldgame.domain.items.bag.Bag;
+import oldgame.domain.items.equipment.Equipment;
+import oldgame.domain.items.weapons.Weapon;
+import oldgame.domain.location.Location;
+import oldgame.domain.location.exits.Exit;
+import oldgame.domain.location.exits.SecretCodeExit;
 
 import java.util.List;
 
@@ -17,29 +17,29 @@ public abstract class HeroesModel extends CombatantModel {
     protected final Heroes hero;
 
     public HeroesModel(Heroes hero) {
-        // Keep a link to the domain hero.
+        // Garde un lien vers le heros du domaine.
         super(hero);
         this.hero = hero;
     }
 
     public Heroes domainHero() {
-        // Get the domain hero.
+        // Recupere le heros du domaine.
         return hero;
     }
 
     public Location getCurrentLocation() {
-        // Current room of the hero.
+        // Salle actuelle du heros.
         return hero.getstartingRoom();
     }
 
     public String getLocationName() {
-        // Room name for display.
+        // Nom de salle pour l'affichage.
         Location loc = getCurrentLocation();
         return loc == null ? "None" : loc.getName();
     }
 
     public boolean moveTo(Exit exit) {
-        // Move to another room without domain prints.
+        // Bouge vers une autre salle, sans prints du domaine.
         if (exit == null) return false;
         if (hero.getstartingRoom() == null) return false;
 
@@ -52,7 +52,7 @@ public abstract class HeroesModel extends CombatantModel {
     }
 
     public boolean unlockWithCode(SecretCodeExit exit, int code) {
-        // Unlock a coded door without asking input here.
+        // Ouvre une porte a code sans demander l'entree ici.
         if (exit == null) return false;
         if (!exit.needsCode()) return true;
         if (!exit.checkCode(code)) return false;
@@ -62,13 +62,13 @@ public abstract class HeroesModel extends CombatantModel {
     }
 
     public void pickUp(Item item) {
-        // Put an item in the bag.
+        // Met un objet dans le sac.
         if (item == null) return;
         hero.getBag().addItem(item);
     }
 
     public boolean useItem(String itemName) {
-        // Use an item by name if it exists.
+        // Utilise un objet par nom s'il existe.
         if (itemName == null || itemName.isBlank()) return false;
         Item item = hero.getBag().findByName(itemName);
         if (item == null) return false;
@@ -77,24 +77,24 @@ public abstract class HeroesModel extends CombatantModel {
     }
 
     public List<Item> getBagItems() {
-        // Safe list of items.
+        // Liste d'objets (pas de copie).
         return hero.getBag().getItems();
     }
 
     public boolean isBagEmpty() {
-        // True if there is no item.
+        // Vrai si le sac est vide.
         return hero.getBag().isEmpty();
     }
 
     public void heal(int amount) {
-        // Add HP without prints.
+        // Ajoute des PV sans prints.
         if (amount <= 0) return;
         int newHp = Math.min(getMaxHealth(), getCurrentHealth() + amount);
         domain.setCurrentHealth(newHp);
     }
 
     public void gainXP(int gained) {
-        // Add XP and level up if needed.
+        // Ajoute l'XP et fait monter de niveau si besoin.
         if (gained <= 0) return;
 
         hero.setXP(hero.getXP() + gained);
@@ -102,12 +102,12 @@ public abstract class HeroesModel extends CombatantModel {
     }
 
     public int xpToNextLevel() {
-        // XP needed for next level.
+        // XP necessaire pour le niveau suivant.
         return hero.xpToNextLevel();
     }
 
     public void levelUp() {
-        // Simple level up rules.
+        // Regles simples de level up.
         hero.setLevel(hero.getLevel() + 1);
         hero.setXP(0);
         hero.setMaxHealth(hero.getMaxHealth() + 10);
@@ -118,110 +118,110 @@ public abstract class HeroesModel extends CombatantModel {
     }
 
     public void regenerateResource() {
-        // Auto regen based on hero type.
+        // Regen auto selon le type de heros.
         recoverResource(getRegenRate());
     }
 
     public int getLevel() {
-        // Hero level.
+        // Niveau du heros.
         return hero.getLevel();
     }
 
     public void setLevel(int level) {
-        // Set hero level.
+        // Modifie le niveau.
         hero.setLevel(level);
     }
 
     public int getXP() {
-        // Current XP.
+        // XP actuel.
         return hero.getXP();
     }
 
     public void setXP(int xp) {
-        // Set current XP.
+        // Modifie l'XP.
         hero.setXP(xp);
     }
 
     public int getCurrentResource() {
-        // Current resource.
+        // Ressource actuelle.
         return hero.getCurrentResource();
     }
 
     public void setCurrentResource(int value) {
-        // Set current resource.
+        // Modifie la ressource actuelle.
         hero.setCurrentResource(value);
     }
 
     public int getMaxResource() {
-        // Max resource.
+        // Ressource max.
         return hero.getMaxResource();
     }
 
     public void setMaxResource(int value) {
-        // Set max resource.
+        // Modifie la ressource max.
         hero.setMaxResource(value);
     }
 
     public String getResourceName() {
-        // Resource name.
+        // Nom de la ressource.
         return hero.getResourceName();
     }
 
     public void setResourceName(String name) {
-        // Set resource name.
+        // Modifie le nom de la ressource.
         hero.setResourceName(name);
     }
 
     public int getTotalAttack() {
-        // Base attack + weapon.
+        // Attaque de base + arme.
         return hero.getTotalAttack();
     }
 
     public int getTotalDefense() {
-        // Armor defense.
+        // Defense de l'armure.
         return hero.getTotalDefense();
     }
 
     public Bag getBag() {
-        // Bag access for advanced use.
+        // Acces direct au sac.
         return hero.getBag();
     }
 
     public Weapon getEquippedWeapon() {
-        // Current weapon.
+        // Arme actuelle.
         return hero.getEquippedWeapon();
     }
 
     public Equipment getEquippedEquipment() {
-        // Current armor.
+        // Armure actuelle.
         return hero.getEquippedEquipment();
     }
 
     public void equipWeapon(Weapon weapon) {
-        // Equip a weapon.
+        // Equipe une arme.
         if (weapon == null) return;
         hero.equipWeapon(weapon);
     }
 
     public void equipEquipment(Equipment equipment) {
-        // Equip an armor.
+        // Equipe une armure.
         if (equipment == null) return;
         hero.equipEquipment(equipment);
     }
 
     public void unequipWeapon() {
-        // Remove weapon.
+        // Retire l'arme.
         hero.unequipWeapon();
     }
 
     public void unequipEquipment() {
-        // Remove armor.
+        // Retire l'armure.
         hero.unequipEquipment();
     }
 
     @Override
     public void takeDamage(int amount) {
-        // Take damage with defense, without prints.
+        // Prend des degats avec la defense, sans prints.
         if (amount <= 0) return;
         if (!isAlive()) return;
 

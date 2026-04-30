@@ -6,7 +6,7 @@ public class HelpCommandController extends mvc.Controller {
     private final HelpCommandView view;
 
     public HelpCommandController(HelpCommandModel model, HelpCommandView view) {
-        // Connect model and view.
+        // Liaison MVC : modele + vue.
         super(model, view);
         this.model = model;
         this.view = view;
@@ -14,18 +14,18 @@ public class HelpCommandController extends mvc.Controller {
 
     @Override
     public HelpCommandModel getModel() {
-        // Get the model.
+        // Acces type au modele.
         return model;
     }
 
     @Override
     public HelpCommandView getView() {
-        // Get the view.
+        // Acces type a la vue.
         return view;
     }
 
     public void execute() {
-        // Print help.
+        // Affiche l'aide.
         view.showHelp();
     }
 }

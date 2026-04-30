@@ -1,6 +1,6 @@
 package adventureui.items.weaponsMVC.weaponsModel;
 
-import domain.items.weapons.LongBow;
+import oldgame.domain.items.weapons.LongBow;
 import javafx.scene.image.Image;
 
 public class LongBowModel extends WeaponsModel {

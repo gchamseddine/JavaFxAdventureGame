@@ -1,7 +1,7 @@
 package locationMVC.core;
 
-import domain.location.Location;
-import domain.location.exits.Exit;
+import oldgame.domain.location.Location;
+import oldgame.domain.location.exits.Exit;
 
 import java.util.ArrayList;
 import java.util.Collections;

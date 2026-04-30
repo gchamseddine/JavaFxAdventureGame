@@ -7,19 +7,19 @@ public class UseCommandView implements mvc.View {
     private boolean visible = true;
 
     public void showUseWhat() {
-        // Missing item name.
+        // Aucun objet indique.
         if (!visible) return;
         System.out.println(GeneralLanguageSettings.text("use.what"));
     }
 
     public void showNoItem() {
-        // Item not in bag.
+        // Objet introuvable dans le sac.
         if (!visible) return;
         System.out.println(GeneralLanguageSettings.text("use.no_item"));
     }
 
     public void showUsed(String itemName) {
-        // Item used.
+        // Confirmation d'utilisation.
         if (!visible) return;
         if (itemName == null || itemName.isBlank()) return;
         System.out.println(GeneralLanguageSettings.format("use.used", itemName));
@@ -27,13 +27,13 @@ public class UseCommandView implements mvc.View {
 
     @Override
     public void hide() {
-        // Stop showing this view.
+        // On arrete d'afficher la vue.
         visible = false;
     }
 
     @Override
     public void show() {
-        // Start showing this view.
+        // On re-affiche la vue.
         visible = true;
     }
 }

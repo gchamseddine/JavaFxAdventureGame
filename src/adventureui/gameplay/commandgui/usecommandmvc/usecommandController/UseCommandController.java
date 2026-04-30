@@ -5,9 +5,9 @@ import adventureui.gameplay.commandgui.usecommandmvc.usecommandModel.UseCommandM
 import adventureui.gameplay.commandgui.usecommandmvc.usecommandView.UseCommandView;
 import adventureui.items.bagMVC.bagModel.BagModel;
 import adventureui.items.itemModel.ItemModel;
-import domain.character.combatants.heroes.Heroes;
-import domain.items.Item;
 import languagesettings.GeneralLanguageSettings;
+import oldgame.domain.character.combatants.heroes.Heroes;
+import oldgame.domain.items.Item;
 
 public class UseCommandController extends mvc.Controller {
 
@@ -54,7 +54,7 @@ public class UseCommandController extends mvc.Controller {
 
         if (model.isEquipped()) {
 
-            if (itemDomain instanceof domain.items.weapons.Weapon newWeapon) {
+            if (itemDomain instanceof oldgame.domain.items.weapons.Weapon newWeapon) {
                 var oldWeapon = heroDomain.getEquippedWeapon();
 
                 itemModel.use(heroDomain);
@@ -65,7 +65,7 @@ public class UseCommandController extends mvc.Controller {
                 }
             }
 
-            else if (itemDomain instanceof domain.items.equipment.Equipment newEquipment) {
+            else if (itemDomain instanceof oldgame.domain.items.equipment.Equipment newEquipment) {
                 var oldEquipment = heroDomain.getEquippedEquipment();
 
                 itemModel.use(heroDomain);

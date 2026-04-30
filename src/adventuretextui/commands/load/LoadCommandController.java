@@ -1,10 +1,10 @@
 package adventuretextui.commands.load;
 
 import adventuretextui.combatantsmvc.heroesmvc.heroescontroller.HeroesController;
-import domain.items.Item;
-import domain.items.bag.Bag;
-import domain.character.combatants.monsters.Monsters;
-import domain.location.Location;
+import oldgame.domain.items.Item;
+import oldgame.domain.items.bag.Bag;
+import oldgame.domain.character.combatants.monsters.Monsters;
+import oldgame.domain.location.Location;
 import persistence.uiobjects.DomainFactories;
 import persistence.uiobjects.SaveGame;
 import persistence.uiobjects.UiObjectPersistence;
@@ -18,7 +18,7 @@ public class LoadCommandController extends mvc.Controller {
     private final LoadCommandView view;
 
     public LoadCommandController(LoadCommandModel model, LoadCommandView view) {
-        // Connect model and view.
+        // Liaison MVC : modele + vue.
         super(model, view);
         this.model = model;
         this.view = view;
@@ -35,7 +35,7 @@ public class LoadCommandController extends mvc.Controller {
     }
 
     public void execute(HeroesController hero, List<Location> allLocations, String defaultFileName) {
-        // Load a save and apply full state.
+        // Charge une sauvegarde puis re-applique tout l'etat (heros + monde).
         if (hero == null) return;
         if (allLocations == null) return;
 
@@ -66,7 +66,7 @@ public class LoadCommandController extends mvc.Controller {
     }
 
     private void applyHero(HeroesController hero, List<Location> allLocations, SaveGame.HeroState s) {
-        // Apply saved hero state to the current hero.
+        // Applique l'etat sauvegarde au heros courant.
         hero.getModel().setLevel(s.level);
         hero.getModel().setXP(s.xp);
         hero.getModel().setMaxHealth(s.maxHp);
@@ -75,7 +75,7 @@ public class LoadCommandController extends mvc.Controller {
         hero.getModel().setMaxResource(s.maxResource);
         hero.getModel().setCurrentResource(s.currentResource);
 
-        // Bag items
+        // Contenu du sac
         Bag bag = hero.getModel().domainHero().getBag();
         for (Item it : bag.getItems()) {
             bag.removeItem(it);
@@ -92,7 +92,7 @@ public class LoadCommandController extends mvc.Controller {
             if (item != null) bag.addItem(item);
         }
 
-        // Equipped
+        // Equipement
         hero.getModel().domainHero().unequipWeapon();
         hero.getModel().domainHero().unequipEquipment();
 
@@ -116,7 +116,7 @@ public class LoadCommandController extends mvc.Controller {
     }
 
     private void applyWorld(List<Location> allLocations, SaveGame save) {
-        // Apply location items and monsters.
+        // Re-applique les objets et monstres dans chaque location.
         if (save.locations == null) return;
 
         for (SaveGame.LocationState ls : save.locations) {
@@ -127,7 +127,7 @@ public class LoadCommandController extends mvc.Controller {
                     .orElse(null);
             if (loc == null) continue;
 
-            // Items
+            // Objets
             loc.getObjects().clear();
             if (ls.itemTypes != null && !ls.itemTypes.isEmpty()) {
                 for (String type : ls.itemTypes) {
@@ -141,7 +141,7 @@ public class LoadCommandController extends mvc.Controller {
                 }
             }
 
-            // Monsters
+            // Monstres
             loc.getMonsters().clear();
             if (ls.monsters != null) {
                 for (SaveGame.MonsterState ms : ls.monsters) {

@@ -1,10 +1,10 @@
 package locationMVC.view;
 
 import mvc.View;
-import domain.location.exits.Exit;
-import domain.items.Item;
-import domain.character.combatants.monsters.Monsters;
-import domain.character.npcs.Creatures;
+import oldgame.domain.location.exits.Exit;
+import oldgame.domain.items.Item;
+import oldgame.domain.character.combatants.monsters.Monsters;
+import oldgame.domain.character.npcs.Creatures;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -26,7 +26,7 @@ public class LocationView extends GridPane implements View {
         Object getCellContent(int row, int col);
     }
 
-    // --- Thème visuel ---
+    // --- Theme visuel ---
     private String backgroundColor = "#1a1a2e";
     private String borderColor     = "#4a4a8a";
     private String emptyCellColor  = "#1a1a3a";
@@ -54,7 +54,7 @@ public class LocationView extends GridPane implements View {
         setDisable(true);
     }
 
-    // --- Thème ---
+    // --- Theme ---
 
     public void applyTheme(String backgroundColor, String borderColor, String emptyCellColor) {
         this.backgroundColor = backgroundColor;
@@ -67,7 +67,7 @@ public class LocationView extends GridPane implements View {
         this.setStyle("-fx-background-color: " + backgroundColor + ";");
     }
 
-    // --- Mise à jour ---
+    // --- Mise a jour ---
 
     public void update(CellContentProvider contentProvider, int playerRow, int playerCol) {
         this.getChildren().clear();
@@ -133,23 +133,27 @@ public class LocationView extends GridPane implements View {
     }
 
     private static final Map<Class<?>, String> IMAGE_BY_DOMAIN_CLASS = Map.ofEntries(
-            Map.entry(domain.items.weapons.LongBow.class, "/ressources/images/longbow.png"),
-            Map.entry(domain.items.weapons.IronSword.class, "/ressources/images/sword.png"),
-            Map.entry(domain.items.weapons.BattleAxe.class, "/ressources/images/battleaxe.png"),
+            Map.entry(oldgame.domain.items.weapons.LongBow.class, "/ressources/images/longbow.png"),
+            Map.entry(oldgame.domain.items.weapons.IronSword.class, "/ressources/images/sword.png"),
+            Map.entry(oldgame.domain.items.weapons.BattleAxe.class, "/ressources/images/battleaxe.png"),
 
-            Map.entry(domain.items.magic.IceWand.class, "/ressources/images/icewand.png"),
-            Map.entry(domain.items.magic.HealingWand.class, "/ressources/images/healingwand.png"),
-            Map.entry(domain.items.magic.FireWand.class, "/ressources/images/firewand.png"),
+            Map.entry(oldgame.domain.items.magic.IceWand.class, "/ressources/images/icewand.png"),
+            Map.entry(oldgame.domain.items.magic.HealingWand.class, "/ressources/images/healingwand.png"),
+            Map.entry(oldgame.domain.items.magic.FireWand.class, "/ressources/images/firewand.png"),
 
-            Map.entry(domain.items.food.CookedMeat.class, "/ressources/images/cookedmeat.png"),
-            Map.entry(domain.items.food.HealingPotion.class, "/ressources/images/potion.png"),
-            Map.entry(domain.items.food.Apple.class, "/ressources/images/apple.png"),
+            Map.entry(oldgame.domain.items.food.CookedMeat.class, "/ressources/images/cookedmeat.png"),
+            Map.entry(oldgame.domain.items.food.HealingPotion.class, "/ressources/images/potion.png"),
+            Map.entry(oldgame.domain.items.food.Apple.class, "/ressources/images/apple.png"),
 
-            Map.entry(domain.items.equipment.WoodenShield.class, "/ressources/images/shield.png"),
-            Map.entry(domain.items.equipment.LeatherArmor.class, "/ressources/images/armor.png"),
+            Map.entry(oldgame.domain.items.equipment.WoodenShield.class, "/ressources/images/shield.png"),
+            Map.entry(oldgame.domain.items.equipment.LeatherArmor.class, "/ressources/images/armor.png"),
 
-            Map.entry(domain.character.combatants.monsters.Dragon.class, "/ressources/images/dragon.jpg"),
-            Map.entry(domain.character.combatants.monsters.Trolls.class, "/ressources/images/troll.jpg")
+            Map.entry(oldgame.domain.character.combatants.heroes.Warriors.class, "/ressources/images/warriors.png"),
+            Map.entry(oldgame.domain.character.combatants.heroes.Mages.class, "/ressources/images/mages.png"),
+
+            Map.entry(oldgame.domain.character.combatants.monsters.Dragon.class, "/ressources/images/dragons.png"),
+            Map.entry(oldgame.domain.character.combatants.monsters.Dwarfs.class, "/ressources/images/dwarfs.png"),
+            Map.entry(oldgame.domain.character.combatants.monsters.Trolls.class, "/ressources/images/troll.jpg")
     );
 
     private Image resolveImage(Object content) {

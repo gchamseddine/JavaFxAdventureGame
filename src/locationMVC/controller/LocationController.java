@@ -3,7 +3,7 @@ package locationMVC.controller;
 import mvc.Controller;
 import locationMVC.model.LocationModel;
 import locationMVC.view.LocationView;
-import domain.location.Location;
+import oldgame.domain.location.Location;
 
 public class LocationController extends Controller {
 
@@ -28,7 +28,7 @@ public class LocationController extends Controller {
         v.update(m::getCellContent, m.getPlayerRow(), m.getPlayerCol());
     }
 
-    // --- Le controller applique le thème à la vue ---
+    // --- Le controller applique le theme a la vue ---
     public void applyTheme(String backgroundColor, String borderColor, String emptyCellColor) {
         ((LocationView) view).applyTheme(backgroundColor, borderColor, emptyCellColor);
     }

@@ -1,7 +1,7 @@
 package adventuretextui.combatantsmvc.monstersmvc.monstersmodel;
 
 import adventuretextui.combatantsmvc.combatantsmodel.CombatantModel;
-import domain.character.combatants.monsters.Monsters;
+import oldgame.domain.character.combatants.monsters.Monsters;
 
 public abstract class MonstersModel extends CombatantModel {
 

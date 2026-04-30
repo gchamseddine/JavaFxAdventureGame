@@ -7,20 +7,20 @@ import adventuretextui.combatantsmvc.monstersmvc.monstersview.MonstersView;
 public class DragonController extends MonstersController {
 
     public DragonController(DragonModel model, MonstersView view) {
-        // Use the base monster controller with a dragon model.
+        // Utilise le controller de base avec un modele de dragon.
         super(model, view);
     }
 
     @Override
     public void attack(CombatantModel target) {
-        // Dragon attack text.
+        // Texte d'attaque (dragon).
         view.showDragonStrike();
         super.attack(target);
     }
 
     @Override
     public void specialAction() {
-        // Dragon special text.
+        // Texte special (dragon).
         view.showDragonPrepareFire();
         super.specialAction();
     }

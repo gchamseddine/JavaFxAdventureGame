@@ -1,6 +1,6 @@
 package adventureui.items.foodMVC.foodModel;
 
-import domain.items.food.HealingPotion;
+import oldgame.domain.items.food.HealingPotion;
 import javafx.scene.image.Image;
 
 public class HealingPotionModel extends FoodModel {

@@ -10,7 +10,7 @@ public class MusicCommandModel implements mvc.Model {
 
     @Override
     public void run() {
-        // no background behavior
+        // Rien a executer : on ne fait que parser l'argument.
     }
 
     public boolean isExplicitMute() {

@@ -7,50 +7,50 @@ public class GoCommandView implements mvc.View {
     private boolean visible = true;
 
     public void showGoWhere() {
-        // Missing direction.
+        // Aucun argument : on demande ou aller.
         if (!visible) return;
         System.out.println(GeneralLanguageSettings.text("go.where"));
     }
 
     public void showNoRoom() {
-        // No current room.
+        // Impossible : aucune salle courante.
         if (!visible) return;
         System.out.println(GeneralLanguageSettings.text("go.no_room"));
     }
 
     public void showNoExit(String dir) {
-        // Exit not found.
+        // Aucune sortie correspondante.
         if (!visible) return;
         System.out.println(GeneralLanguageSettings.format("go.no_exit", dir));
     }
 
     public void showNeedSecretCodeHint() {
-        // Coded door needs a code.
+        // Porte codee : on demande le code.
         if (!visible) return;
         System.out.print(GeneralLanguageSettings.text("go.need_code"));
     }
 
     public void showBadCodeInput() {
-        // Code was not a number.
+        // Le code n'est pas un nombre valide.
         if (!visible) return;
         System.out.println(GeneralLanguageSettings.text("go.bad_code"));
     }
 
     public void showMoved(String roomName) {
-        // Move success.
+        // Deplacement reussi.
         if (!visible) return;
         System.out.println(GeneralLanguageSettings.format("go.moved", roomName));
     }
 
     @Override
     public void hide() {
-        // Stop showing this view.
+        // On arrete d'afficher la vue.
         visible = false;
     }
 
     @Override
     public void show() {
-        // Start showing this view.
+        // On re-affiche la vue.
         visible = true;
     }
 }

@@ -1,6 +1,6 @@
 package adventureui.items.weaponsMVC.weaponsModel;
 
-import domain.items.weapons.IronSword;
+import oldgame.domain.items.weapons.IronSword;
 import javafx.scene.image.Image;
 
 public class IronSwordModel extends WeaponsModel {

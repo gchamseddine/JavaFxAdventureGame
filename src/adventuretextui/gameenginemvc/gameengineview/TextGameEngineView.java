@@ -7,7 +7,7 @@ public class TextGameEngineView implements mvc.View {
     private boolean visible = true;
 
     public void showBanner() {
-        // Start message.
+        // Petit message de demarrage (accueil + aide).
         if (!visible) return;
         System.out.println(GeneralLanguageSettings.text("engine.welcome"));
         System.out.println(GeneralLanguageSettings.text("engine.help_hint"));
@@ -15,7 +15,7 @@ public class TextGameEngineView implements mvc.View {
     }
 
     public void showRestartSession() {
-        // New session after restart.
+        // Nouvelle session apres un "restart".
         if (!visible) return;
         System.out.println();
         System.out.println(GeneralLanguageSettings.text("engine.new_session"));
@@ -23,7 +23,7 @@ public class TextGameEngineView implements mvc.View {
     }
 
     public void showHeroChoice() {
-        // Ask the player to pick a hero.
+        // Demande au joueur de choisir une classe de heros.
         if (!visible) return;
         System.out.println(GeneralLanguageSettings.text("engine.choose_hero"));
         System.out.println(GeneralLanguageSettings.text("engine.hero_choice_1"));
@@ -33,13 +33,13 @@ public class TextGameEngineView implements mvc.View {
     }
 
     public void showInvalidHeroChoice() {
-        // Invalid hero selection.
+        // Choix invalide : on affiche juste un message.
         if (!visible) return;
         System.out.println(GeneralLanguageSettings.text("engine.invalid_hero_choice"));
     }
 
     public void showHeroChosen(String heroName, String roomName) {
-        // Confirm chosen hero.
+        // Confirmation du heros choisi + salle de depart.
         if (!visible) return;
         System.out.println();
         System.out.println(GeneralLanguageSettings.format("engine.starting_in", roomName));
@@ -48,7 +48,7 @@ public class TextGameEngineView implements mvc.View {
     }
 
     public void showQuitSave(String absolutePath, boolean ok) {
-        // Auto-save when quitting.
+        // Auto-sauvegarde au moment de quitter.
         if (!visible) return;
         if (ok) System.out.println(GeneralLanguageSettings.format("engine.quit_saved", absolutePath));
         else System.out.println(GeneralLanguageSettings.format("engine.quit_save_failed", absolutePath));
@@ -56,13 +56,13 @@ public class TextGameEngineView implements mvc.View {
 
     @Override
     public void hide() {
-        // Stop showing this view.
+        // On arrete d'afficher la vue.
         visible = false;
     }
 
     @Override
     public void show() {
-        // Start showing this view.
+        // On re-affiche la vue.
         visible = true;
     }
 }

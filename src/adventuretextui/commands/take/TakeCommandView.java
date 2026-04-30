@@ -7,19 +7,19 @@ public class TakeCommandView implements mvc.View {
     private boolean visible = true;
 
     public void showTakeWhat() {
-        // Missing item name.
+        // Aucun objet indique.
         if (!visible) return;
         System.out.println(GeneralLanguageSettings.text("take.what"));
     }
 
     public void showNoItem() {
-        // Item not found.
+        // Objet introuvable.
         if (!visible) return;
         System.out.println(GeneralLanguageSettings.text("take.no_item"));
     }
 
     public void showTaken(String itemName) {
-        // Item picked.
+        // Confirmation de ramassage.
         if (!visible) return;
         if (itemName == null || itemName.isBlank()) return;
         System.out.println(GeneralLanguageSettings.format("take.taken", itemName));
@@ -27,13 +27,13 @@ public class TakeCommandView implements mvc.View {
 
     @Override
     public void hide() {
-        // Stop showing this view.
+        // On arrete d'afficher la vue.
         visible = false;
     }
 
     @Override
     public void show() {
-        // Start showing this view.
+        // On re-affiche la vue.
         visible = true;
     }
 }

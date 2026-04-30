@@ -6,7 +6,7 @@ import adventureui.gameplay.commandgui.bagcommandMVC.bagcommandView.BagCommandVi
 import adventureui.items.bagMVC.bagController.BagController;
 import adventureui.items.bagMVC.bagModel.BagModel;
 import adventureui.items.bagMVC.bagView.BagView;
-import domain.character.combatants.heroes.Heroes;
+import oldgame.domain.character.combatants.heroes.Heroes;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.layout.HBox;

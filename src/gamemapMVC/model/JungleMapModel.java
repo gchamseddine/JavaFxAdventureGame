@@ -1,15 +1,15 @@
 package gamemapMVC.model;
 
-import domain.location.Location;
-import domain.location.Direction;
-import domain.location.exits.SimpleExit;
-import domain.location.exits.SecretCodeExit;
-import domain.items.equipment.*;
-import domain.items.weapons.*;
-import domain.items.food.*;
-import domain.items.magic.*;
-import domain.character.combatants.monsters.*;
-import domain.character.npcs.*;
+import oldgame.domain.location.Location;
+import oldgame.domain.location.Direction;
+import oldgame.domain.location.exits.SimpleExit;
+import oldgame.domain.location.exits.SecretCodeExit;
+import oldgame.domain.items.equipment.*;
+import oldgame.domain.items.weapons.*;
+import oldgame.domain.items.food.*;
+import oldgame.domain.items.magic.*;
+import oldgame.domain.character.combatants.monsters.*;
+import oldgame.domain.character.npcs.*;
 
 public class JungleMapModel extends GameMapModel {
 
@@ -24,7 +24,7 @@ public class JungleMapModel extends GameMapModel {
     @Override
     public void run() {
 
-        // --- Création des locations ---
+        // --- Creation des lieux ---
         Location dragonLair = new Location("DragonLairZone", "this is the location with the final boss");
         Location cave       = new Location("Bigcave",        "here, we can to find most object important");
         Location oasis      = new Location("Mirage",         "we can to drink");
@@ -43,7 +43,7 @@ public class JungleMapModel extends GameMapModel {
         start.addExits(oasis.getName(),        new SecretCodeExit(Direction.EAST,  oasis,      234));
         start.addExits(village.getName(),      new SimpleExit(Direction.WEST,      village));
 
-        // --- Ajout des items ---
+        // --- Ajout des objets ---
         start.addObject(new LongBow());
         start.addObject(new LeatherArmor());
         start.addObject(new WoodenShield());
@@ -67,12 +67,12 @@ public class JungleMapModel extends GameMapModel {
         start.addMonster(new Dragon("Bo",           "i am sick",      start));
         start.addMonster(new Trolls("Bl",           "i am sick",      start));
 
-        // --- Ajout des NPCs ---
+        // --- Ajout des PNJ ---
         start.addNPC(new Guide("guide",   " i'm the guide ",  start, "salut"));
         start.addNPC(new Healer("healer", " i'm the giving ", start, 12));
         start.addNPC(new Trader("trader", " i'm the trader ", start, new Apple()));
 
-        // --- Ajout des locations à la liste ---
+        // --- Ajout des lieux a la liste ---
         this.locations.add(village);
         this.locations.add(cave);
         this.locations.add(oasis);
@@ -81,7 +81,7 @@ public class JungleMapModel extends GameMapModel {
         this.locations.add(start);
         this.locations.add(dragonLair);
 
-        // --- Location de départ ---
+        // --- Lieu de depart ---
         this.startingLocation = start;
     }
 }

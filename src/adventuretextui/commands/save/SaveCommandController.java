@@ -1,7 +1,7 @@
 package adventuretextui.commands.save;
 
 import adventuretextui.combatantsmvc.heroesmvc.heroescontroller.HeroesController;
-import domain.location.Location;
+import oldgame.domain.location.Location;
 import persistence.uiobjects.UiObjectPersistence;
 
 import java.io.File;
@@ -13,7 +13,7 @@ public class SaveCommandController extends mvc.Controller {
     private final SaveCommandView view;
 
     public SaveCommandController(SaveCommandModel model, SaveCommandView view) {
-        // Connect model and view.
+        // On relie le modele et la vue (MVC).
         super(model, view);
         this.model = model;
         this.view = view;
@@ -21,18 +21,18 @@ public class SaveCommandController extends mvc.Controller {
 
     @Override
     public SaveCommandModel getModel() {
-        // Get model.
+        // Acces type au modele.
         return model;
     }
 
     @Override
     public SaveCommandView getView() {
-        // Get view.
+        // Acces type a la vue.
         return view;
     }
 
     public void execute(HeroesController hero, List<Location> allLocations, String defaultFileName) {
-        // Save current game to disk.
+        // Sauvegarde la partie courante sur le disque.
         if (hero == null) return;
         if (allLocations == null) return;
 

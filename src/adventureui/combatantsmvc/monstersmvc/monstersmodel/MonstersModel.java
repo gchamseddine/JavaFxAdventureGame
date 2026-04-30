@@ -1,7 +1,7 @@
 package adventureui.combatantsmvc.monstersmvc.monstersmodel;
 
 import adventureui.combatantsmvc.combatantsmodel.CombatantModel;
-import domain.character.combatants.monsters.Monsters;
+import oldgame.domain.character.combatants.monsters.Monsters;
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 

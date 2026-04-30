@@ -7,20 +7,20 @@ import adventuretextui.combatantsmvc.heroesmvc.heroesview.HeroesView;
 public class WarriorsController extends HeroesController {
 
     public WarriorsController(WarriorsModel model, HeroesView view) {
-        // Use the base hero controller with a warrior model.
+        // Utilise le controller de base avec un modele de guerrier.
         super(model, view);
     }
 
     @Override
     public void attack(CombatantModel target) {
-        // Print warrior-style text, then attack.
+        // Affiche le texte guerrier, puis attaque.
         view.showWarriorAttack();
         super.attack(target);
     }
 
     @Override
     public void specialAction() {
-        // Print warrior-style text, then prepare special.
+        // Affiche le texte guerrier, puis prepare le special.
         view.showWarriorSpecial();
         super.specialAction();
     }

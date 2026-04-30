@@ -4,7 +4,7 @@ import mvc.Controller;
 import gamemapMVC.model.GameMapModel;
 import gamemapMVC.view.GameMapView;
 import locationMVC.controller.LocationController;
-import domain.location.Location;
+import oldgame.domain.location.Location;
 import adventureui.combatantsmvc.heroesmvc.heroesmodel.HeroesModel;
 import adventureui.gameplay.commandgui.movecommandmvc.movecommandcontroller.MoveCommandController;
 import adventureui.gameplay.commandgui.movecommandmvc.movecommandview.MoveCommandView;
@@ -39,7 +39,7 @@ public class GameMapController extends Controller {
 
     public void start() {
         ((GameMapModel) model).run();
-        // Le controller passe le thème de la map à la vue
+        // Le controller passe le theme de la map a la vue.
         ((GameMapView) view).applyTheme(((GameMapModel) model).getBackgroundColor());
         loadLocation(((GameMapModel) model).getStartingLocation());
         view.show();
@@ -48,7 +48,7 @@ public class GameMapController extends Controller {
     public void loadLocation(Location location) {
         locationController = new LocationController(location);
 
-        // Passe le thème à la LocationView via le LocationController
+        // Passe le theme a la LocationView via le LocationController.
         locationController.applyTheme(
                 ((GameMapModel) model).getBackgroundColor(),
                 ((GameMapModel) model).getBorderColor(),

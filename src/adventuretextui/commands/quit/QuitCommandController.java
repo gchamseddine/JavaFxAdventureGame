@@ -6,7 +6,7 @@ public class QuitCommandController extends mvc.Controller {
     private final QuitCommandView view;
 
     public QuitCommandController(QuitCommandModel model, QuitCommandView view) {
-        // Connect model and view.
+        // Liaison MVC : modele + vue.
         super(model, view);
         this.model = model;
         this.view = view;
@@ -14,18 +14,18 @@ public class QuitCommandController extends mvc.Controller {
 
     @Override
     public QuitCommandModel getModel() {
-        // Get the model.
+        // Acces type au modele.
         return model;
     }
 
     @Override
     public QuitCommandView getView() {
-        // Get the view.
+        // Acces type a la vue.
         return view;
     }
 
     public boolean execute() {
-        // Print bye and return stop flag.
+        // Affiche un message, puis renvoie true pour arreter la boucle.
         view.showBye();
         return true;
     }

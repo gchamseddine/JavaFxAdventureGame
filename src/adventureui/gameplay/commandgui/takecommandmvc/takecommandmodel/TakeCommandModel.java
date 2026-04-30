@@ -2,7 +2,7 @@ package adventureui.gameplay.commandgui.takecommandmvc.takecommandmodel;
 
 import adventureui.combatantsmvc.heroesmvc.heroesmodel.HeroesModel;
 import adventureui.gameplay.commandgui.MyCommand;
-import domain.items.Item;
+import oldgame.domain.items.Item;
 import locationMVC.model.LocationModel;
 
 public class TakeCommandModel implements MyCommand {

@@ -7,20 +7,20 @@ public class RestartCommandView implements mvc.View {
     private boolean visible = true;
 
     public void showRestarting() {
-        // Tell the player we restart.
+        // Message pour dire qu'on relance.
         if (!visible) return;
         System.out.println(GeneralLanguageSettings.text("restart.restarting"));
     }
 
     @Override
     public void hide() {
-        // Stop showing view.
+        // On arrete d'afficher la vue.
         visible = false;
     }
 
     @Override
     public void show() {
-        // Start showing view.
+        // On re-affiche la vue.
         visible = true;
     }
 }

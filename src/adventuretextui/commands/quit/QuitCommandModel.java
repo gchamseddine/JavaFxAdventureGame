@@ -3,12 +3,12 @@ package adventuretextui.commands.quit;
 public class QuitCommandModel implements mvc.Model {
 
     public QuitCommandModel() {
-        // No args.
+        // Pas d'arguments.
     }
 
     @Override
     public void run() {
-        // Nothing to run.
+        // Rien a lancer.
     }
 }
 

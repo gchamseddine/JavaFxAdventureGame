@@ -5,22 +5,22 @@ public class GoCommandModel implements mvc.Model {
     private final String[] args;
 
     public GoCommandModel(String[] args) {
-        // Store go arguments (place name or direction, optional code).
+        // Stocke les arguments de go (direction ou salle, code optionnel).
         this.args = args == null ? new String[0] : args;
     }
 
     @Override
     public void run() {
-        // Nothing to run.
+        // Rien a lancer.
     }
 
     public String getTarget() {
-        // First word: direction or room name.
+        // Premier mot : direction ou nom de salle.
         return args.length >= 1 ? args[0] : "";
     }
 
     public Integer getOptionalCode() {
-        // Second word: secret code if present.
+        // Deuxieme mot : code secret si present.
         if (args.length < 2) return null;
         try {
             return Integer.parseInt(args[1].trim());

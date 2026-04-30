@@ -1,6 +1,6 @@
 package adventureui.items.magicMVC.magicModel;
 
-import domain.items.magic.FireWand;
+import oldgame.domain.items.magic.FireWand;
 import javafx.scene.image.Image;
 
 public class FireWandModel extends MagicModel {

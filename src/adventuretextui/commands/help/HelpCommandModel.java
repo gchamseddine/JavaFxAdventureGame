@@ -3,12 +3,12 @@ package adventuretextui.commands.help;
 public class HelpCommandModel implements mvc.Model {
 
     public HelpCommandModel() {
-        // No args.
+        // Pas d'arguments.
     }
 
     @Override
     public void run() {
-        // Nothing to run.
+        // Rien a lancer.
     }
 }
 

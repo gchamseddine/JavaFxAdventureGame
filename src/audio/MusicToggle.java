@@ -1,8 +1,11 @@
 package audio;
 
 /**
- * Small, UI-agnostic place to store music mute state and (when possible)
- * start/stop the JavaFX background player safely.
+ * Petit \"interrupteur\" pour gerer l'etat muet de la musique.
+ *
+ * <p>L'idee est de garder ca independant de l'UI : on memorise juste si la
+ * musique est coupee, et on essaie de demarrer/arreter le lecteur JavaFX sans
+ * faire planter le mode console.</p>
  */
 public final class MusicToggle {
 
@@ -20,7 +23,7 @@ public final class MusicToggle {
         if (muted) {
             safeStop();
         } else {
-            // Only resumes if JavaFX is available and a track exists.
+            // Ne relance que si JavaFX est dispo et que la piste est trouvee.
             safeStart();
         }
     }
@@ -37,7 +40,7 @@ public final class MusicToggle {
         try {
             BackgroundMusic.startLoop(defaultVolume);
         } catch (RuntimeException ignored) {
-            // TextUI can run without JavaFX media properly initialized.
+            // Le mode texte peut tourner sans que JavaFX Media soit initialise.
         }
     }
 

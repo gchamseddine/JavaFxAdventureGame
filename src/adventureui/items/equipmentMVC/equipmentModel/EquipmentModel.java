@@ -1,8 +1,8 @@
 package adventureui.items.equipmentMVC.equipmentModel;
 
 import adventureui.items.itemModel.ItemModel;
-import domain.character.combatants.heroes.Heroes;
-import domain.items.equipment.Equipment;
+import oldgame.domain.character.combatants.heroes.Heroes;
+import oldgame.domain.items.equipment.Equipment;
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 

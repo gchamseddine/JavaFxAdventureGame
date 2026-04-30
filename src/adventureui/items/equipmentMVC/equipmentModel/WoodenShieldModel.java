@@ -1,6 +1,6 @@
 package adventureui.items.equipmentMVC.equipmentModel;
 
-import domain.items.equipment.WoodenShield;
+import oldgame.domain.items.equipment.WoodenShield;
 import javafx.scene.image.Image;
 
 public class WoodenShieldModel extends EquipmentModel {

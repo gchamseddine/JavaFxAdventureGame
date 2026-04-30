@@ -1,6 +1,6 @@
 package adventureui.items.magicMVC.magicModel;
 
-import domain.items.magic.IceWand;
+import oldgame.domain.items.magic.IceWand;
 import javafx.scene.image.Image;
 
 public class IceWandModel extends MagicModel {

@@ -10,7 +10,7 @@ public class CombatantController extends mvc.Controller {
     protected final CombatantView view;
 
     public CombatantController(CombatantModel model, CombatantView view) {
-        // Connect the model and the view.
+        // Liaison MVC : modele + vue.
         super(model, view);
         this.model = model;
         this.view = view;
@@ -23,12 +23,12 @@ public class CombatantController extends mvc.Controller {
 
     @Override
     public CombatantView getView() {
-        // Get the view.
+        // Acces type a la vue.
         return view;
     }
 
     public void render() {
-        // Read values from the model and print them with the view.
+        // Lit les valeurs du modele et les affiche via la vue.
         view.render(
                 model.getName(),
                 model.getCurrentHealth(),
@@ -38,12 +38,12 @@ public class CombatantController extends mvc.Controller {
     }
 
     public void attack(CombatantModel target) {
-        // Ask the model to attack.
+        // Delegue l'attaque au modele.
         model.attack(target);
     }
 
     public void specialAction() {
-        // Ask the model to use its special move.
+        // Demande au modele de lancer son action speciale.
         model.specialAction();
     }
 }

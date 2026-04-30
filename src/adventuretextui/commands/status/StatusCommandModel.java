@@ -3,12 +3,12 @@ package adventuretextui.commands.status;
 public class StatusCommandModel implements mvc.Model {
 
     public StatusCommandModel() {
-        // No args for status.
+        // Pas d'arguments pour status.
     }
 
     @Override
     public void run() {
-        // Nothing to run.
+        // Rien a lancer.
     }
 }
 

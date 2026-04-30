@@ -11,7 +11,7 @@ public class CommandManagerController extends mvc.Controller {
     private final CommandManagerView view;
 
     public CommandManagerController(CommandManagerModel model, CommandManagerView view) {
-        // Connect model and view.
+        // Liaison MVC : modele + vue.
         super(model, view);
         this.model = model;
         this.view = view;
@@ -19,23 +19,23 @@ public class CommandManagerController extends mvc.Controller {
 
     @Override
     public CommandManagerModel getModel() {
-        // Get the model.
+        // Acces type au modele.
         return model;
     }
 
     @Override
     public CommandManagerView getView() {
-        // Get the view.
+        // Acces type a la vue.
         return view;
     }
 
     public void register(Command command) {
-        // Register a command.
+        // Enregistre une commande dans le gestionnaire.
         model.register(command);
     }
 
     public boolean handle(ParsedCommand parsed) {
-        // Run a command. Return true to quit.
+        // Execute une commande. Renvoie true si on doit quitter.
         if (parsed == null || parsed.isEmpty()) return false;
 
         Command command = model.find(parsed.getVerb());

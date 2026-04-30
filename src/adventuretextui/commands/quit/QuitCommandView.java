@@ -7,20 +7,20 @@ public class QuitCommandView implements mvc.View {
     private boolean visible = true;
 
     public void showBye() {
-        // Exit message.
+        // Petit message de sortie.
         if (!visible) return;
         System.out.println(GeneralLanguageSettings.text("quit.bye"));
     }
 
     @Override
     public void hide() {
-        // Stop showing this view.
+        // On arrete d'afficher la vue.
         visible = false;
     }
 
     @Override
     public void show() {
-        // Start showing this view.
+        // On re-affiche la vue.
         visible = true;
     }
 }

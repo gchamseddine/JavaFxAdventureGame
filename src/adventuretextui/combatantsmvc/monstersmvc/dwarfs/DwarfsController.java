@@ -7,20 +7,20 @@ import adventuretextui.combatantsmvc.monstersmvc.monstersview.MonstersView;
 public class DwarfsController extends MonstersController {
 
     public DwarfsController(DwarfsModel model, MonstersView view) {
-        // Use the base monster controller with a dwarf model.
+        // Utilise le controller de base avec un modele de nain.
         super(model, view);
     }
 
     @Override
     public void attack(CombatantModel target) {
-        // Dwarf attack text.
+        // Texte d'attaque (nain).
         view.showDwarfSwingAxe();
         super.attack(target);
     }
 
     @Override
     public void specialAction() {
-        // Dwarf special text.
+        // Texte special (nain).
         view.showDwarfDefensiveStance();
         super.specialAction();
     }

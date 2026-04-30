@@ -8,7 +8,7 @@ public class StatusCommandController extends mvc.Controller {
     private final StatusCommandView view;
 
     public StatusCommandController(StatusCommandModel model, StatusCommandView view) {
-        // Connect the model and view.
+        // Liaison MVC : modele + vue.
         super(model, view);
         this.model = model;
         this.view = view;
@@ -16,18 +16,18 @@ public class StatusCommandController extends mvc.Controller {
 
     @Override
     public StatusCommandModel getModel() {
-        // Get the model.
+        // Acces type au modele.
         return model;
     }
 
     @Override
     public StatusCommandView getView() {
-        // Get the view.
+        // Acces type a la vue.
         return view;
     }
 
     public void execute(HeroesController hero) {
-        // Print hero status.
+        // Affiche l'etat du heros.
         view.showHeader();
         if (hero != null) hero.render();
     }

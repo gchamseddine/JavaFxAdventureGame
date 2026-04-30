@@ -2,7 +2,7 @@ package adventuretextui.combatantsmvc.monstersmvc.dwarfs;
 
 import adventuretextui.combatantsmvc.combatantsmodel.CombatantModel;
 import adventuretextui.combatantsmvc.monstersmvc.monstersmodel.MonstersModel;
-import domain.character.combatants.monsters.Dwarfs;
+import oldgame.domain.character.combatants.monsters.Dwarfs;
 
 public class DwarfsModel extends MonstersModel {
 

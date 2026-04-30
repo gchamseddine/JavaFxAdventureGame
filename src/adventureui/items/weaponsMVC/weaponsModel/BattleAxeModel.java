@@ -1,6 +1,6 @@
 package adventureui.items.weaponsMVC.weaponsModel;
 
-import domain.items.weapons.BattleAxe;
+import oldgame.domain.items.weapons.BattleAxe;
 import javafx.scene.image.Image;
 
 public class BattleAxeModel extends WeaponsModel {

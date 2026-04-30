@@ -1,7 +1,7 @@
 package adventureui.gameplay.commandgui.usecommandmvc.usecommandModel;
 
 import adventureui.gameplay.commandgui.MyCommand;
-import domain.items.Item;
+import oldgame.domain.items.Item;
 
 public class UseCommandModel implements MyCommand {
 
@@ -16,8 +16,8 @@ public class UseCommandModel implements MyCommand {
 
         if (usedItem == null) return;
 
-        if (usedItem instanceof domain.items.weapons.Weapon ||
-            usedItem instanceof domain.items.equipment.Equipment) {
+        if (usedItem instanceof oldgame.domain.items.weapons.Weapon ||
+            usedItem instanceof oldgame.domain.items.equipment.Equipment) {
             equipped = true;
         } else {
             used = true;

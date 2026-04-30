@@ -1,10 +1,10 @@
 package adventuretextui.commands.look;
 
-import domain.character.combatants.monsters.Monsters;
-import domain.character.npcs.Creatures;
-import domain.items.Item;
-import domain.location.Location;
-import domain.location.exits.Exit;
+import oldgame.domain.character.combatants.monsters.Monsters;
+import oldgame.domain.character.npcs.Creatures;
+import oldgame.domain.items.Item;
+import oldgame.domain.location.Location;
+import oldgame.domain.location.exits.Exit;
 import languagesettings.GeneralLanguageSettings;
 
 import java.util.HashSet;
@@ -16,7 +16,7 @@ public class LookCommandView implements mvc.View {
     private boolean visible = true;
 
     public void showLocation(Location loc) {
-        // Print room name and description.
+        // Affiche le nom de la salle + sa description.
         if (!visible) return;
         if (loc == null) return;
         System.out.println(GeneralLanguageSettings.format("look.you_are_in", GeneralLanguageSettings.locationName(loc)));
@@ -24,7 +24,7 @@ public class LookCommandView implements mvc.View {
     }
 
     public void showExits(Map<String, Exit> exits) {
-        // Print exits.
+        // Affiche les sorties possibles.
         if (!visible) return;
         if (exits == null || exits.isEmpty()) {
             System.out.println(GeneralLanguageSettings.text("look.no_exits"));
@@ -43,7 +43,7 @@ public class LookCommandView implements mvc.View {
     }
 
     public void showItems(Iterable<Item> items) {
-        // Print items.
+        // Affiche les objets presents.
         if (!visible) return;
         if (items == null) {
             System.out.println(GeneralLanguageSettings.text("look.no_items"));
@@ -60,7 +60,7 @@ public class LookCommandView implements mvc.View {
     }
 
     public void showMonsters(Iterable<Monsters> monsters) {
-        // Print monsters.
+        // Affiche les monstres presents.
         if (!visible) return;
         if (monsters == null) {
             System.out.println(GeneralLanguageSettings.text("look.no_monsters"));
@@ -77,7 +77,7 @@ public class LookCommandView implements mvc.View {
     }
 
     public void showNPCs(Iterable<Creatures> npcs) {
-        // Print npcs.
+        // Affiche les PNJ / creatures presentes.
         if (!visible) return;
         if (npcs == null) {
             System.out.println(GeneralLanguageSettings.text("look.no_creatures"));
@@ -98,13 +98,13 @@ public class LookCommandView implements mvc.View {
 
     @Override
     public void hide() {
-        // Stop showing this view.
+        // On arrete d'afficher la vue.
         visible = false;
     }
 
     @Override
     public void show() {
-        // Start showing this view.
+        // On re-affiche la vue.
         visible = true;
     }
 }

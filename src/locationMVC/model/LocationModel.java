@@ -1,15 +1,15 @@
 package locationMVC.model;
 
-import domain.location.Location;
+import oldgame.domain.location.Location;
 import mvc.Model;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
-import domain.items.Item;
-import domain.location.exits.Exit;
-import domain.character.combatants.monsters.Monsters;
-import domain.character.npcs.Creatures;
+import oldgame.domain.items.Item;
+import oldgame.domain.location.exits.Exit;
+import oldgame.domain.character.combatants.monsters.Monsters;
+import oldgame.domain.character.npcs.Creatures;
 
 public class LocationModel implements Model {
 
@@ -32,7 +32,7 @@ public class LocationModel implements Model {
 
     @Override
     public void run() {
-        // Réinitialise la grille
+        // Reinitialise la grille.
         for (int r = 0; r < GRID_SIZE; r++)
             for (int c = 0; c < GRID_SIZE; c++)
                 grid[r][c] = null;
@@ -48,21 +48,21 @@ public class LocationModel implements Model {
             }
         }
 
-        // Collecte les éléments à placer aléatoirement
+        // Recupere les elements a placer au hasard.
         List<Object> elements = new ArrayList<>();
         elements.addAll(location.getObjects());
         elements.addAll(location.getMonsters());
         elements.addAll(location.getNPCs());
         Collections.shuffle(elements);
 
-        // Cases intérieures disponibles (hors bords)
+        // Cases interieures disponibles (hors bords).
         List<int[]> availableCells = new ArrayList<>();
         for (int r = 1; r < GRID_SIZE - 1; r++)
             for (int c = 1; c < GRID_SIZE - 1; c++)
                 availableCells.add(new int[]{r, c});
         Collections.shuffle(availableCells);
 
-        // Place les éléments dans les cases intérieures
+        // Place les elements dans les cases interieures.
         int i = 0;
         for (Object element : elements) {
             if (i >= availableCells.size()) break;
@@ -77,9 +77,9 @@ public class LocationModel implements Model {
         return grid[row][col];
     }
 
-    //-------------------------------------command take item ------------------------------------------------------------
+    // ---------------- take item ----------------
 
-    // ---------- take items  command with the player is on the same grid positon as the item then he can take the item
+    // Si le joueur est sur la meme case qu'un objet, il peut le prendre.
     public Item getItemUnderPlayer() {
         Object content = grid[playerRow][playerCol];
 
@@ -102,16 +102,16 @@ public class LocationModel implements Model {
         }
     }
 
-//-----------------------------------command move hero inside the grid inside the location----------------------------------------------------------
+    // ---------------- deplacement dans la grille ----------------
 
 
     public boolean movePlayer(int dRow, int dCol) {
-        // oblige le hero de bouger dans une zone carre de perimetre 1 block autour de lui 
+        // On oblige le heros a bouger dans un carre de perimetre 1 autour de lui.
         if (dRow < -1 || dRow > 1 || dCol < -1 || dCol > 1) {
             return false;
         }
 
-        // test pour verifier que le hero a bien bouger
+        // Test : on verifie que le heros a bien bouge.
         if (dRow == 0 && dCol == 0) {
             return false;
         }
@@ -119,7 +119,7 @@ public class LocationModel implements Model {
         int newRow = playerRow + dRow;
         int newCol = playerCol + dCol;
 
-        // test pour verifier qu on est bien dans la grid on depasse pas
+        // Test : on verifie qu'on reste dans la grille.
         if (newRow < 0 || newRow >= GRID_SIZE || newCol < 0 || newCol >= GRID_SIZE) {
             return false;
         }
@@ -129,53 +129,53 @@ public class LocationModel implements Model {
         return true;
     }
 
-    //bouger un carreau vers le nord 
+    // Bouger un carreau vers le nord.
     public boolean moveNorth() {
         return movePlayer(-1, 0);
     }
 
-    //bouger un carreau vers le sud
+    // Bouger un carreau vers le sud.
     public boolean moveSouth() {
         return movePlayer(1, 0);
     }
 
-    //bouger un carreau vers le ouest 
+    // Bouger un carreau vers l'ouest.
     public boolean moveWest() {
         return movePlayer(0, -1);
     }
 
-    //bouger un carreau vers le est
+    // Bouger un carreau vers l'est.
     public boolean moveEast() {
         return movePlayer(0, 1);
     }
 
-    //bouger en haut et a gauche de l hero verticalement
+    // Bouger en haut a gauche.
     public boolean moveNorthWest() {
     return movePlayer(-1, -1);
     }
 
-    //bouger en haut et a droite de l hero verticalement
+    // Bouger en haut a droite.
     public boolean moveNorthEast() {
         return movePlayer(-1, 1);
     }
 
-    //bouger en bas et a gauche de l hero verticalement
+    // Bouger en bas a gauche.
     public boolean moveSouthWest() {
         return movePlayer(1, -1);
     }
 
-    //bouger en bas et a droite de l hero verticalement
+    // Bouger en bas a droite.
     public boolean moveSouthEast() {
         return movePlayer(1, 1);
     }
 
-    //fonction pour afficher les exits autour du hero
+    // Trouve une sortie autour du heros.
     public Exit getNearbyExit() {
-        //matrice pour verifier que le exit est dans un carree de perimetre 1 block autour du hero
+        // On regarde dans un carre de perimetre 1 autour du heros.
         for (int r = playerRow - 1; r <= playerRow + 1; r++) {
             for (int c = playerCol - 1; c <= playerCol + 1; c++) {
 
-                // stay inside grid
+                // On reste dans la grille.
                 if (r < 0 || r >= GRID_SIZE || c < 0 || c >= GRID_SIZE) {
                     continue;
                 }
@@ -190,7 +190,7 @@ public class LocationModel implements Model {
         return null;
     }
 
-    // --- Délègue à Location ---
+    // --- Delegue a Location ---
     public String getName()              { return location.getName(); }
     public String getDesc()              { return location.getDesc(); }
     public Map<String, Exit> getExits()  { return location.getExits(); }

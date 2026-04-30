@@ -8,7 +8,7 @@ public class UseCommandController extends mvc.Controller {
     private final UseCommandView view;
 
     public UseCommandController(UseCommandModel model, UseCommandView view) {
-        // Connect model and view.
+        // Liaison MVC : modele + vue.
         super(model, view);
         this.model = model;
         this.view = view;
@@ -16,18 +16,18 @@ public class UseCommandController extends mvc.Controller {
 
     @Override
     public UseCommandModel getModel() {
-        // Get the model.
+        // Acces type au modele.
         return model;
     }
 
     @Override
     public UseCommandView getView() {
-        // Get the view.
+        // Acces type a la vue.
         return view;
     }
 
     public void execute(HeroesController hero) {
-        // Use an item from the bag.
+        // Utilise un objet depuis le sac.
         if (hero == null) return;
 
         String itemName = model.getItemName();

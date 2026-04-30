@@ -5,17 +5,17 @@ public class AttackCommandModel implements mvc.Model {
     private final String targetName;
 
     public AttackCommandModel(String targetName) {
-        // Store the monster name.
+        // Stocke le nom du monstre.
         this.targetName = targetName == null ? "" : targetName;
     }
 
     @Override
     public void run() {
-        // Nothing to run.
+        // Rien a lancer.
     }
 
     public String getTargetName() {
-        // Target monster name.
+        // Nom du monstre cible.
         return targetName;
     }
 }

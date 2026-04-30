@@ -2,7 +2,10 @@ package adventureui.combatantsmvc.monstersmvc.dwarfsmvc;
 
 import adventureui.combatantsmvc.combatantsmodel.CombatantModel;
 import adventureui.combatantsmvc.monstersmvc.monstersmodel.MonstersModel;
-import domain.character.combatants.monsters.Dwarfs;
+import oldgame.domain.character.combatants.monsters.Dwarfs;
+import javafx.scene.image.Image;
+
+import java.util.Objects;
 
 public class DwarfsModel extends MonstersModel {
 
@@ -11,7 +14,13 @@ public class DwarfsModel extends MonstersModel {
     public DwarfsModel(Dwarfs dwarfs) {
         super(dwarfs);
         this.dwarfs = dwarfs;
-        // No dedicated image resource yet.
+        setImage(
+            new Image(
+                Objects.requireNonNull(
+                    getClass().getResourceAsStream("/ressources/images/dwarfs.png")
+                )
+            )
+        );
     }
 
     @Override

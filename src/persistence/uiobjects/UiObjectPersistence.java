@@ -1,7 +1,7 @@
 package persistence.uiobjects;
 
-import domain.character.combatants.heroes.Heroes;
-import domain.location.Location;
+import oldgame.domain.character.combatants.heroes.Heroes;
+import oldgame.domain.location.Location;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -14,11 +14,11 @@ import java.util.List;
 public class UiObjectPersistence {
 
     private UiObjectPersistence() {
-        // Utility class.
+        // Classe utilitaire.
     }
 
     public static boolean save(String fileName, Heroes hero, List<Location> allLocations) {
-        // Save to a .dat file.
+        // Sauvegarde dans un fichier .dat.
         if (fileName == null || fileName.isBlank()) return false;
         if (hero == null) return false;
         if (allLocations == null) return false;
@@ -36,7 +36,7 @@ public class UiObjectPersistence {
     }
 
     public static SaveGame load(String fileName) {
-        // Load a save file.
+        // Charge un fichier de sauvegarde.
         if (fileName == null || fileName.isBlank()) return null;
         File file = new File(fileName);
         if (!file.exists()) return null;

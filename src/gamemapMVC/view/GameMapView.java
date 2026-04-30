@@ -41,7 +41,7 @@ public class GameMapView extends BorderPane implements View {
         setDisable(true);
     }
 
-    // --- Le controller applique le thème de la map ---
+    // --- Le controller applique le theme de la map ---
     public void applyTheme(String backgroundColor) {
         this.setStyle("-fx-background-color: " + backgroundColor + ";");
     }

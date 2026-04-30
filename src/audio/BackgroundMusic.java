@@ -6,8 +6,9 @@ import javafx.scene.media.MediaPlayer;
 import javafx.util.Duration;
 
 /**
- * Minimal background music helper (JavaFX MediaPlayer).
- * Note: requires the JavaFX media module at runtime.
+ * Petit utilitaire pour la musique d'ambiance (JavaFX {@link MediaPlayer}).
+ *
+ * <p>Remarque : il faut le module JavaFX <i>media</i> a l'execution.</p>
  */
 public final class BackgroundMusic {
 

@@ -2,7 +2,7 @@ package adventuretextui.combatantsmvc.monstersmvc.trolls;
 
 import adventuretextui.combatantsmvc.combatantsmodel.CombatantModel;
 import adventuretextui.combatantsmvc.monstersmvc.monstersmodel.MonstersModel;
-import domain.character.combatants.monsters.Trolls;
+import oldgame.domain.character.combatants.monsters.Trolls;
 
 public class TrollsModel extends MonstersModel {
 

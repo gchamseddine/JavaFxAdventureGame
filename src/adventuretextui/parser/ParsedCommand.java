@@ -6,23 +6,23 @@ public class ParsedCommand {
     private final String[] args;
 
     public ParsedCommand(String verb, String[] args) {
-        // Store verb and args.
+        // Stocke le verbe et les arguments.
         this.verb = verb == null ? "" : verb;
         this.args = args == null ? new String[0] : args;
     }
 
     public String getVerb() {
-        // Command word.
+        // Mot de la commande.
         return verb;
     }
 
     public String[] getArgs() {
-        // Command args.
+        // Arguments de la commande.
         return args;
     }
 
     public boolean isEmpty() {
-        // True when verb is empty.
+        // Vrai si le verbe est vide.
         return verb.isBlank();
     }
 }

@@ -1,7 +1,7 @@
 package adventureui.gameplay.commandgui.movecommandmvc.movecommandmodel;
 
 import adventureui.combatantsmvc.heroesmvc.heroesmodel.HeroesModel;
-import domain.location.exits.Exit;
+import oldgame.domain.location.exits.Exit;
 import locationMVC.model.LocationModel;
 import mvc.Model;
 
@@ -17,10 +17,10 @@ public class MoveCommandModel implements Model {
 
     @Override
     public void run() {
-        // rien à faire ici pour l'instant
+        // Rien a faire ici pour l'instant.
     }
 
-    // ---------------- déplacement dans la grille ----------------
+    // ---------------- deplacement dans la grille ----------------
 
     public boolean moveNorth() {
         return locationModel.moveNorth();

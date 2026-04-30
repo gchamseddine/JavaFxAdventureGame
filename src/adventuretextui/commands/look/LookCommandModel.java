@@ -3,12 +3,12 @@ package adventuretextui.commands.look;
 public class LookCommandModel implements mvc.Model {
 
     public LookCommandModel() {
-        // No args for look.
+        // Pas d'arguments pour look.
     }
 
     @Override
     public void run() {
-        // Nothing to run.
+        // Rien a lancer.
     }
 }
 

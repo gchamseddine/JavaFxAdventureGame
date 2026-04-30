@@ -1,8 +1,8 @@
 package adventureui.items.bagMVC.bagModel;
 
 import adventureui.items.itemModel.ItemModel;
-import domain.character.combatants.heroes.Heroes;
-import domain.items.bag.Bag;
+import oldgame.domain.character.combatants.heroes.Heroes;
+import oldgame.domain.items.bag.Bag;
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 

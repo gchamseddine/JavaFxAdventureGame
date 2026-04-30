@@ -1,5 +1,5 @@
 package adventureui.combatantsmvc.combatantsmodel;
-import domain.character.combatants.Combatants;
+import oldgame.domain.character.combatants.Combatants;
 import javafx.beans.property.*;
 import javafx.scene.image.Image;
 import mvc.Model;

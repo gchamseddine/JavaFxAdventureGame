@@ -2,7 +2,7 @@ package adventureui.combatantsmvc.heroesmvc.assassins;
 
 import adventureui.combatantsmvc.combatantsmodel.CombatantModel;
 import adventureui.combatantsmvc.heroesmvc.heroesmodel.HeroesModel;
-import domain.character.combatants.heroes.Assassins;
+import oldgame.domain.character.combatants.heroes.Assassins;
 import javafx.scene.image.Image;
 
 

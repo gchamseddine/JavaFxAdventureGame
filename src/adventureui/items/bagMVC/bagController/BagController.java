@@ -27,12 +27,12 @@ import adventureui.gameplay.commandgui.usecommandmvc.usecommandController.UseCom
 import adventureui.gameplay.commandgui.usecommandmvc.usecommandModel.UseCommandModel;
 import adventureui.gameplay.commandgui.usecommandmvc.usecommandView.UseCommandView;
 
-import domain.character.combatants.heroes.Heroes;
-import domain.items.Item;
-import domain.items.equipment.Equipment;
-import domain.items.food.Food;
-import domain.items.magic.MagicItem;
-import domain.items.weapons.Weapon;
+import oldgame.domain.character.combatants.heroes.Heroes;
+import oldgame.domain.items.Item;
+import oldgame.domain.items.equipment.Equipment;
+import oldgame.domain.items.food.Food;
+import oldgame.domain.items.magic.MagicItem;
+import oldgame.domain.items.weapons.Weapon;
 import javafx.scene.image.Image;
 import javafx.scene.layout.VBox;
 

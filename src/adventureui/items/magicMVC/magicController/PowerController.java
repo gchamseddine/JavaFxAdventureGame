@@ -2,8 +2,8 @@ package adventureui.items.magicMVC.magicController;
 
 import adventureui.items.magicMVC.magicModel.MagicModel;
 import adventureui.items.magicMVC.magicView.PowerView;
-import domain.items.magic.HealingWand;
 import languagesettings.GeneralLanguageSettings;
+import oldgame.domain.items.magic.HealingWand;
 import javafx.beans.binding.Bindings;
 import mvc.Controller;
 

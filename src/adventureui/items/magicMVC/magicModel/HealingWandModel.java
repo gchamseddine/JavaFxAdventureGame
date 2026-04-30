@@ -1,6 +1,6 @@
 package adventureui.items.magicMVC.magicModel;
 
-import domain.items.magic.HealingWand;
+import oldgame.domain.items.magic.HealingWand;
 import javafx.scene.image.Image;
 
 public class HealingWandModel extends MagicModel {

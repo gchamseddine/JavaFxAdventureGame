@@ -1,7 +1,7 @@
 package adventuretextui.commands.look;
 
 import adventuretextui.combatantsmvc.heroesmvc.heroescontroller.HeroesController;
-import domain.location.Location;
+import oldgame.domain.location.Location;
 
 public class LookCommandController extends mvc.Controller {
 
@@ -9,7 +9,7 @@ public class LookCommandController extends mvc.Controller {
     private final LookCommandView view;
 
     public LookCommandController(LookCommandModel model, LookCommandView view) {
-        // Connect model and view.
+        // Liaison MVC : modele + vue.
         super(model, view);
         this.model = model;
         this.view = view;
@@ -17,18 +17,18 @@ public class LookCommandController extends mvc.Controller {
 
     @Override
     public LookCommandModel getModel() {
-        // Get the model.
+        // Acces type au modele.
         return model;
     }
 
     @Override
     public LookCommandView getView() {
-        // Get the view.
+        // Acces type a la vue.
         return view;
     }
 
     public void execute(HeroesController hero) {
-        // Print what is in the current room.
+        // Affiche tout ce qu'il y a dans la salle actuelle.
         if (hero == null) return;
         Location current = hero.getModel().getCurrentLocation();
         if (current == null) return;

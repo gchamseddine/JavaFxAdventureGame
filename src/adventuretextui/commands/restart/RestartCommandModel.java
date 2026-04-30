@@ -4,6 +4,6 @@ public class RestartCommandModel implements mvc.Model {
 
     @Override
     public void run() {
-        // Nothing to run.
+        // Rien a lancer.
     }
 }

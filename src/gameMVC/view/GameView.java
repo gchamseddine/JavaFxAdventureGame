@@ -60,7 +60,7 @@ public class GameView extends HBox implements View {
         this.getChildren().addAll(leftPanel, rightPanel);
     }
 
-    // --- Reçoit un Node générique pour le panneau droit ---
+    // --- Recoit un Node generique pour le panneau droit ---
     public void setRightContent(Node node) {
         rightPanel.getChildren().clear();
         rightPanel.getChildren().addAll(backButton, node);

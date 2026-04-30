@@ -1,8 +1,8 @@
 package adventuretextui.commands.talk;
 
 import adventuretextui.combatantsmvc.heroesmvc.heroescontroller.HeroesController;
-import domain.character.npcs.Creatures;
-import domain.location.Location;
+import oldgame.domain.character.npcs.Creatures;
+import oldgame.domain.location.Location;
 
 public class TalkCommandController extends mvc.Controller {
 
@@ -10,7 +10,7 @@ public class TalkCommandController extends mvc.Controller {
     private final TalkCommandView view;
 
     public TalkCommandController(TalkCommandModel model, TalkCommandView view) {
-        // Connect model and view.
+        // Liaison MVC : modele + vue.
         super(model, view);
         this.model = model;
         this.view = view;
@@ -18,18 +18,18 @@ public class TalkCommandController extends mvc.Controller {
 
     @Override
     public TalkCommandModel getModel() {
-        // Get the model.
+        // Acces type au modele.
         return model;
     }
 
     @Override
     public TalkCommandView getView() {
-        // Get the view.
+        // Acces type a la vue.
         return view;
     }
 
     public void execute(HeroesController hero) {
-        // Talk to one npc in the room.
+        // Lance l'interaction avec un PNJ present dans la salle.
         if (hero == null) return;
 
         String targetName = model.getTargetName();
@@ -54,7 +54,7 @@ public class TalkCommandController extends mvc.Controller {
             return;
         }
 
-        // Domain interaction may print; later you can wrap it the same way.
+        // Le domaine ecrit directement en console (pour l'instant).
         targetNPC.interact(hero.getModel().domainHero());
     }
 }

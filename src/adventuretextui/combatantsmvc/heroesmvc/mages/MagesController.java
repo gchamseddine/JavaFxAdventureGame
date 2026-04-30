@@ -7,20 +7,20 @@ import adventuretextui.combatantsmvc.heroesmvc.heroesview.HeroesView;
 public class MagesController extends HeroesController {
 
     public MagesController(MagesModel model, HeroesView view) {
-        // Use the base hero controller with a mage model.
+        // Utilise le controller de base avec un modele de mage.
         super(model, view);
     }
 
     @Override
     public void attack(CombatantModel target) {
-        // Print mage-style text, then attack.
+        // Affiche le texte mage, puis attaque.
         view.showMageAttack();
         super.attack(target);
     }
 
     @Override
     public void specialAction() {
-        // Print mage-style text, then prepare special.
+        // Affiche le texte mage, puis prepare le special.
         view.showMageSpecial();
         super.specialAction();
     }

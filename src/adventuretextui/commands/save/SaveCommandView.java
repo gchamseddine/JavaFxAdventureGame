@@ -7,26 +7,26 @@ public class SaveCommandView implements mvc.View {
     private boolean visible = true;
 
     public void showSaved(String absolutePath) {
-        // Save worked.
+        // Sauvegarde OK.
         if (!visible) return;
         System.out.println(GeneralLanguageSettings.format("save.ok", absolutePath));
     }
 
     public void showSaveFailed(String absolutePath) {
-        // Save failed.
+        // Sauvegarde ratee.
         if (!visible) return;
         System.out.println(GeneralLanguageSettings.format("save.failed", absolutePath));
     }
 
     @Override
     public void hide() {
-        // Stop showing view.
+        // On arrete d'afficher la vue.
         visible = false;
     }
 
     @Override
     public void show() {
-        // Start showing view.
+        // On re-affiche la vue.
         visible = true;
     }
 }

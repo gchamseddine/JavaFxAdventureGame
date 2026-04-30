@@ -23,8 +23,11 @@ import javafx.stage.Stage;
 import locationMVC.model.LocationModel;
 
 /**
- * Shared wiring for JavaFX gameplay commands and combat panels so apps and engines
- * stay consistent without copying the same constructor chains.
+ * Methodes \"pretes a brancher\" pour l'UI JavaFX (commandes + panneaux de combat).
+ *
+ * <p>Ca evite de repeter partout les memes enchainements de constructeurs, et
+ * ca garantit qu'on cable les ecrans de la meme facon dans les applis de test
+ * et dans le moteur UI.</p>
  */
 public final class GameplayWiring {
 
@@ -33,7 +36,7 @@ public final class GameplayWiring {
     private GameplayWiring() {
     }
 
-    /** Hero and monster panels with controllers attached. */
+    /** Panneaux \"heros\" et \"monstre\" deja cables avec leurs controleurs. */
     public static final class HeroMonsterPanels {
         public final HeroView heroView;
         public final MonsterView monsterView;
@@ -103,7 +106,10 @@ public final class GameplayWiring {
     }
 
     /**
-     * Wires take pickup; optional handler runs after each take action (e.g. refresh map).
+     * Cable la commande \"take\".
+     *
+     * <p>Le handler optionnel est appele apres chaque prise (pratique pour
+     * rafraichir la carte, l'inventaire, etc.).</p>
      */
     public static TakeCommandView wireTake(
             HeroesModel hero,

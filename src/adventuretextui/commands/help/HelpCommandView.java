@@ -7,7 +7,7 @@ public class HelpCommandView implements mvc.View {
     private boolean visible = true;
 
     public void showHelp() {
-        // Print commands list.
+        // Affiche la liste des commandes disponibles.
         if (!visible) return;
         System.out.println(GeneralLanguageSettings.text("help.available"));
         System.out.println("- status");
@@ -27,13 +27,13 @@ public class HelpCommandView implements mvc.View {
 
     @Override
     public void hide() {
-        // Stop showing this view.
+        // On arrete d'afficher la vue.
         visible = false;
     }
 
     @Override
     public void show() {
-        // Start showing this view.
+        // On re-affiche la vue.
         visible = true;
     }
 }

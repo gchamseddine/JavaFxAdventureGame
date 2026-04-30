@@ -42,7 +42,7 @@ public class MusicCommandController extends mvc.Controller {
             return;
         }
 
-        // Default: toggle
+        // Sinon, par defaut on inverse l'etat.
         MusicToggle.toggle();
         view.showCurrent(MusicToggle.isMuted());
     }

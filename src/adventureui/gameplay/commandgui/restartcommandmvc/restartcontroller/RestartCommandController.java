@@ -3,9 +3,9 @@ package adventureui.gameplay.commandgui.restartcommandmvc.restartcontroller;
 import adventureui.combatantsmvc.heroesmvc.heroesmodel.HeroesModel;
 import adventureui.gameplay.commandgui.restartcommandmvc.restartmodel.RestartCommandModel;
 import adventureui.gameplay.commandgui.restartcommandmvc.restartview.RestartCommandView;
-import domain.items.Item;
-import domain.items.bag.Bag;
-import domain.location.Location;
+import oldgame.domain.items.Item;
+import oldgame.domain.items.bag.Bag;
+import oldgame.domain.location.Location;
 import gamemapMVC.model.GameMapModel;
 import languagesettings.GeneralLanguageSettings;
 

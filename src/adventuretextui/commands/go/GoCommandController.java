@@ -1,9 +1,9 @@
 package adventuretextui.commands.go;
 
 import adventuretextui.combatantsmvc.heroesmvc.heroescontroller.HeroesController;
-import domain.location.Location;
-import domain.location.exits.Exit;
-import domain.location.exits.SecretCodeExit;
+import oldgame.domain.location.Location;
+import oldgame.domain.location.exits.Exit;
+import oldgame.domain.location.exits.SecretCodeExit;
 
 import java.util.Scanner;
 import java.util.HashSet;
@@ -16,7 +16,7 @@ public class GoCommandController extends mvc.Controller {
     private final GoCommandView view;
 
     public GoCommandController(GoCommandModel model, GoCommandView view) {
-        // Connect model and view.
+        // Liaison MVC : modele + vue.
         super(model, view);
         this.model = model;
         this.view = view;
@@ -24,18 +24,18 @@ public class GoCommandController extends mvc.Controller {
 
     @Override
     public GoCommandModel getModel() {
-        // Get the model.
+        // Acces type au modele.
         return model;
     }
 
     @Override
     public GoCommandView getView() {
-        // Get the view.
+        // Acces type a la vue.
         return view;
     }
 
     public void execute(HeroesController hero) {
-        // Move using a direction, room name, or short typo match.
+        // Deplacement par direction, nom de salle, ou correction d'une petite faute.
         if (hero == null) return;
 
         String target = model.getTarget();
@@ -83,7 +83,7 @@ public class GoCommandController extends mvc.Controller {
     }
 
     private static Exit findExit(Location loc, String norm) {
-        // Find an exit by key, destination name, or small typo fix.
+        // Cherche une sortie par cle, nom de destination, ou petite correction.
         Exit direct = loc.getExit(norm);
         if (direct != null) return direct;
 
@@ -123,7 +123,7 @@ public class GoCommandController extends mvc.Controller {
     }
 
     private static int levenshtein(String a, String b) {
-        // Small edit distance helper.
+        // Petite distance d'edition (pour tolerer 1-2 fautes de frappe).
         if (a == null) a = "";
         if (b == null) b = "";
         int n = a.length();

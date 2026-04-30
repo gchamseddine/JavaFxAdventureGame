@@ -1,8 +1,8 @@
 package adventureui.items.foodMVC.foodModel;
 
 import adventureui.items.itemModel.ItemModel;
-import domain.character.combatants.heroes.Heroes;
-import domain.items.food.Food;
+import oldgame.domain.character.combatants.heroes.Heroes;
+import oldgame.domain.items.food.Food;
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 

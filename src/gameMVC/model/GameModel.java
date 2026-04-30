@@ -11,7 +11,7 @@ public class GameModel implements Model {
 
     @Override
     public void run() {
-        // sera complété quand les coéquipiers auront ajouté le héros etc.
+        // Sera complete quand on aura ajoute le heros, etc.
     }
 
     public void setSelectedMap(GameMapModel map) { this.selectedMap = map; }

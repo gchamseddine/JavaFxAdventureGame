@@ -12,7 +12,7 @@ public class LanguageCommandModel implements mvc.Model {
 
     @Override
     public void run() {
-        // no background behavior
+        // Rien a executer : on ne fait que valider/parcer le choix.
     }
 
     public boolean hasChoice() {
@@ -22,7 +22,7 @@ public class LanguageCommandModel implements mvc.Model {
     public AppLanguage parseChoiceOrNull() {
         if (rawChoice.isBlank()) return null;
 
-        // Accept numeric selection: "1", "2", ...
+        // On accepte un choix numerique : "1", "2", ...
         try {
             int idx = Integer.parseInt(rawChoice);
             AppLanguage[] all = AppLanguage.values();
@@ -30,7 +30,7 @@ public class LanguageCommandModel implements mvc.Model {
         } catch (NumberFormatException ignored) {
         }
 
-        // Accept language code: "en", "fr", ...
+        // Ou un code de langue : "en", "fr", ...
         return AppLanguage.fromCode(rawChoice);
     }
 }

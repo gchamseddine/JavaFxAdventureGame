@@ -2,21 +2,21 @@ package adventuretextui.combatantsmvc.heroesmvc.mages;
 
 import adventuretextui.combatantsmvc.combatantsmodel.CombatantModel;
 import adventuretextui.combatantsmvc.heroesmvc.heroesmodel.HeroesModel;
-import domain.character.combatants.heroes.Mages;
+import oldgame.domain.character.combatants.heroes.Mages;
 
 public class MagesModel extends HeroesModel {
 
     private final Mages mage;
 
     public MagesModel(Mages mage) {
-        // Keep a typed link to the domain mage.
+        // Garde un lien type vers le mage du domaine.
         super(mage);
         this.mage = mage;
     }
 
     @Override
     public void attack(CombatantModel target) {
-        // Normal spell, or arcane burst if special is ready.
+        // Sort normal, ou arcane burst si le special est pret.
         if (target == null || !target.isAlive()) return;
 
         if (mage.isSpecialReady()) {
@@ -33,13 +33,13 @@ public class MagesModel extends HeroesModel {
 
     @Override
     public void specialAction() {
-        // Prepare the next spell.
+        // Prepare le prochain sort.
         if (!spendResource(20)) return;
         mage.setSpecialReady(true);
     }
 
     private void useArcaneBurst(CombatantModel target) {
-        // Big spell used when special is ready.
+        // Gros sort quand le special est pret.
         if (target == null || !target.isAlive()) return;
         int damage = (mage.getTotalAttack() + 20) * 2;
         dealDamage(target, damage);
@@ -47,7 +47,7 @@ public class MagesModel extends HeroesModel {
 
     @Override
     public boolean spendResource(int amount) {
-        // Spend mana if possible.
+        // Depense du mana si possible.
         if (amount <= 0) return true;
         if (mage.getCurrentResource() < amount) return false;
         mage.setCurrentResource(mage.getCurrentResource() - amount);
@@ -56,7 +56,7 @@ public class MagesModel extends HeroesModel {
 
     @Override
     public void recoverResource(int amount) {
-        // Add mana up to max.
+        // Ajoute du mana sans depasser le max.
         if (amount <= 0) return;
         int newValue = Math.min(mage.getCurrentResource() + amount, mage.getMaxResource());
         mage.setCurrentResource(newValue);
@@ -64,7 +64,7 @@ public class MagesModel extends HeroesModel {
 
     @Override
     public int getRegenRate() {
-        // Fast regen.
+        // Regen rapide.
         return 8;
     }
 }

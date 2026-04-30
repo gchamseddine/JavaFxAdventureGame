@@ -1,7 +1,7 @@
 package adventuretextui.combatantsmvc.heroesmvc.heroesview;
 
 import adventuretextui.combatantsmvc.combatantsview.CombatantView;
-import domain.items.Item;
+import oldgame.domain.items.Item;
 import languagesettings.GeneralLanguageSettings;
 
 import java.util.List;
@@ -18,7 +18,7 @@ public class HeroesView extends CombatantView {
             int maxResource,
             String locationName
     ) {
-        // Print hero info after the base line.
+        // Affiche les infos du heros apres la ligne de base.
         if (!visible) return;
 
         System.out.println(GeneralLanguageSettings.format("hero.extras", level, totalAttack, totalDefense, xp, locationName));
@@ -26,7 +26,7 @@ public class HeroesView extends CombatantView {
     }
 
     public void renderBag(List<Item> items) {
-        // Print bag items.
+        // Affiche les objets du sac.
         if (!visible) return;
         if (items == null || items.isEmpty()) {
             System.out.println(GeneralLanguageSettings.text("bag.empty"));
@@ -39,91 +39,91 @@ public class HeroesView extends CombatantView {
     }
 
     public void showMoveFailed() {
-        // Move failed.
+        // Deplacement impossible.
         if (!visible) return;
         System.out.println(GeneralLanguageSettings.text("hero.move_failed"));
     }
 
     public void showWrongCode() {
-        // Wrong code.
+        // Mauvais code.
         if (!visible) return;
         System.out.println(GeneralLanguageSettings.text("hero.wrong_code"));
     }
 
     public void showPickedUp(String itemName) {
-        // Item picked up.
+        // Objet ramasse.
         if (!visible) return;
         System.out.println(GeneralLanguageSettings.format("hero.picked_up", itemName));
     }
 
     public void showItemNotFound() {
-        // Item not found.
+        // Objet introuvable.
         if (!visible) return;
         System.out.println(GeneralLanguageSettings.text("hero.item_not_found"));
     }
 
     public void showLevelUp() {
-        // Level up message.
+        // Message de level up.
         if (!visible) return;
         System.out.println(GeneralLanguageSettings.text("hero.level_up"));
     }
 
     public void showWeaponEquipped(String weaponName) {
-        // Weapon equipped.
+        // Arme equipee.
         if (!visible) return;
         System.out.println(GeneralLanguageSettings.format("hero.weapon_equipped", weaponName));
     }
 
     public void showArmorEquipped(String armorName) {
-        // Armor equipped.
+        // Armure equipee.
         if (!visible) return;
         System.out.println(GeneralLanguageSettings.format("hero.armor_equipped", armorName));
     }
 
     public void showWeaponRemoved() {
-        // Weapon removed.
+        // Arme retiree.
         if (!visible) return;
         System.out.println(GeneralLanguageSettings.text("hero.weapon_removed"));
     }
 
     public void showArmorRemoved() {
-        // Armor removed.
+        // Armure retiree.
         if (!visible) return;
         System.out.println(GeneralLanguageSettings.text("hero.armor_removed"));
     }
 
     public void showAssassinAttack() {
-        // Assassin attack text.
+        // Texte d'attaque (assassin).
         if (!visible) return;
         System.out.println(GeneralLanguageSettings.text("hero.assassin_attack"));
     }
 
     public void showAssassinSpecial() {
-        // Assassin special text.
+        // Texte special (assassin).
         if (!visible) return;
         System.out.println(GeneralLanguageSettings.text("hero.assassin_special"));
     }
 
     public void showWarriorAttack() {
-        // Warrior attack text.
+        // Texte d'attaque (guerrier).
         if (!visible) return;
         System.out.println(GeneralLanguageSettings.text("hero.warrior_attack"));
     }
 
     public void showWarriorSpecial() {
-        // Warrior special text.
+        // Texte special (guerrier).
         if (!visible) return;
         System.out.println(GeneralLanguageSettings.text("hero.warrior_special"));
     }
 
     public void showMageAttack() {
-        // Mage attack text.
+        // Texte d'attaque (mage).
         if (!visible) return;
         System.out.println(GeneralLanguageSettings.text("hero.mage_attack"));
     }
 
     public void showMageSpecial() {
-        // Mage special text.
+        // Texte special (mage).
         if (!visible) return;
         System.out.println(GeneralLanguageSettings.text("hero.mage_special"));
     }

@@ -5,7 +5,7 @@ import java.util.Objects;
 
 import adventureui.combatantsmvc.combatantsmodel.CombatantModel;
 import adventureui.combatantsmvc.monstersmvc.monstersmodel.MonstersModel;
-import domain.character.combatants.monsters.Trolls;
+import oldgame.domain.character.combatants.monsters.Trolls;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.scene.image.Image;

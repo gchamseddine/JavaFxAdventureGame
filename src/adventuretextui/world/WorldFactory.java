@@ -1,27 +1,27 @@
 package adventuretextui.world;
 
-import domain.character.combatants.monsters.Dragon;
-import domain.character.combatants.monsters.Dwarfs;
-import domain.character.combatants.monsters.Trolls;
-import domain.character.npcs.Guide;
-import domain.character.npcs.Healer;
-import domain.character.npcs.Trader;
-import domain.items.equipment.LeatherArmor;
-import domain.items.equipment.WoodenShield;
-import domain.items.food.Apple;
-import domain.items.food.CookedMeat;
-import domain.items.food.HealingPotion;
-import domain.items.magic.FireWand;
-import domain.items.magic.HealingWand;
-import domain.items.magic.IceWand;
-import domain.items.weapons.BattleAxe;
-import domain.items.weapons.IronSword;
-import domain.items.weapons.LongBow;
-import domain.location.Direction;
-import domain.location.Location;
-import domain.location.exits.Exit;
-import domain.location.exits.SecretCodeExit;
-import domain.location.exits.SimpleExit;
+import oldgame.domain.character.combatants.monsters.Dragon;
+import oldgame.domain.character.combatants.monsters.Dwarfs;
+import oldgame.domain.character.combatants.monsters.Trolls;
+import oldgame.domain.character.npcs.Guide;
+import oldgame.domain.character.npcs.Healer;
+import oldgame.domain.character.npcs.Trader;
+import oldgame.domain.items.equipment.LeatherArmor;
+import oldgame.domain.items.equipment.WoodenShield;
+import oldgame.domain.items.food.Apple;
+import oldgame.domain.items.food.CookedMeat;
+import oldgame.domain.items.food.HealingPotion;
+import oldgame.domain.items.magic.FireWand;
+import oldgame.domain.items.magic.HealingWand;
+import oldgame.domain.items.magic.IceWand;
+import oldgame.domain.items.weapons.BattleAxe;
+import oldgame.domain.items.weapons.IronSword;
+import oldgame.domain.items.weapons.LongBow;
+import oldgame.domain.location.Direction;
+import oldgame.domain.location.Location;
+import oldgame.domain.location.exits.Exit;
+import oldgame.domain.location.exits.SecretCodeExit;
+import oldgame.domain.location.exits.SimpleExit;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -29,11 +29,11 @@ import java.util.List;
 public class WorldFactory {
 
     private WorldFactory() {
-        // Utility class.
+        // Classe utilitaire.
     }
 
     public static World createDefaultWorld() {
-        // Build the world in small steps (locations/exits/items/monsters/npcs).
+        // Construit le monde par etapes (lieux/sorties/objets/monstres/pnj).
         Locations locs = createLocations();
         addExits(locs);
         addItems(locs);
@@ -53,7 +53,7 @@ public class WorldFactory {
     }
 
     private static Locations createLocations() {
-        // Create all locations first.
+        // Cree d'abord tous les lieux.
         Locations l = new Locations();
         l.dragonLair = new Location("DragonLairZone", "this is the location with the final boss");
         l.cave = new Location("Bigcave", "here, we can to find most object important");
@@ -66,7 +66,7 @@ public class WorldFactory {
     }
 
     private static void addExits(Locations l) {
-        // Add exits in a separate step.
+        // Ajoute les sorties dans une etape a part.
         registerExit(l.dragonLair, new SecretCodeExit(Direction.NORTH, l.cave, 13445));
         registerExit(l.cave, new SimpleExit(Direction.WEST, l.oasis));
         registerExit(l.oasis, new SimpleExit(Direction.SOUTH, l.temple));
@@ -79,7 +79,7 @@ public class WorldFactory {
     }
 
     private static void registerExit(Location from, Exit exit) {
-        // Register one exit under direction keys and destination room name.
+        // Enregistre une sortie avec des cles (direction + nom de destination).
         if (from == null || exit == null) return;
 
         addExitKey(from, exit, directionKey(exit.getExit()));
@@ -96,7 +96,7 @@ public class WorldFactory {
     }
 
     private static void addExitKey(Location from, Exit exit, String key) {
-        // Add a single lookup key for an exit.
+        // Ajoute une cle de recherche pour une sortie.
         if (from == null || exit == null || key == null) return;
         String k = key.trim().toLowerCase();
         if (k.isEmpty()) return;
@@ -104,12 +104,12 @@ public class WorldFactory {
     }
 
     private static String directionKey(Direction d) {
-        // Full direction name.
+        // Nom complet de la direction.
         return d == null ? "" : d.name().toLowerCase();
     }
 
     private static String directionShort(Direction d) {
-        // Short direction letter.
+        // Lettre courte pour la direction.
         if (d == null) return "";
         return switch (d) {
             case NORTH -> "n";
@@ -122,7 +122,7 @@ public class WorldFactory {
     }
 
     private static void addItems(Locations l) {
-        // Add items separately.
+        // Ajoute les objets a part.
         l.start.addObject(new LongBow());
         l.start.addObject(new LeatherArmor());
         l.start.addObject(new WoodenShield());
@@ -139,20 +139,20 @@ public class WorldFactory {
     }
 
     private static void addMonsters(Locations l) {
-        // Add monsters separately.
+        // Ajoute les monstres a part.
         l.dragonLair.addMonster(new Dragon("GomGom", "final boss", l.dragonLair));
         l.cave.addMonster(new Dwarfs("GriGri", "i fly", l.cave));
         l.village.addMonster(new Trolls("Gaga", "i am a monster", l.village));
         l.cavern.addMonster(new Dwarfs("BriBri", "i am sick", l.cavern));
 
-        // Monsters also in start.
+        // Aussi des monstres au depart.
         l.start.addMonster(new Dwarfs("Br", "i am sick", l.start));
         l.start.addMonster(new Dragon("Bo", "i am sick", l.start));
         l.start.addMonster(new Trolls("Bl", "i am sick", l.start));
     }
 
     private static void addNPCs(Locations l) {
-        // Add npcs separately.
+        // Ajoute les PNJ a part.
         l.start.addNPC(new Guide("guide", " i'm the guide ", l.start, "salut"));
         l.start.addNPC(new Healer("healer", " i'm the giving ", l.start, 12));
         l.start.addNPC(new Trader("trader", " i'm the trader ", l.start, new Apple()));

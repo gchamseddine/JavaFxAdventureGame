@@ -1,17 +1,21 @@
 package adventureui.gameenginemvc.gameenginemodel;
 
 import adventureui.combatantsmvc.heroesmvc.assassins.AssassinsModel;
+import adventureui.combatantsmvc.heroesmvc.mages.MagesModel;
+import adventureui.combatantsmvc.heroesmvc.warriors.WarriorsModel;
 import adventureui.combatantsmvc.heroesmvc.heroesmodel.HeroesModel;
 import adventureui.combatantsmvc.monstersmvc.dragonsmvc.DragonModel;
 import adventureui.combatantsmvc.monstersmvc.monstersmodel.MonstersModel;
 import adventureui.combatantsmvc.monstersmvc.trollsmvc.TrollsModel;
-import domain.character.combatants.heroes.Assassins;
-import domain.character.combatants.monsters.Dragon;
-import domain.character.combatants.monsters.Dwarfs;
-import domain.character.combatants.monsters.Monsters;
-import domain.character.combatants.monsters.Trolls;
-import domain.location.GameMap;
-import domain.location.Location;
+import oldgame.domain.character.combatants.heroes.Assassins;
+import oldgame.domain.character.combatants.heroes.Mages;
+import oldgame.domain.character.combatants.heroes.Warriors;
+import oldgame.domain.character.combatants.monsters.Dragon;
+import oldgame.domain.character.combatants.monsters.Dwarfs;
+import oldgame.domain.character.combatants.monsters.Monsters;
+import oldgame.domain.character.combatants.monsters.Trolls;
+import oldgame.domain.location.GameMap;
+import oldgame.domain.location.Location;
 import java.util.ArrayList;
 import java.util.List;
 import locationMVC.model.LocationModel;
@@ -28,22 +32,27 @@ public class UiGameEngineModel implements Model {
     private MonstersModel monsterModel;
     private LocationModel locationModel;
 
+    public enum HeroKind {
+        WARRIOR,
+        MAGE,
+        ASSASSIN
+    }
+
     @Override
     public void run() {
         if (initialized) {
             return;
         }
-        initWorld();
+        initWorld(HeroKind.ASSASSIN);
         initialized = true;
     }
 
-    public void initWorld() {
+    public void initWorld(HeroKind heroKind) {
         map = new GameMap();
         allLocations = map.getAllLocation();
 
         Location start = map.getStartingLocation();
-        Assassins hero = new Assassins("Player", "Default hero", start);
-        heroModel = new AssassinsModel(hero);
+        heroModel = createHeroModelFor(heroKind, start);
 
         locationModel = new LocationModel(start);
         locationModel.run();
@@ -51,7 +60,32 @@ public class UiGameEngineModel implements Model {
         monsterModel = createMonsterModelFor(start);
     }
 
-    private static MonstersModel createMonsterModelFor(Location location) {
+    public void resetWorld(HeroKind heroKind) {
+        initialized = false;
+        initWorld(heroKind);
+        initialized = true;
+    }
+
+    public void changeLocation(Location newLocation) {
+        if (newLocation == null) {
+            monsterModel = null;
+            return;
+        }
+        locationModel = new LocationModel(newLocation);
+        locationModel.run();
+        monsterModel = createMonsterModelFor(newLocation);
+    }
+
+    private static HeroesModel createHeroModelFor(HeroKind kind, Location start) {
+        if (kind == null) kind = HeroKind.ASSASSIN;
+        return switch (kind) {
+            case WARRIOR -> new WarriorsModel(new Warriors("Hercule", "Strong and fearless", start));
+            case MAGE -> new MagesModel(new Mages("Merlin", "Wise and powerful", start));
+            case ASSASSIN -> new AssassinsModel(new Assassins("Legolas", "Swift and precise", start));
+        };
+    }
+
+    public static MonstersModel createMonsterModelFor(Location location) {
         if (location == null || location.getMonsters() == null || location.getMonsters().isEmpty()) {
             return null;
         }
@@ -68,7 +102,7 @@ public class UiGameEngineModel implements Model {
             return new adventureui.combatantsmvc.monstersmvc.dwarfsmvc.DwarfsModel(dwarfs);
         }
 
-        // Unknown monster type: no combat panel until a supported model exists.
+        // Type de monstre non gere : on n'affiche pas de panneau de combat.
         return null;
     }
 
@@ -85,6 +119,11 @@ public class UiGameEngineModel implements Model {
     public LocationModel getLocationModel() {
         run();
         return locationModel;
+    }
+
+    public GameMap getMap() {
+        run();
+        return map;
     }
 
     public List<Location> getAllLocations() {

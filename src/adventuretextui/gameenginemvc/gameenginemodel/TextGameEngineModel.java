@@ -9,26 +9,26 @@ public class TextGameEngineModel implements Model {
 
     @Override
     public void run() {
-        // Nothing to run.
+        // Rien a lancer.
     }
 
     public boolean isRunning() {
-        // True while loop runs.
+        // Vrai tant que la boucle tourne.
         return running;
     }
 
     public void setRunning(boolean running) {
-        // Set running flag.
+        // Change le flag running.
         this.running = running;
     }
 
     public void requestRestart() {
-        // Ask the engine to start a new session.
+        // Demande au moteur de relancer une session.
         restartRequested = true;
     }
 
     public boolean consumeRestart() {
-        // True once when restart was requested.
+        // Vrai une seule fois quand restart a ete demande.
         if (!restartRequested) return false;
         restartRequested = false;
         return true;

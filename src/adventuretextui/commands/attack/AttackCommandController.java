@@ -7,11 +7,11 @@ import adventuretextui.combatantsmvc.monstersmvc.dragons.DragonModel;
 import adventuretextui.combatantsmvc.monstersmvc.dwarfs.DwarfsModel;
 import adventuretextui.combatantsmvc.monstersmvc.monstersmodel.MonstersModel;
 import adventuretextui.combatantsmvc.monstersmvc.trolls.TrollsModel;
-import domain.character.combatants.monsters.Dragon;
-import domain.character.combatants.monsters.Dwarfs;
-import domain.character.combatants.monsters.Monsters;
-import domain.character.combatants.monsters.Trolls;
-import domain.location.Location;
+import oldgame.domain.character.combatants.monsters.Dragon;
+import oldgame.domain.character.combatants.monsters.Dwarfs;
+import oldgame.domain.character.combatants.monsters.Monsters;
+import oldgame.domain.character.combatants.monsters.Trolls;
+import oldgame.domain.location.Location;
 
 public class AttackCommandController extends mvc.Controller {
 
@@ -19,7 +19,7 @@ public class AttackCommandController extends mvc.Controller {
     private final AttackCommandView view;
 
     public AttackCommandController(AttackCommandModel model, AttackCommandView view) {
-        // Connect the model and view.
+        // Liaison MVC : modele + vue.
         super(model, view);
         this.model = model;
         this.view = view;
@@ -27,18 +27,18 @@ public class AttackCommandController extends mvc.Controller {
 
     @Override
     public AttackCommandModel getModel() {
-        // Get the model.
+        // Acces type au modele.
         return model;
     }
 
     @Override
     public AttackCommandView getView() {
-        // Get the view.
+        // Acces type a la vue.
         return view;
     }
 
     public void execute(HeroesController hero) {
-        // Run the fight.
+        // Lance un combat contre le monstre demande.
         if (hero == null) return;
 
         String targetName = model.getTargetName();
@@ -79,7 +79,7 @@ public class AttackCommandController extends mvc.Controller {
             hero.render();
             targetController.render();
 
-            // Specials are prepared automatically if possible.
+            // Les actions speciales se preparent automatiquement si possible.
             if (!hero.getModel().isSpecialReady()) hero.specialAction();
             if (!target.isSpecialReady()) target.specialAction();
 
@@ -102,7 +102,7 @@ public class AttackCommandController extends mvc.Controller {
     }
 
     private MonstersModel wrapMonster(Monsters m) {
-        // Wrap domain monster into the right text-ui model.
+        // Enveloppe le monstre du domaine dans le bon modele (version texte).
         if (m instanceof Dragon d) return new DragonModel(d);
         if (m instanceof Trolls t) return new TrollsModel(t);
         if (m instanceof Dwarfs dw) return new DwarfsModel(dw);

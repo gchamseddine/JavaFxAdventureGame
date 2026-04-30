@@ -1,31 +1,31 @@
 package persistence.uiobjects;
 
-import domain.character.combatants.monsters.Dragon;
-import domain.character.combatants.monsters.Dwarfs;
-import domain.character.combatants.monsters.Monsters;
-import domain.character.combatants.monsters.Trolls;
-import domain.items.Item;
-import domain.items.equipment.LeatherArmor;
-import domain.items.equipment.WoodenShield;
-import domain.items.food.Apple;
-import domain.items.food.CookedMeat;
-import domain.items.food.HealingPotion;
-import domain.items.magic.FireWand;
-import domain.items.magic.HealingWand;
-import domain.items.magic.IceWand;
-import domain.items.weapons.BattleAxe;
-import domain.items.weapons.IronSword;
-import domain.items.weapons.LongBow;
-import domain.location.Location;
+import oldgame.domain.character.combatants.monsters.Dragon;
+import oldgame.domain.character.combatants.monsters.Dwarfs;
+import oldgame.domain.character.combatants.monsters.Monsters;
+import oldgame.domain.character.combatants.monsters.Trolls;
+import oldgame.domain.items.Item;
+import oldgame.domain.items.equipment.LeatherArmor;
+import oldgame.domain.items.equipment.WoodenShield;
+import oldgame.domain.items.food.Apple;
+import oldgame.domain.items.food.CookedMeat;
+import oldgame.domain.items.food.HealingPotion;
+import oldgame.domain.items.magic.FireWand;
+import oldgame.domain.items.magic.HealingWand;
+import oldgame.domain.items.magic.IceWand;
+import oldgame.domain.items.weapons.BattleAxe;
+import oldgame.domain.items.weapons.IronSword;
+import oldgame.domain.items.weapons.LongBow;
+import oldgame.domain.location.Location;
 
 public class DomainFactories {
 
     private DomainFactories() {
-        // Utility class.
+        // Classe utilitaire.
     }
 
     public static Item createItem(String typeOrName) {
-        // Create an item instance from a saved type/name.
+        // Cree un objet a partir d'un type/nom sauvegarde.
         if (typeOrName == null) return null;
         String key = typeOrName.trim();
         if (key.isEmpty()) return null;
@@ -49,7 +49,7 @@ public class DomainFactories {
     }
 
     public static Monsters createMonster(String typeOrName, String name, Location location) {
-        // Create a monster instance from a saved type/name.
+        // Cree un monstre a partir d'un type/nom sauvegarde.
         if (typeOrName == null) return null;
         String key = typeOrName.trim();
         if (key.isEmpty()) return null;

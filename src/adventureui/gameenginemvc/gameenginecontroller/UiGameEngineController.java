@@ -3,18 +3,29 @@ package adventureui.gameenginemvc.gameenginecontroller;
 import adventureui.combatantsmvc.heroesmvc.heroesmodel.HeroesModel;
 import adventureui.combatantsmvc.monstersmvc.monstersmodel.MonstersModel;
 import adventureui.gameenginemvc.gameenginemodel.UiGameEngineModel;
+import adventureui.gameenginemvc.gameenginemodel.UiGameEngineModel.HeroKind;
 import adventureui.gameenginemvc.gameengineview.UiGameEngineView;
 import adventureui.gameplay.GameplayWiring;
 import adventureui.gameplay.GameplayWiring.HeroMonsterPanels;
 import adventureui.gameplay.GameplayWiring.WiredAttack;
+import adventureui.gameplay.commandgui.bagcommandMVC.bagcommandView.BagCommandView;
 import adventureui.gameplay.commandgui.attackcommandmvc.attackcommandview.AttackCommandView;
 import adventureui.gameplay.commandgui.movecommandmvc.movecommandcontroller.MoveCommandController;
 import adventureui.gameplay.commandgui.movecommandmvc.movecommandview.MoveCommandView;
 import adventureui.gameplay.commandgui.quitcommandmvc.quitcommandview.QuitCommandView;
+import adventureui.gameplay.commandgui.takecommandmvc.takecommandview.TakeCommandView;
+import adventureui.items.bagMVC.bagModel.BagModel;
+import javafx.event.ActionEvent;
+import javafx.scene.Scene;
+import javafx.scene.control.ChoiceDialog;
+import javafx.scene.control.Label;
 import locationMVC.model.LocationModel;
+import locationMVC.controller.LocationController;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+
+import java.util.List;
 
 public class UiGameEngineController extends mvc.Controller {
 
@@ -22,7 +33,7 @@ public class UiGameEngineController extends mvc.Controller {
     private final UiGameEngineView view;
 
     public UiGameEngineController(UiGameEngineModel model, UiGameEngineView view) {
-        // Connect model and view.
+        // Liaison MVC classique : on garde les references typees pour le reste.
         super(model, view);
         this.model = model;
         this.view = view;
@@ -36,6 +47,106 @@ public class UiGameEngineController extends mvc.Controller {
     @Override
     public UiGameEngineView getView() {
         return view;
+    }
+
+    public void start(Stage stage) {
+        if (stage == null) {
+            throw new IllegalArgumentException("stage required");
+        }
+
+        HeroKind kind = promptHeroKind();
+        model.resetWorld(kind);
+
+        HeroesModel hero = model.getHeroModel();
+        LocationModel locationModel = model.getLocationModel();
+
+        wireScene(stage, hero, locationModel);
+
+        stage.setTitle("Colossal Cave Adventure (UI)");
+        if (stage.getScene() == null) {
+            stage.setScene(new Scene(view, 980, 700));
+        } else {
+            stage.getScene().setRoot(view);
+        }
+        stage.show();
+    }
+
+    private void wireScene(Stage stage, HeroesModel hero, LocationModel locationModel) {
+        MonstersModel monster = UiGameEngineModel.createMonsterModelFor(hero.getCurrentLocation());
+
+        // Carte (grille) de la location courante
+        LocationController locationController = new LocationController(locationModel, new locationMVC.view.LocationView());
+        locationController.start();
+
+        var refresh = (javafx.event.EventHandler<ActionEvent>) e -> locationController.refresh();
+
+        // Panneaux de combat (heros / monstre)
+        HeroMonsterPanels panels = GameplayWiring.wireHeroAndMonster(hero, monster);
+
+        // Commandes de jeu
+        MoveCommandView moveView = new MoveCommandView();
+        MoveCommandController moveController = new MoveCommandController(hero, locationModel, moveView);
+        hookMoveRefresh(moveView, refresh);
+
+        WiredAttack attack = GameplayWiring.wireAttack(hero, monster);
+        AttackCommandView attackView = attack.attackView;
+
+        TakeCommandView takeView = GameplayWiring.wireTake(hero, locationModel, refresh);
+        BagModel bagModel = new BagModel(hero.getBag());
+        BagCommandView bagView = GameplayWiring.wireBag(stage, bagModel, hero);
+
+        QuitCommandView quitView = GameplayWiring.wireQuit(stage).quitView;
+
+        VBox commands = new VBox(
+            10,
+            new Label("COMMANDES"),
+            moveView,
+            attackView,
+            bagView,
+            takeView,
+            quitView
+        );
+
+        // Changement de salle : on reconstruit tout ce qui depend du LocationModel.
+        moveView.getChangeLocationButton().addEventHandler(ActionEvent.ACTION, e -> {
+            moveController.reset();
+
+            LocationModel newLocModel = moveController.getLocationModel();
+            model.changeLocation(hero.getCurrentLocation());
+
+            // On recable tout sur la nouvelle location (grille, take, etc.)
+            wireScene(stage, hero, newLocModel);
+
+            // Petit confort : on remet le focus sur la fenetre
+            view.requestFocus();
+        });
+
+        HBox top = new HBox(20, panels.heroView, panels.monsterView);
+        view.setTop(top);
+        view.setCenter(locationController.getLocationView());
+        view.setRight(commands);
+    }
+
+    private void hookMoveRefresh(MoveCommandView moveView, javafx.event.EventHandler<ActionEvent> refresh) {
+        if (moveView == null || refresh == null) return;
+
+        moveView.getNorthButton().addEventHandler(ActionEvent.ACTION, refresh);
+        moveView.getSouthButton().addEventHandler(ActionEvent.ACTION, refresh);
+        moveView.getWestButton().addEventHandler(ActionEvent.ACTION, refresh);
+        moveView.getEastButton().addEventHandler(ActionEvent.ACTION, refresh);
+
+        moveView.getNorthWestButton().addEventHandler(ActionEvent.ACTION, refresh);
+        moveView.getNorthEastButton().addEventHandler(ActionEvent.ACTION, refresh);
+        moveView.getSouthWestButton().addEventHandler(ActionEvent.ACTION, refresh);
+        moveView.getSouthEastButton().addEventHandler(ActionEvent.ACTION, refresh);
+    }
+
+    private HeroKind promptHeroKind() {
+        ChoiceDialog<HeroKind> dialog = new ChoiceDialog<>(HeroKind.WARRIOR, List.of(HeroKind.WARRIOR, HeroKind.MAGE, HeroKind.ASSASSIN));
+        dialog.setTitle("Choix du héros");
+        dialog.setHeaderText("Choisissez votre héros");
+        dialog.setContentText("Classe :");
+        return dialog.showAndWait().orElse(HeroKind.WARRIOR);
     }
 
     public void wire(Stage stage, HeroesModel hero, MonstersModel monster, LocationModel locationModel) {

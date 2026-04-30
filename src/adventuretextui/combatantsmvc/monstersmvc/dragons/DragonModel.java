@@ -2,7 +2,7 @@ package adventuretextui.combatantsmvc.monstersmvc.dragons;
 
 import adventuretextui.combatantsmvc.combatantsmodel.CombatantModel;
 import adventuretextui.combatantsmvc.monstersmvc.monstersmodel.MonstersModel;
-import domain.character.combatants.monsters.Dragon;
+import oldgame.domain.character.combatants.monsters.Dragon;
 
 public class DragonModel extends MonstersModel {
 

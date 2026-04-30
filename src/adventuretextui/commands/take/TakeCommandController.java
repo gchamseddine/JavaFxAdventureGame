@@ -1,8 +1,8 @@
 package adventuretextui.commands.take;
 
 import adventuretextui.combatantsmvc.heroesmvc.heroescontroller.HeroesController;
-import domain.items.Item;
-import domain.location.Location;
+import oldgame.domain.items.Item;
+import oldgame.domain.location.Location;
 
 public class TakeCommandController extends mvc.Controller {
 
@@ -10,7 +10,7 @@ public class TakeCommandController extends mvc.Controller {
     private final TakeCommandView view;
 
     public TakeCommandController(TakeCommandModel model, TakeCommandView view) {
-        // Connect model and view.
+        // Liaison MVC : modele + vue.
         super(model, view);
         this.model = model;
         this.view = view;
@@ -18,18 +18,18 @@ public class TakeCommandController extends mvc.Controller {
 
     @Override
     public TakeCommandModel getModel() {
-        // Get the model.
+        // Acces type au modele.
         return model;
     }
 
     @Override
     public TakeCommandView getView() {
-        // Get the view.
+        // Acces type a la vue.
         return view;
     }
 
     public void execute(HeroesController hero) {
-        // Pick up an item from the room.
+        // Ramasse un objet present dans la salle.
         if (hero == null) return;
 
         String itemName = model.getItemName();

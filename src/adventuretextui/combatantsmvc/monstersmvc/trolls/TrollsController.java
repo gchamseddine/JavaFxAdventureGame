@@ -7,20 +7,20 @@ import adventuretextui.combatantsmvc.monstersmvc.monstersview.MonstersView;
 public class TrollsController extends MonstersController {
 
     public TrollsController(TrollsModel model, MonstersView view) {
-        // Use the base monster controller with a troll model.
+        // Utilise le controller de base avec un modele de troll.
         super(model, view);
     }
 
     @Override
     public void attack(CombatantModel target) {
-        // Troll attack text.
+        // Texte d'attaque (troll).
         view.showTrollSwing();
         super.attack(target);
     }
 
     @Override
     public void specialAction() {
-        // Troll special text.
+        // Texte special (troll).
         view.showTrollAngry();
         super.specialAction();
     }

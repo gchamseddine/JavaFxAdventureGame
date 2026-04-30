@@ -1,5 +1,8 @@
 package launcherfx;
 
+import adventureui.gameenginemvc.gameenginecontroller.UiGameEngineController;
+import adventureui.gameenginemvc.gameenginemodel.UiGameEngineModel;
+import adventureui.gameenginemvc.gameengineview.UiGameEngineView;
 import adventuretextui.gameenginemvc.gameenginecontroller.TextGameEngineController;
 import adventuretextui.gameenginemvc.gameenginemodel.TextGameEngineModel;
 import adventuretextui.gameenginemvc.gameengineview.TextGameEngineView;
@@ -44,7 +47,7 @@ public class ModeSelectorController extends Controller {
     }
 
     private void startConsoleAndExit(Stage stage) {
-        // Close JavaFX window then run console loop.
+        // On ferme la fenetre JavaFX, puis on lance la boucle console.
         stage.close();
         Platform.exit();
         new Thread(() -> new TextGameEngineController(new TextGameEngineModel(), new TextGameEngineView()).start())
@@ -52,18 +55,11 @@ public class ModeSelectorController extends Controller {
     }
 
     private void startGraphic(Stage stage) {
-        // Start the existing JavaFX game UI inside the same Application (no relaunch()).
-        GameModel model = new GameModel();
-        GameView view = new GameView();
-        GameController controller = new GameController(model, view);
-        controller.start();
-
-        BorderPane rootPane = new BorderPane();
-        rootPane.setCenter(view);
-
-        stage.setTitle("Colossal Cave Adventure");
-        stage.setScene(new Scene(rootPane, 640, 700));
-        stage.show();
+        // Demarre le moteur \"UI\" (JavaFX) directement.
+        UiGameEngineModel engineModel = new UiGameEngineModel();
+        UiGameEngineView engineView = new UiGameEngineView();
+        UiGameEngineController engine = new UiGameEngineController(engineModel, engineView);
+        engine.start(stage);
 
         BackgroundMusic.startLoop(0.25);
         stage.setOnHidden(ev -> BackgroundMusic.stop());

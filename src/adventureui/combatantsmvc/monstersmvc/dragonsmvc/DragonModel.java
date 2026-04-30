@@ -4,7 +4,7 @@ import java.util.Objects;
 
 import adventureui.combatantsmvc.combatantsmodel.CombatantModel;
 import adventureui.combatantsmvc.monstersmvc.monstersmodel.MonstersModel;
-import domain.character.combatants.monsters.Dragon;
+import oldgame.domain.character.combatants.monsters.Dragon;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.scene.image.Image;
@@ -21,7 +21,7 @@ public class DragonModel extends MonstersModel {
         setImage(
             new Image(
                 Objects.requireNonNull(
-                    getClass().getResourceAsStream("/ressources/images/dragon.jpg")
+                    getClass().getResourceAsStream("/ressources/images/dragons.png")
                 )
             )
         );

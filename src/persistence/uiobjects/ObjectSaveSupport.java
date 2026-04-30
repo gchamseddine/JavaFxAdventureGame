@@ -1,9 +1,9 @@
 package persistence.uiobjects;
 
-import domain.character.combatants.heroes.Heroes;
-import domain.character.combatants.monsters.Monsters;
-import domain.items.Item;
-import domain.location.Location;
+import oldgame.domain.character.combatants.heroes.Heroes;
+import oldgame.domain.character.combatants.monsters.Monsters;
+import oldgame.domain.items.Item;
+import oldgame.domain.location.Location;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -11,11 +11,11 @@ import java.util.List;
 public class ObjectSaveSupport {
 
     private ObjectSaveSupport() {
-        // Utility class.
+        // Classe utilitaire.
     }
 
     static SaveGame.HeroState buildHeroState(Heroes hero) {
-        // Convert hero to save state.
+        // Convertit le heros en etat de sauvegarde.
         SaveGame.HeroState s = new SaveGame.HeroState();
         s.name = hero.getName();
         s.level = hero.getLevel();
@@ -41,7 +41,7 @@ public class ObjectSaveSupport {
     }
 
     static SaveGame.LocationState buildLocationState(Location loc) {
-        // Convert location to save state.
+        // Convertit la location en etat de sauvegarde.
         SaveGame.LocationState s = new SaveGame.LocationState();
         s.name = loc.getName();
         s.desc = loc.getDesc();
@@ -67,7 +67,7 @@ public class ObjectSaveSupport {
     }
 
     static List<SaveGame.LocationState> buildLocationStates(List<Location> locations) {
-        // Convert many locations.
+        // Convertit plusieurs locations.
         List<SaveGame.LocationState> out = new ArrayList<>();
         if (locations == null) return out;
         for (Location loc : locations) {

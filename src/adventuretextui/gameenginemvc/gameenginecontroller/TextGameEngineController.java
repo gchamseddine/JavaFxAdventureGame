@@ -58,9 +58,9 @@ import adventuretextui.gameenginemvc.gameengineview.TextGameEngineView;
 import adventuretextui.parser.CommandParser;
 import adventuretextui.world.World;
 import adventuretextui.world.WorldFactory;
-import domain.character.combatants.heroes.Assassins;
-import domain.character.combatants.heroes.Mages;
-import domain.character.combatants.heroes.Warriors;
+import oldgame.domain.character.combatants.heroes.Assassins;
+import oldgame.domain.character.combatants.heroes.Mages;
+import oldgame.domain.character.combatants.heroes.Warriors;
 import adventuretextui.combatantsmvc.heroesmvc.heroescontroller.HeroesController;
 import persistence.uiobjects.UiObjectPersistence;
 
@@ -73,7 +73,7 @@ public class TextGameEngineController extends mvc.Controller {
     private final TextGameEngineView view;
 
     public TextGameEngineController(TextGameEngineModel model, TextGameEngineView view) {
-        // Connect model and view.
+        // Liaison MVC : on garde aussi les versions typees en attributs.
         super(model, view);
         this.model = model;
         this.view = view;
@@ -81,18 +81,18 @@ public class TextGameEngineController extends mvc.Controller {
 
     @Override
     public TextGameEngineModel getModel() {
-        // Get the model.
+        // Acces type au modele.
         return model;
     }
 
     @Override
     public TextGameEngineView getView() {
-        // Get the view.
+        // Acces type a la vue.
         return view;
     }
 
     public void start() {
-        // Main loop: quit ends the app, restart starts a new session.
+        // Boucle principale : "quit" ferme l'appli, "restart" redemarre une session.
         Scanner sc = new Scanner(System.in);
         boolean sessionActive = true;
         boolean firstSession = true;
@@ -143,7 +143,7 @@ public class TextGameEngineController extends mvc.Controller {
     private static final String SAVE_FILE_UIOBJECTS = "savegame_uiobjects.dat";
 
     private void startAutoSaveThread(HeroesController hero, World world, String fileName, long sleepMs) {
-        // Auto-save in the background while the game runs.
+        // Sauvegarde auto en fond pendant le jeu.
         Thread t = new Thread(() -> {
             while (model.isRunning()) {
                 try {
@@ -160,7 +160,7 @@ public class TextGameEngineController extends mvc.Controller {
     }
 
     private HeroesController createHero(Scanner sc, World world) {
-        // Build the chosen hero MVC.
+        // Construit le MVC du heros choisi.
         if (sc == null) throw new IllegalArgumentException("scanner required");
         if (world == null) throw new IllegalArgumentException("world required");
 
@@ -208,7 +208,7 @@ public class TextGameEngineController extends mvc.Controller {
     }
 
     private void registerCommands(CommandManagerController cmdManager, HeroesController hero, World world) {
-        // Register all commands.
+        // Enregistre toutes les commandes.
         cmdManager.register(new Command() {
             public String getName() { return "status"; }
             public boolean execute(String[] args) {

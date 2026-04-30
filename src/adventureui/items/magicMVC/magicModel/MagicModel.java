@@ -1,9 +1,9 @@
 package adventureui.items.magicMVC.magicModel;
 
 import adventureui.items.itemModel.ItemModel;
-import domain.character.combatants.heroes.Heroes;
-import domain.items.magic.HealingWand;
-import domain.items.magic.MagicItem;
+import oldgame.domain.character.combatants.heroes.Heroes;
+import oldgame.domain.items.magic.HealingWand;
+import oldgame.domain.items.magic.MagicItem;
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 

@@ -5,17 +5,17 @@ public class LoadCommandModel implements mvc.Model {
     private final String fileName;
 
     public LoadCommandModel(String fileName) {
-        // Store file name.
+        // Stocke le nom du fichier.
         this.fileName = fileName == null ? "" : fileName;
     }
 
     @Override
     public void run() {
-        // Nothing to run.
+        // Rien a lancer.
     }
 
     public String getFileName() {
-        // File name.
+        // Nom du fichier.
         return fileName;
     }
 }

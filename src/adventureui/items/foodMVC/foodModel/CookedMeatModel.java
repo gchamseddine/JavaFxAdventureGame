@@ -1,6 +1,6 @@
 package adventureui.items.foodMVC.foodModel;
 
-import domain.items.food.CookedMeat;
+import oldgame.domain.items.food.CookedMeat;
 import javafx.scene.image.Image;
 
 public class CookedMeatModel extends FoodModel {

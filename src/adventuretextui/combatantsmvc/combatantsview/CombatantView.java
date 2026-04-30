@@ -7,20 +7,20 @@ public class CombatantView implements mvc.View {
     protected boolean visible = true;
 
     public void render(String name, int hp, int maxHp, int attack) {
-        // Print one simple status line.
+        // Affiche une ligne simple de statut.
         if (!visible) return;
         System.out.println(GeneralLanguageSettings.format("combatant.line", name, hp, maxHp, attack));
     }
 
     @Override
     public void hide() {
-        // Stop showing this view.
+        // On arrete d'afficher la vue.
         visible = false;
     }
 
     @Override
     public void show() {
-        // Start showing this view.
+        // On re-affiche la vue.
         visible = true;
     }
 }

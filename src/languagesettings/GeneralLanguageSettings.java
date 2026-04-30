@@ -1,7 +1,7 @@
 package languagesettings;
 
-import domain.items.Item;
-import domain.location.Location;
+import oldgame.domain.items.Item;
+import oldgame.domain.location.Location;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -17,7 +17,7 @@ public final class GeneralLanguageSettings {
     private static final Map<String, String> FR = new HashMap<>();
 
     static {
-        // ---------- Language command ----------
+        // ---------- Commande lang ----------
         EN.put("lang.title", "Choose a language:");
         EN.put("lang.hint", "Type: lang <number> or lang <en|fr>");
         EN.put("lang.changed", "Language changed to: %s");
@@ -26,7 +26,7 @@ public final class GeneralLanguageSettings {
         FR.put("lang.hint", "Tapez : lang <numéro> ou lang <en|fr>");
         FR.put("lang.changed", "Langue changée : %s");
 
-        // ---------- Common / engine ----------
+        // ---------- Commun / moteur ----------
         EN.put("engine.welcome", "Welcome to the Adventure Jungle Game!");
         EN.put("engine.help_hint", "Type 'help' to see available commands.");
         EN.put("engine.new_session", "New game session.");
@@ -53,11 +53,11 @@ public final class GeneralLanguageSettings {
         FR.put("engine.quit_saved", "Partie sauvegardée : %s");
         FR.put("engine.quit_save_failed", "Impossible de sauvegarder : %s");
 
-        // ---------- Command manager ----------
+        // ---------- Gestionnaire de commandes ----------
         EN.put("cmd.unknown", "Unknown command.");
         FR.put("cmd.unknown", "Commande inconnue.");
 
-        // ---------- Help ----------
+        // ---------- Help (aide) ----------
         EN.put("help.available", "Available commands:");
         FR.put("help.available", "Commandes disponibles :");
 
@@ -65,7 +65,7 @@ public final class GeneralLanguageSettings {
         EN.put("lang.choose", "Language:");
         FR.put("lang.choose", "Langue :");
 
-        // ---------- Go ----------
+        // ---------- Go (deplacement) ----------
         EN.put("go.where", "Go where?");
         EN.put("go.no_room", "No room.");
         EN.put("go.no_exit", "No exit %s.");
@@ -80,7 +80,7 @@ public final class GeneralLanguageSettings {
         FR.put("go.bad_code", "Le code doit être un nombre.");
         FR.put("go.moved", "Déplacé vers : %s");
 
-        // ---------- Attack ----------
+        // ---------- Attack (combat) ----------
         EN.put("attack.who", "Attack who?");
         EN.put("attack.no_monster", "There is no such monster here!");
         EN.put("attack.combat_start", "Combat begins between %s and %s!");
@@ -100,7 +100,7 @@ public final class GeneralLanguageSettings {
         EN.put("attack.hero_dead", "You are dead...");
         FR.put("attack.hero_dead", "Vous êtes mort...");
 
-        // ---------- Take / Use ----------
+        // ---------- Take / Use (prendre / utiliser) ----------
         EN.put("take.what", "Take what?");
         EN.put("take.no_item", "There is no such item here.");
         EN.put("take.taken", "Taken: %s");
@@ -121,13 +121,13 @@ public final class GeneralLanguageSettings {
         FR.put("take.no_item_here", "Il n'y a aucun objet sur cette case.");
 
 
-        // ---------- Talk ----------
+        // ---------- Talk (parler) ----------
         EN.put("talk.to_whom", "Talk to whom?");
         EN.put("talk.no_one", "There is no one named %s here.");
         FR.put("talk.to_whom", "Parler à qui ?");
         FR.put("talk.no_one", "Il n'y a personne nommé %s ici.");
 
-        // ---------- Look ----------
+        // ---------- Look (regarder) ----------
         EN.put("look.you_are_in", "You are in: %s");
         EN.put("look.no_exits", "No visible exits.");
         EN.put("look.exits", "Exits: ");
@@ -152,7 +152,7 @@ public final class GeneralLanguageSettings {
         FR.put("look.friendly", "(amical)");
         FR.put("look.hostile", "(hostile)");
 
-        // ---------- Status / Bag ----------
+        // ---------- Status / Bag (etat / sac) ----------
         EN.put("status.header", "Status:");
         EN.put("bag.header", "Bag:");
         EN.put("bag.empty", "Bag: empty");
@@ -160,11 +160,9 @@ public final class GeneralLanguageSettings {
         FR.put("bag.header", "Sac :");
         FR.put("bag.empty", "Sac : vide");
 
-        // ---------- Quit / Restart ----------
+        // ---------- Quit / Restart (quitter / recommencer) ----------
         EN.put("quit.bye", "Thanks for playing! See you next time.");
-        EN.put("restart.restarting", "Restarting the game...");
         FR.put("quit.bye", "Merci d'avoir joué ! À la prochaine.");
-        FR.put("restart.restarting", "Redémarrage du jeu...");
 
         EN.put("quit.title", "Quit Game");
         FR.put("quit.title", "Quitter le jeu");
@@ -175,14 +173,14 @@ public final class GeneralLanguageSettings {
         EN.put("quit.confirm", "Are you sure you want to exit?");
         FR.put("quit.confirm", "Voulez-vous vraiment quitter ?");
 
+        EN.put("restart.restarting", "Restarting the game...");
+        FR.put("restart.restarting", "Redémarrage du jeu...");
+
         EN.put("restart.missing_state", "Missing game state.");
         FR.put("restart.missing_state", "État du jeu manquant.");
 
         EN.put("restart.hint", "Logs are printed in the console.");
         FR.put("restart.hint", "Les messages sont affichés dans la console.");
-
-        EN.put("restart.restarting", "Restarting the game...");
-        FR.put("restart.restarting", "Redémarrage du jeu...");
 
         EN.put("restart.done", "Game restarted.");
         FR.put("restart.done", "Jeu redémarré.");
@@ -190,7 +188,7 @@ public final class GeneralLanguageSettings {
         EN.put("restart.failed", "Restart failed: %s");
         FR.put("restart.failed", "Échec du redémarrage : %s");
 
-        // ---------- Load / Save ----------
+        // ---------- Load / Save (charger / sauver) ----------
         EN.put("load.no_save", "No save found. Use 'save' first, or pass the full path to 'load'.");
         EN.put("load.looking", "Looking for save at: %s");
         EN.put("load.failed", "Load failed: %s");
@@ -207,7 +205,7 @@ public final class GeneralLanguageSettings {
         FR.put("save.failed", "Échec de la sauvegarde (écriture impossible) : %s");
         FR.put("save.missing_state", "État du jeu manquant.");
 
-        // ---------- Combatant / Hero / Monster views ----------
+        // ---------- Vues combat (heros / monstres) ----------
         EN.put("combatant.line", "%s | HP %d/%d | ATK %d");
         EN.put("hero.extras", "Lvl %d | ATK %d | DEF %d | XP %d | Room: %s");
         EN.put("hero.resource", "%s %d/%d");
@@ -278,8 +276,8 @@ public final class GeneralLanguageSettings {
         EN.put("hero.xp", "XP : %d / %d");
         FR.put("hero.xp", "XP : %d / %d");
 
-        // ---------- Domain objects (items / locations) ----------
-        // Items (by class simple name)
+        // ---------- Objets du domaine (objets / lieux) ----------
+        // Objets (par nom simple de classe)
         EN.put("weapon.attack_bonus", "Adds %s attack");
         FR.put("weapon.attack_bonus", "Ajoute %s attaque");
 
@@ -294,7 +292,6 @@ public final class GeneralLanguageSettings {
 
         EN.put("food.heal_bonus", "Adds %s HP");
         FR.put("food.heal_bonus", "Ajoute %s points de vie");
-        
 
         EN.put("item.Apple.name", "Apple");
         FR.put("item.Apple.name", "Pomme");
@@ -351,7 +348,7 @@ public final class GeneralLanguageSettings {
         EN.put("item.WoodenShield.desc", "A simple wooden shield.");
         FR.put("item.WoodenShield.desc", "Un simple bouclier en bois.");
 
-        // Locations (by location name, normalized with safeKey: lower + spaces -> _)
+        // Lieux (par nom, normalise avec safeKey: minuscules + espaces -> _)
         EN.put("location.tower.name", "Tower");
         FR.put("location.tower.name", "Tour");
         EN.put("location.tower.desc", "This is the starting point of the game.");
@@ -387,7 +384,7 @@ public final class GeneralLanguageSettings {
         EN.put("location.dragonlairzone.desc", "This is the location with the final boss.");
         FR.put("location.dragonlairzone.desc", "C'est le lieu du boss final.");
 
-        // ---------- Music command ----------
+        // ---------- Commande music ----------
         EN.put("music.usage", "Usage: music [on|off|mute|unmute]");
         EN.put("music.muted", "Music muted.");
         EN.put("music.unmuted", "Music unmuted.");
@@ -438,8 +435,8 @@ public final class GeneralLanguageSettings {
         return String.format(text(key), args);
     }
 
-    // ---------- Domain localization helpers ----------
-    // Centralized here so callers don't depend on any other localization class.
+    // ---------- Aides pour traduire les objets du domaine ----------
+    // On centralise ici pour eviter de dependre d'une autre classe.
 
     public static String itemName(Item item) {
         if (item == null) return "";

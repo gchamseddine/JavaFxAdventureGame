@@ -1,13 +1,13 @@
     package adventureui.combatantsmvc.heroesmvc.heroesmodel;
 
     import adventureui.combatantsmvc.combatantsmodel.CombatantModel;
-    import domain.character.combatants.heroes.Heroes;
-    import domain.items.Item;
-    import domain.items.bag.Bag;
-    import domain.items.equipment.Equipment;
-    import domain.items.weapons.Weapon;
-    import domain.location.Location;
-    import domain.location.exits.Exit;
+    import oldgame.domain.character.combatants.heroes.Heroes;
+    import oldgame.domain.items.Item;
+    import oldgame.domain.items.bag.Bag;
+    import oldgame.domain.items.equipment.Equipment;
+    import oldgame.domain.items.weapons.Weapon;
+    import oldgame.domain.location.Location;
+    import oldgame.domain.location.exits.Exit;
     import javafx.beans.property.IntegerProperty;
     import javafx.beans.property.SimpleIntegerProperty;
     import javafx.beans.property.SimpleStringProperty;

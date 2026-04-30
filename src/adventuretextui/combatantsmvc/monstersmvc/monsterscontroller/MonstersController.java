@@ -10,7 +10,7 @@ public class MonstersController extends CombatantController {
     protected final MonstersView view;
 
     public MonstersController(MonstersModel model, MonstersView view) {
-        // Connect the monster model and view.
+        // Lie le modele et la vue du monstre.
         super(model, view);
         this.model = model;
         this.view = view;
@@ -18,19 +18,19 @@ public class MonstersController extends CombatantController {
 
     @Override
     public MonstersModel getModel() {
-        // Get the monster model.
+        // Recupere le modele.
         return model;
     }
 
     @Override
     public MonstersView getView() {
-        // Get the monster view.
+        // Recupere la vue.
         return view;
     }
 
     @Override
     public void render() {
-        // Print base line + monster extras.
+        // Affiche la ligne de base + infos du monstre.
         super.render();
         view.renderMonsterExtras(model.getXpReward());
     }

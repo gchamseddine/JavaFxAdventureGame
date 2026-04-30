@@ -6,43 +6,43 @@ import languagesettings.GeneralLanguageSettings;
 public class MonstersView extends CombatantView {
 
     public void renderMonsterExtras(int xpReward) {
-        // Print monster info after the base combatant line.
+        // Affiche les infos du monstre apres la ligne de base.
         if (!visible) return;
         System.out.println(GeneralLanguageSettings.format("monster.xp_reward", xpReward));
     }
 
     public void showDragonStrike() {
-        // Dragon attack text.
+        // Texte d'attaque (dragon).
         if (!visible) return;
         System.out.println(GeneralLanguageSettings.text("monster.dragon_strike"));
     }
 
     public void showDragonPrepareFire() {
-        // Dragon special text.
+        // Texte special (dragon).
         if (!visible) return;
         System.out.println(GeneralLanguageSettings.text("monster.dragon_prepare_fire"));
     }
 
     public void showDwarfSwingAxe() {
-        // Dwarf attack text.
+        // Texte d'attaque (nain).
         if (!visible) return;
         System.out.println(GeneralLanguageSettings.text("monster.dwarf_swing"));
     }
 
     public void showDwarfDefensiveStance() {
-        // Dwarf special text.
+        // Texte special (nain).
         if (!visible) return;
         System.out.println(GeneralLanguageSettings.text("monster.dwarf_defensive"));
     }
 
     public void showTrollSwing() {
-        // Troll attack text.
+        // Texte d'attaque (troll).
         if (!visible) return;
         System.out.println(GeneralLanguageSettings.text("monster.troll_swing"));
     }
 
     public void showTrollAngry() {
-        // Troll special text.
+        // Texte special (troll).
         if (!visible) return;
         System.out.println(GeneralLanguageSettings.text("monster.troll_angry"));
     }

@@ -8,16 +8,16 @@ public class CommandManagerModel implements mvc.Model {
     private final Map<String, Command> commands = new HashMap<>();
 
     public CommandManagerModel() {
-        // Start empty.
+        // Demarre vide.
     }
 
     @Override
     public void run() {
-        // Nothing to run.
+        // Rien a lancer.
     }
 
     public void register(Command command) {
-        // Add one command.
+        // Ajoute une commande.
         if (command == null) return;
         String name = command.getName();
         if (name == null || name.isBlank()) return;
@@ -25,7 +25,7 @@ public class CommandManagerModel implements mvc.Model {
     }
 
     public Command find(String verb) {
-        // Get a command by name.
+        // Recupere une commande par nom.
         if (verb == null) return null;
         return commands.get(verb.toLowerCase());
     }

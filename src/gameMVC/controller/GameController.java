@@ -11,7 +11,7 @@ import mapselectorMVC.view.MapSelectorView;
 import mapselectorMVC.controller.MapSelectorController;
 import adventureui.combatantsmvc.heroesmvc.assassins.AssassinsModel;
 import adventureui.combatantsmvc.heroesmvc.heroesmodel.HeroesModel;
-import domain.character.combatants.heroes.Assassins;
+import oldgame.domain.character.combatants.heroes.Assassins;
 import javafx.stage.Stage;
 
 public class GameController extends Controller {
@@ -25,7 +25,7 @@ public class GameController extends Controller {
         view.show();
     }
 
-    // --- Affiche le sélecteur de map ---
+    // --- Affiche le selecteur de map ---
     private void showSelector() {
         MapSelectorModel      selectorModel      = new MapSelectorModel();
         MapSelectorView       selectorView       = new MapSelectorView();
@@ -56,7 +56,7 @@ public class GameController extends Controller {
 
         ((GameView) view).showWithRightPanel(gameMapView);
 
-        // Panneau de commandes à droite (Move/Bag/Take/Quit)
+        // Panneau de commandes a droite (Move/Bag/Take/Quit)
         if (gameMapController.getCommandsPane() != null) {
             ((GameView) view).setRightContent(gameMapController.getCommandsPane());
         }

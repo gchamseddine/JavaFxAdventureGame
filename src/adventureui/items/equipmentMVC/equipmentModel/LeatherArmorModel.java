@@ -1,6 +1,6 @@
 package adventureui.items.equipmentMVC.equipmentModel;
 
-import domain.items.equipment.LeatherArmor;
+import oldgame.domain.items.equipment.LeatherArmor;
 import javafx.scene.image.Image;
 
 public class LeatherArmorModel extends EquipmentModel {
