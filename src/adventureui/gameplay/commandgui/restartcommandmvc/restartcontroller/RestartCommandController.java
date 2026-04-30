@@ -46,7 +46,7 @@ public class RestartCommandController extends Controller {
     }
 
     private void initView() {
-        view.getRestartButton().setOnAction(e -> restart());
+        view.setOnAction(e -> restart());
     }
 
     private void restart() {

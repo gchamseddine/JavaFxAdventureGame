@@ -24,6 +24,9 @@ import adventureui.gameplay.commandgui.loadcommandmvc.loadcommandView.LoadComman
 import adventureui.gameplay.commandgui.savecommandmvc.savecommandController.SaveCommandController;
 import adventureui.gameplay.commandgui.savecommandmvc.savecommandModel.SaveCommandModel;
 import adventureui.gameplay.commandgui.savecommandmvc.savecommandView.SaveCommandView;
+import adventureui.gameplay.commandgui.restartcommandmvc.restartcontroller.RestartCommandController;
+import adventureui.gameplay.commandgui.restartcommandmvc.restartmodel.RestartCommandModel;
+import adventureui.gameplay.commandgui.restartcommandmvc.restartview.RestartCommandView;
 import adventureui.items.bagMVC.bagModel.BagModel;
 import audio.BackgroundMusic;
 import launcherfx.ModeSelectorController;
@@ -193,6 +196,12 @@ public class UiGameEngineController extends mvc.Controller {
             wireScene(stage, hero, model.getLocationModel());
         });
 
+        RestartCommandView restartView = new RestartCommandView();
+        new RestartCommandController(new RestartCommandModel(), restartView, hero, model.getMap(), () -> {
+            model.changeLocation(hero.getCurrentLocation());
+            wireScene(stage, hero, model.getLocationModel());
+        });
+
         QuitCommandView quitView = GameplayWiring.wireQuit(stage).quitView;
 
         VBox commands = new VBox(
@@ -204,6 +213,7 @@ public class UiGameEngineController extends mvc.Controller {
             takeView,
             saveView,
             loadView,
+            restartView,
             quitView
         );
         commands.setStyle("-fx-padding: 10;");
