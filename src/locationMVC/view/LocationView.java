@@ -196,16 +196,11 @@ public class LocationView extends GridPane implements View {
 
     private String getCellText(Object content) {
         if (content instanceof Exit exit) {
-            // Emoji  n'est pas fiable sur Windows, on met un texte clair.
-            Direction d = exit.getExit();
-            if (d == null) return "EXIT";
-            return switch (d) {
-                case NORTH -> "EXIT N";
-                case SOUTH -> "EXIT S";
-                case EAST  -> "EXIT E";
-                case WEST  -> "EXIT W";
-                default    -> "EXIT";
-            };
+            // On affiche le nom de la destination (plus parlant que N/E/S/W).
+            var dest = exit.getDestination();
+            String name = (dest == null || dest.getName() == null) ? "EXIT" : dest.getName().trim();
+            if (name.isEmpty()) name = "EXIT";
+            return "TO: " + name;
         }
         if (content instanceof Item)      return ((Item) content).getName();
         if (content instanceof Monsters)  return ((Monsters) content).getName();
@@ -214,7 +209,7 @@ public class LocationView extends GridPane implements View {
     }
 
     private String getCellStyle(Object content) {
-        if (content instanceof Exit)      return "-fx-text-fill: #ffdd44; -fx-font-size: 18; -fx-font-weight: bold;";
+        if (content instanceof Exit)      return "-fx-text-fill: #ffdd44; -fx-font-size: 13; -fx-font-weight: bold;";
         if (content instanceof Item)      return "-fx-text-fill: #44ddaa; -fx-font-size: 10;";
         if (content instanceof Monsters)  return "-fx-text-fill: #ff4444; -fx-font-size: 10;";
         if (content instanceof Creatures) return "-fx-text-fill: #44aaff; -fx-font-size: 10;";

@@ -1,6 +1,7 @@
 package oldgame.domain.character.combatants.monsters;
 import oldgame.domain.character.combatants.Combatants;
 import oldgame.domain.location.Location;
+import oldgame.domain.util.GameLog;
 
 public class Dragon extends Monsters {
 	private boolean specialReady = false;
@@ -10,7 +11,7 @@ public class Dragon extends Monsters {
     }
     @Override
     public void act() {
-        System.out.println(getName() + " spreads its massive wings and roars!");
+        GameLog.log(getName() + " spreads its massive wings and roars!");
     }
 
     @Override
@@ -20,18 +21,18 @@ public class Dragon extends Monsters {
             specialReady = false;
             return;
         }
-        System.out.println(getName() + " slashes with its razor-sharp claws!");
+        GameLog.log(getName() + " slashes with its razor-sharp claws!");
         dealDamage(target, getBaseAttack());
     }
 
     @Override
     public void specialAction() {
-        System.out.println(getName() + " inhales deeply... FIRE BREATH is ready!");
+        GameLog.log(getName() + " inhales deeply... FIRE BREATH is ready!");
         specialReady = true;
     }
 
     private void useFireBreath(Combatants target) {
-        System.out.println(getName() + "unleashes a DEVASTATING FIRE BREATH!");
+        GameLog.log(getName() + "unleashes a DEVASTATING FIRE BREATH!");
         int damage = getBaseAttack() + 25;
         dealDamage(target, damage);
     }
@@ -40,8 +41,8 @@ public class Dragon extends Monsters {
     public void takeDamage(int amount) {
         super.takeDamage(amount);
         if (!isAlive()) {
-            System.out.println("dragon " + getName() + " collapses with a thunderous crash!");
-            System.out.println(" You have slain the Final Boss ");
+            GameLog.log("dragon " + getName() + " collapses with a thunderous crash!");
+            GameLog.log("You have slain the Final Boss");
         }
     }
 }

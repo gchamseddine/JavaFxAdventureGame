@@ -1,6 +1,7 @@
 package oldgame.domain.location.exits;
 import oldgame.domain.location.Location;
 import oldgame.domain.location.Direction;
+import oldgame.domain.util.GameLog;
 
 public class SimpleExit extends Exit{
 	
@@ -14,7 +15,7 @@ public class SimpleExit extends Exit{
 	public boolean open() {
         	
 		this.setOpen(true);
-		System.out.println("la porte est désormais ouverte");
+		GameLog.log("la porte est desormais ouverte");
 		return true;
     }
 

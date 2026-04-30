@@ -1,6 +1,7 @@
 package oldgame.domain.character.combatants.heroes;
 import oldgame.domain.location.Location;
 import oldgame.domain.character.combatants.Combatants;
+import oldgame.domain.util.GameLog;
 
 public class Warriors extends Heroes {
 
@@ -24,12 +25,12 @@ public class Warriors extends Heroes {
 
         //  Attaque normale
         if (!spendResource(10)) {
-            System.out.println(getName() + " est trop épuisé pour attaquer !");
+            GameLog.log(getName() + " est trop epuisé pour attaquer !");
             return;
         }
 
         int damage = getTotalAttack() + 5;
-        System.out.println(getName() + " frappe puissamment avec son épée !");
+        GameLog.log(getName() + " frappe puissamment avec son epee !");
         dealDamage(target, damage);
     }
 
@@ -52,7 +53,7 @@ public class Warriors extends Heroes {
         // Applique avec le setter.
         setCurrentResource(newValue);
 
-        System.out.println(getName() + " recovers " + amount + " " + getResourceName() +
+        GameLog.log(getName() + " recovers " + amount + " " + getResourceName() +
                 " (" + getCurrentResource() + "/" + getMaxResource() + ")");
     }
 
@@ -64,24 +65,24 @@ public class Warriors extends Heroes {
 
     @Override
     public void act() {
-        System.out.println(getName() + " stands ready for battle.");
+        GameLog.log(getName() + " stands ready for battle.");
     }
 
     @Override
     public void specialAction() {
         // Prepare l'attaque speciale pour la prochaine frappe.
         if (!spendResource(15)) {
-            System.out.println(getName() + " n’a pas assez d’endurance pour libérer sa rage !");
+            GameLog.log(getName() + " n'a pas assez d'endurance pour liberer sa rage !");
             return;
         }
 
-        System.out.println(getName() + " pousse un cri de guerre furieux... sa prochaine attaque sera surpuissante !");
+        GameLog.log(getName() + " pousse un cri de guerre furieux... sa prochaine attaque sera surpuissante !");
         setSpecialReady(true);
     }
     
     private void useRageStrike(Combatants target) {
         int damage = (getTotalAttack() + 10) * 2;
-        System.out.println("mort " + getName() + " libère sa RAGE et assène un COUP COLOSSAL !");
+        GameLog.log(getName() + " libere sa RAGE et assene un COUP COLOSSAL !");
         dealDamage(target, damage);
     }
 }

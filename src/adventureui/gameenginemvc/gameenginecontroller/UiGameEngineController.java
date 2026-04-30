@@ -25,6 +25,7 @@ import adventureui.gameplay.commandgui.savecommandmvc.savecommandController.Save
 import adventureui.gameplay.commandgui.savecommandmvc.savecommandModel.SaveCommandModel;
 import adventureui.gameplay.commandgui.savecommandmvc.savecommandView.SaveCommandView;
 import adventureui.items.bagMVC.bagModel.BagModel;
+import oldgame.domain.util.GameLog;
 import gamemapMVC.model.DungeonMapModel;
 import gamemapMVC.model.GameMapModel;
 import gamemapMVC.model.JungleMapModel;
@@ -35,6 +36,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ChoiceDialog;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextInputDialog;
 import javafx.beans.binding.Bindings;
 import javafx.geometry.Pos;
 import locationMVC.model.LocationModel;
@@ -44,6 +46,8 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import oldgame.domain.character.combatants.monsters.Monsters;
 import oldgame.domain.character.combatants.monsters.Dragon;
+import oldgame.domain.location.exits.Exit;
+import oldgame.domain.location.exits.UiSecretCodeExit;
 
 import java.util.List;
 
@@ -101,6 +105,8 @@ public class UiGameEngineController extends mvc.Controller {
         stage.setHeight(bounds.getHeight());
         stage.setMaximized(true);
         stage.show();
+
+        GameLog.setSink(msg -> javafx.application.Platform.runLater(() -> view.appendLog(msg)));
     }
 
     private void wireScene(Stage stage, HeroesModel hero, LocationModel locationModel) {
@@ -168,6 +174,31 @@ public class UiGameEngineController extends mvc.Controller {
 
         // Changement de salle : on reconstruit tout ce qui depend du LocationModel.
         moveView.getChangeLocationButton().setOnAction(e -> {
+            Exit nearbyExit = locationModel.getNearbyExit();
+            if (nearbyExit instanceof UiSecretCodeExit uiExit && uiExit.needsCode()) {
+                TextInputDialog d = new TextInputDialog();
+                d.setTitle("Secret code");
+                d.setHeaderText("This door needs a secret code");
+                d.setContentText("Code:");
+
+                String input = d.showAndWait().orElse(null);
+                if (input == null) return;
+
+                int code;
+                try {
+                    code = Integer.parseInt(input.trim());
+                } catch (NumberFormatException ex) {
+                    Alert a = new Alert(Alert.AlertType.ERROR);
+                    a.setHeaderText(null);
+                    a.setContentText("Code must be a number.");
+                    a.showAndWait();
+                    return;
+                }
+
+                boolean ok = uiExit.unlockWithCode(code);
+                if (!ok) return;
+            }
+
             boolean changed = moveController.tryChangeLocation();
             if (!changed) return;
 

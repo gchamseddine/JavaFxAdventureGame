@@ -4,6 +4,7 @@ import oldgame.domain.location.Location;
 import oldgame.domain.location.Direction;
 import oldgame.domain.location.exits.SimpleExit;
 import oldgame.domain.location.exits.SecretCodeExit;
+import oldgame.domain.location.exits.UiSecretCodeExit;
 import oldgame.domain.items.equipment.*;
 import oldgame.domain.items.weapons.*;
 import oldgame.domain.items.food.*;
@@ -35,12 +36,12 @@ public class DungeonMapModel extends GameMapModel {
 
         // --- Ajout des sorties ---
         entrance.addExits(crypt.getName(),      new SimpleExit(Direction.NORTH,     crypt));
-        entrance.addExits(tunnel.getName(),     new SecretCodeExit(Direction.EAST,  tunnel,    9999));
+        entrance.addExits(tunnel.getName(),     new UiSecretCodeExit(Direction.EAST,  tunnel,    9999));
         crypt.addExits(armory.getName(),        new SimpleExit(Direction.EAST,      armory));
-        crypt.addExits(laboratory.getName(),    new SecretCodeExit(Direction.NORTH, laboratory, 666));
+        crypt.addExits(laboratory.getName(),    new UiSecretCodeExit(Direction.NORTH, laboratory, 666));
         armory.addExits(prison.getName(),       new SimpleExit(Direction.NORTH,     prison));
-        laboratory.addExits(throneRoom.getName(), new SecretCodeExit(Direction.WEST, throneRoom, 1313));
-        prison.addExits(throneRoom.getName(),   new SecretCodeExit(Direction.EAST,  throneRoom, 4242));
+        laboratory.addExits(throneRoom.getName(), new UiSecretCodeExit(Direction.WEST, throneRoom, 1313));
+        prison.addExits(throneRoom.getName(),   new UiSecretCodeExit(Direction.EAST,  throneRoom, 4242));
         tunnel.addExits(prison.getName(),       new SimpleExit(Direction.NORTH,     prison));
 
         // --- Ajout des objets ---

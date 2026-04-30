@@ -1,6 +1,7 @@
 package oldgame.domain.character.combatants;
 import oldgame.domain.character.Character;
 import oldgame.domain.location.Location;
+import oldgame.domain.util.GameLog;
 
 public abstract class Combatants extends Character {
 
@@ -29,19 +30,19 @@ public abstract class Combatants extends Character {
 
 	 public void dealDamage(Combatants target, int damage) {
 	        if (target == null || !target.isAlive()) {
-	            System.out.println("No valid target to attack.");
+	            GameLog.log("No valid target to attack.");
 	            return;
 	        }
 
-	        System.out.println(getName() + " deals " + damage + " damage to " + target.getName() + "!");
+	        GameLog.log(getName() + " deals " + damage + " damage to " + target.getName() + "!");
 	        target.takeDamage(damage);
 	    }
 
 	 public void takeDamage(int amount) {
 		    if (amount <= 0) return;
 		    currenthealth = Math.max(0, currenthealth - amount);
-		    System.out.printf("%s takes %d damage (%d/%d HP)%n", getName(), amount, currenthealth, maxhealth);
-		    if (!isAlive()) System.out.println(getName() + " has fallen!");
+		    GameLog.log(String.format("%s takes %d damage (%d/%d HP)", getName(), amount, currenthealth, maxhealth));
+		    if (!isAlive()) GameLog.log(getName() + " has fallen!");
 		}
 
 	

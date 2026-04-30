@@ -1,6 +1,7 @@
 package oldgame.domain.character.combatants.monsters;
 import oldgame.domain.character.combatants.Combatants;
 import oldgame.domain.location.Location;
+import oldgame.domain.util.GameLog;
 
 public class Dwarfs extends Monsters {
 	private boolean inCounterStance = false;
@@ -11,18 +12,18 @@ public class Dwarfs extends Monsters {
 	
 	    @Override
 	    public void act() {
-	        System.out.println(getName() + " grumbles and readies his axe...");
+	        GameLog.log(getName() + " grumbles and readies his axe...");
 	    }
 	    
 	    @Override
 	    public void attack(Combatants target) {
-	        System.out.println(getName() + " swings his heavy war axe!");
+	        GameLog.log(getName() + " swings his heavy war axe!");
 	        dealDamage(target, getBaseAttack());
 	    }
 	    
 	    @Override
 	    public void specialAction() {
-	        System.out.println(getName() + " enters a DEFENSIVE STANCE!");
+	        GameLog.log(getName() + " enters a DEFENSIVE STANCE!");
 	        inCounterStance = true;
 	    }
 
@@ -30,11 +31,11 @@ public class Dwarfs extends Monsters {
 	    public void takeDamage(int amount) {
 	        if (inCounterStance) {
 	            if (Math.random() < 0.3) { //30 pourcent d arreter l attack completly
-	                System.out.println(getName() + " blocks the attack completely!");
+	                GameLog.log(getName() + " blocks the attack completely!");
 	                inCounterStance = false;
 	                return;
 	            } else {
-	                System.out.println(getName() + " tries to block but fails!");
+	                GameLog.log(getName() + " tries to block but fails!");
 	            }
 	            inCounterStance = false;
 	        }

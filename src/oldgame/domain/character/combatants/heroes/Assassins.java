@@ -1,6 +1,7 @@
 package oldgame.domain.character.combatants.heroes;
 import oldgame.domain.location.Location;
 import oldgame.domain.character.combatants.Combatants;
+import oldgame.domain.util.GameLog;
 
 public class Assassins extends Heroes {
 
@@ -25,12 +26,12 @@ public class Assassins extends Heroes {
 
         // Attaque normale
         if (!spendResource(8)) {
-            System.out.println(getName() + " est trop fatigué pour attaquer !");
+            GameLog.log(getName() + " est trop fatigue pour attaquer !");
             return;
         }
 
         int damage = getTotalAttack() + 4;
-        System.out.println(getName() + " effectue une frappe rapide !");
+        GameLog.log(getName() + " effectue une frappe rapide !");
         dealDamage(target, damage);
     }
 
@@ -49,7 +50,7 @@ public class Assassins extends Heroes {
         int newValue = Math.min(getCurrentResource() + amount, getMaxResource());
         setCurrentResource(newValue);
 
-        System.out.println(getName() + " recovers " + amount + " " + getResourceName() +
+        GameLog.log(getName() + " recovers " + amount + " " + getResourceName() +
                 " (" + getCurrentResource() + "/" + getMaxResource() + ")");
     }
 
@@ -60,24 +61,24 @@ public class Assassins extends Heroes {
 
     @Override
     public void act() {
-        System.out.println(getName() + " lurks in the shadows...");
+        GameLog.log(getName() + " lurks in the shadows...");
     }
 
     @Override
     public void specialAction() {
         // Prépare le coup spécial pour la prochaine attaque
         if (!spendResource(12)) {
-            System.out.println(getName() + " n’a pas assez d’énergie pour préparer un Backstab !");
+            GameLog.log(getName() + " n'a pas assez d'energie pour preparer un Backstab !");
             return;
         }
 
-        System.out.println(getName() + " se fond dans les ombres le prochain coup sera dévastateur !");
+        GameLog.log(getName() + " se fond dans les ombres le prochain coup sera devastateur !");
         setSpecialReady(true);
     }
     // Attaque spéciale Backstab
     public void useBackstab(Combatants target) {
         int damage = (getTotalAttack() + 10) * 2;
-        System.out.println(" mort  " + getName() + " surgit derrière sa cible et exécute un BACKSTAB mortel !");
+        GameLog.log(getName() + " surgit derriere sa cible et execute un BACKSTAB mortel !");
         dealDamage(target, damage);
     }
 

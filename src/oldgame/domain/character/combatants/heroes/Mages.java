@@ -1,6 +1,7 @@
 package oldgame.domain.character.combatants.heroes;
 import oldgame.domain.location.Location;
 import oldgame.domain.character.combatants.Combatants;
+import oldgame.domain.util.GameLog;
 
 public class Mages extends Heroes {
 
@@ -23,12 +24,12 @@ public class Mages extends Heroes {
         }
 
         if (!spendResource(12)) {
-            System.out.println(getName() + " n’a pas assez de mana pour lancer un sort !");
+            GameLog.log(getName() + " n'a pas assez de mana pour lancer un sort !");
             return;
         }
 
         int damage = getTotalAttack() + 12;
-        System.out.println(getName() + " lance une boule de feu !");
+        GameLog.log(getName() + " lance une boule de feu !");
         dealDamage(target, damage);
     }
 
@@ -46,7 +47,7 @@ public class Mages extends Heroes {
         int newValue = Math.min(getCurrentResource() + amount, getMaxResource());
         setCurrentResource(newValue);
 
-        System.out.println(getName() + " restores " + amount + " " + getResourceName() +
+        GameLog.log(getName() + " restores " + amount + " " + getResourceName() +
                 " (" + getCurrentResource() + "/" + getMaxResource() + ")");
     }
 
@@ -58,24 +59,24 @@ public class Mages extends Heroes {
 
     @Override
     public void act() {
-        System.out.println(getName() + " studies arcane energies...");
+        GameLog.log(getName() + " studies arcane energies...");
     }
 
     @Override
     public void specialAction() {
         // Le Mage se concentre pour préparer une explosion arcanique
         if (!spendResource(20)) {
-            System.out.println(getName() + " n’a pas assez de mana pour canaliser une Explosion Arcanique !");
+            GameLog.log(getName() + " n'a pas assez de mana pour canaliser une Explosion Arcanique !");
             return;
         }
 
-        System.out.println(getName() + " ferme les yeux et concentre son énergie... une puissance mystique se rassemble !");
+        GameLog.log(getName() + " ferme les yeux et concentre son energie... une puissance mystique se rassemble !");
         setSpecialReady(true);
     }
     
     private void useArcaneBurst(Combatants target) {
         int damage = (getTotalAttack() + 20) * 2;
-        System.out.println(" mort " + getName() + " libère une EXPLOSION ARCANIQUE dévastatrice !");
+        GameLog.log(getName() + " libere une EXPLOSION ARCANIQUE devastatrice !");
         dealDamage(target, damage);
     }
 }

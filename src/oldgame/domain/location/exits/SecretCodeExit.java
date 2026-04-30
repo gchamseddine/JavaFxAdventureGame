@@ -3,8 +3,7 @@ package oldgame.domain.location.exits;
 import oldgame.domain.location.Location;
 import oldgame.domain.location.Direction;
 import java.util.Scanner;
-
-
+import oldgame.domain.util.GameLog;
 public class SecretCodeExit extends Exit{
 
 	private final int SECRETCODE ;
@@ -18,10 +17,10 @@ public class SecretCodeExit extends Exit{
 	public boolean open() {
 		boolean res = false;
         if (this.getIsLocked()==true) {
-            System.out.println("The door is locked. You must unlock it first!");
+            GameLog.log("The door is locked. You must unlock it first!");
         }else {
         	this.setOpen(true);
-        	System.out.println("the door is open!");
+        	GameLog.log("the door is open!");
         	res = true;
         }
         return res;
@@ -39,11 +38,11 @@ public class SecretCodeExit extends Exit{
 		int code = Integer.parseInt(input);
 		if(code == SECRETCODE){
 			this.setLocked(false);
-			System.out.println("The door opens successfully!");
+			GameLog.log("The door opens successfully!");
 			res = true;
 		}
 		else{
-			System.out.println("Wrong code! You can’t pass. try again!");
+			GameLog.log("Wrong code! You can’t pass. try again!");
 		}
 		return res;
 	}

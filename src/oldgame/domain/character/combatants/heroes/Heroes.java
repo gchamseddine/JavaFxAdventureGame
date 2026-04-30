@@ -8,6 +8,7 @@ import oldgame.domain.items.weapons.Weapon;
 import oldgame.domain.location.Location;
 import oldgame.domain.location.exits.Exit;
 import oldgame.domain.location.exits.SecretCodeExit;
+import oldgame.domain.util.GameLog;
 
 import java.util.Scanner;
 
@@ -56,7 +57,7 @@ public abstract class Heroes extends Combatants{
 	   public boolean moveTo(String direction) {
 			 
 	        if (getstartingRoom() == null) {
-	            System.out.println(getName() + " is not in any room!");
+	            GameLog.log(getName() + " is not in any room!");
 	            return false;
 	        }
 	        
@@ -64,7 +65,7 @@ public abstract class Heroes extends Combatants{
 	        Exit exit = getstartingRoom().getExit(direction);
 	        
 	        if (exit == null) {
-	            System.out.println("No exit that way!");
+	            GameLog.log("No exit that way!");
 	            return false;
 	        }
 	     
@@ -72,8 +73,8 @@ public abstract class Heroes extends Combatants{
 	        if(exit.open()) {
 	        	Location nextRoom = exit.getDestination();
 	        	setStartingRoom(nextRoom);
-	        	System.out.println(getName() + " moves to " + nextRoom.getName() + ".");
-	        	System.out.println("You are now in: " + nextRoom.getDesc());
+	        	GameLog.log(getName() + " moves to " + nextRoom.getName() + ".");
+	        	GameLog.log("You are now in: " + nextRoom.getDesc());
 	        }
 	        return true;
 	 }
@@ -82,13 +83,13 @@ public abstract class Heroes extends Combatants{
 	 	
 	 public void pickUp(Item item) {
 	        bag.addItem(item);
-	        System.out.println(getName() + " picked up " + item.getName() + ".");
+	        GameLog.log(getName() + " picked up " + item.getName() + ".");
 		 		}
 		
 	 public void useItem(String itemName) {
         Item item = bag.findByName(itemName);
         if (item == null) {
-            System.out.println("No such item in bag: " + itemName);
+            GameLog.log("No such item in bag: " + itemName);
             return;
         }
         item.use(this);
@@ -99,13 +100,13 @@ public abstract class Heroes extends Combatants{
     // --- Healing & XP ---
 	 public void heal(int amount) {
 	        setCurrentHealth(getCurrentHealth() + amount);
-	        System.out.println(getName() + " heals " + amount + " HP (" +
+	        GameLog.log(getName() + " heals " + amount + " HP (" +
 	                           getCurrentHealth() + "/" + getMaxHealth() + ")");
 	    }
 
     public void gainXP(int gained) {
         xp += gained;
-        System.out.println(getName() + " gains " + gained + " XP!");
+        GameLog.log(getName() + " gains " + gained + " XP!");
         if (xp >= xpToNextLevel()) levelUp();
     }
 
@@ -122,7 +123,7 @@ public abstract class Heroes extends Combatants{
         currentResource = maxResource;
         setCurrentHealth(getMaxHealth());
         currentResource = maxResource;
-        System.out.println("✨ " + getName() + " reached level " + level + "! Stats improved!");
+        GameLog.log(getName() + " reached level " + level + "! Stats improved!");
     }
 
     public void showStatus() {
@@ -169,7 +170,7 @@ public abstract class Heroes extends Combatants{
     public void takeDamage(int amount) {
         int reducedAmount = Math.max(0, amount - getTotalDefense());
         setCurrentHealth(getCurrentHealth() - reducedAmount);
-        System.out.println(getName() + " takes " + reducedAmount +
+        GameLog.log(getName() + " takes " + reducedAmount +
                 " damage (" + getCurrentHealth() + "/" + getMaxHealth() + ")");
     }
     

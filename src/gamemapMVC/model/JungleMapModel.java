@@ -4,6 +4,7 @@ import oldgame.domain.location.Location;
 import oldgame.domain.location.Direction;
 import oldgame.domain.location.exits.SimpleExit;
 import oldgame.domain.location.exits.SecretCodeExit;
+import oldgame.domain.location.exits.UiSecretCodeExit;
 import oldgame.domain.items.equipment.*;
 import oldgame.domain.items.weapons.*;
 import oldgame.domain.items.food.*;
@@ -34,13 +35,13 @@ public class JungleMapModel extends GameMapModel {
         Location start      = new Location("tower",          "this is the starting's point of the game");
 
         // --- Ajout des sorties ---
-        dragonLair.addExits(cave.getName(),    new SecretCodeExit(Direction.NORTH, cave,       13445));
+        dragonLair.addExits(cave.getName(),    new UiSecretCodeExit(Direction.NORTH, cave,       13445));
         cave.addExits(oasis.getName(),         new SimpleExit(Direction.WEST,      oasis));
         oasis.addExits(temple.getName(),       new SimpleExit(Direction.SOUTH,     temple));
-        temple.addExits(cavern.getName(),      new SecretCodeExit(Direction.EAST,  cavern,     1234));
+        temple.addExits(cavern.getName(),      new UiSecretCodeExit(Direction.EAST,  cavern,     1234));
         cavern.addExits(village.getName(),     new SimpleExit(Direction.NORTH,     village));
-        village.addExits(dragonLair.getName(), new SecretCodeExit(Direction.SOUTH, dragonLair, 2313));
-        start.addExits(oasis.getName(),        new SecretCodeExit(Direction.EAST,  oasis,      234));
+        village.addExits(dragonLair.getName(), new UiSecretCodeExit(Direction.SOUTH, dragonLair, 2313));
+        start.addExits(oasis.getName(),        new UiSecretCodeExit(Direction.EAST,  oasis,      234));
         start.addExits(village.getName(),      new SimpleExit(Direction.WEST,      village));
 
         // --- Ajout des objets ---

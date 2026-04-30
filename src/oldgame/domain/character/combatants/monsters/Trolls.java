@@ -1,6 +1,7 @@
 package oldgame.domain.character.combatants.monsters;
 import oldgame.domain.location.Location;
 import oldgame.domain.character.combatants.Combatants;
+import oldgame.domain.util.GameLog;
 
 public class Trolls extends Monsters {
 
@@ -12,7 +13,7 @@ public class Trolls extends Monsters {
 
     @Override
     public void act() {
-        System.out.println(getName() + " growls angrily and stomps around...");
+        GameLog.log(getName() + " growls angrily and stomps around...");
     }
 
     @Override
@@ -21,10 +22,10 @@ public class Trolls extends Monsters {
 
         if (enraged) {
             damage *= 2;
-            System.out.println(getName() + " unleashes a RAGING SMASH!");
+            GameLog.log(getName() + " unleashes a RAGING SMASH!");
             enraged = false; 
         } else {
-            System.out.println(getName() + " swings a heavy club!");
+            GameLog.log(getName() + " swings a heavy club!");
         }
 
         dealDamage(target, damage);
@@ -32,7 +33,7 @@ public class Trolls extends Monsters {
 
     @Override
     public void specialAction() {
-        System.out.println(getName() + " enters a RAGE!");
+        GameLog.log(getName() + " enters a RAGE!");
         enraged = true;
     }
 }
