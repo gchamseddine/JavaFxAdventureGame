@@ -7,6 +7,8 @@ import domain.items.Item;
 import domain.items.bag.Bag;
 import domain.location.Location;
 import gamemapMVC.model.GameMapModel;
+import languagesettings.GeneralLanguageSettings;
+
 import java.util.ArrayList;
 import mvc.Controller;
 
@@ -49,7 +51,9 @@ public class RestartCommandController extends Controller {
 
     private void restart() {
         if (hero == null || mapModel == null) {
-            view.displayRestartFailed("missing game state");
+            view.displayRestartFailed(
+                GeneralLanguageSettings.text("restart.missing_state")
+            );
             return;
         }
 

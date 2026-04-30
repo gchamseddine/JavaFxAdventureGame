@@ -1,27 +1,53 @@
 package adventureui.gameplay.commandgui.usecommandmvc.usecommandModel;
 
 import adventureui.gameplay.commandgui.MyCommand;
-import javafx.beans.property.BooleanProperty;
-import javafx.beans.property.SimpleBooleanProperty;
+import domain.items.Item;
 
 public class UseCommandModel implements MyCommand {
 
-    private final BooleanProperty useRequested = new SimpleBooleanProperty(false);
+    private boolean useRequested = false;    
+    private boolean used = false;
+    private boolean equipped = false;
+    private Item usedItem;
 
     @Override
     public void run() {
-        useRequested.set(true);
-    }
+        useRequested = true;
 
-    public BooleanProperty useRequestedProperty() {
-        return useRequested;
+        if (usedItem == null) return;
+
+        if (usedItem instanceof domain.items.weapons.Weapon ||
+            usedItem instanceof domain.items.equipment.Equipment) {
+            equipped = true;
+        } else {
+            used = true;
+        }
     }
 
     public boolean isUseRequested() {
-        return useRequested.get();
+        return useRequested;
+    }
+
+    public boolean isUsed() { 
+        return used; 
+    }
+    
+    public boolean isEquipped() {
+         return equipped; 
+        }
+    
+    public Item getUsedItem() {
+         return usedItem; 
+        }
+
+    public void setItem(Item item) {
+        this.usedItem = item;
     }
 
     public void reset() {
-        useRequested.set(false);
+        useRequested = false;
+        used = false;
+        equipped = false;
+        usedItem = null;
     }
 }

@@ -2,6 +2,7 @@ package adventureui.combatantsmvc.combatantscontroller;
 
 import adventureui.combatantsmvc.combatantsmodel.CombatantModel;
 import adventureui.combatantsmvc.combatantsview.BaseAttackView;
+import languagesettings.GeneralLanguageSettings;
 import javafx.beans.binding.Bindings;
 import mvc.Controller;
 
@@ -16,7 +17,14 @@ public class BaseAttackController extends Controller{
         this.view = view;
 
         view.textProperty().bind(
-            Bindings.format("Attack: %d", model.baseAttackProperty())
+        Bindings.createStringBinding(
+            () -> GeneralLanguageSettings.format(
+                "combatant.attack",
+                model.baseAttackProperty().get()
+            ),
+            GeneralLanguageSettings.currentLanguageProperty(),
+            model.baseAttackProperty()
+            )
         );
     }
 }

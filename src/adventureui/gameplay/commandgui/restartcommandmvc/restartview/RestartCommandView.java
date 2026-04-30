@@ -4,12 +4,20 @@ import javafx.geometry.Insets;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
+import languagesettings.GeneralLanguageSettings;
+import javafx.beans.binding.Bindings;
 import mvc.View;
 
 public class RestartCommandView extends VBox implements View {
 
     private final Button restartButton = new Button("RESTART");
-    private final Label hintLabel = new Label("Logs are printed in the console.");
+    private final Label hintLabel = new Label("restartButton.textProperty().bind(\n" + //
+                "        Bindings.createStringBinding(\n" + //
+                "            () -> GeneralLanguageSettings.text(\"restart.title\"),\n" + //
+                "            GeneralLanguageSettings.currentLanguageProperty()\n" + //
+                "        )\n" + //
+                "    );"
+            );
 
     public RestartCommandView() {
         setSpacing(6);
@@ -44,15 +52,21 @@ public class RestartCommandView extends VBox implements View {
     }
 
     public void displayRestartFailed(String message) {
-        System.out.printf("Restart failed: %s%n", message);
+        System.out.println(
+            GeneralLanguageSettings.format("restart.failed", message)
+        );
     }
 
     public void displayRestarting() {
-        System.out.println("Restarting the game...");
+        System.out.println(
+            GeneralLanguageSettings.text("restart.restarting")
+        );
     }
 
     public void displayRestarted() {
-        System.out.println("Game restarted.");
+        System.out.println(
+            GeneralLanguageSettings.text("restart.done")
+        );
     }
 }
 

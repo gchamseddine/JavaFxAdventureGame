@@ -2,6 +2,7 @@ package adventureui.items.foodMVC.foodController;
 
 import adventureui.items.foodMVC.foodModel.FoodModel;
 import adventureui.items.foodMVC.foodView.HealView;
+import languagesettings.GeneralLanguageSettings;
 import javafx.beans.binding.Bindings;
 import mvc.Controller;
 
@@ -16,7 +17,14 @@ public class HealController extends Controller {
         this.view = view;
 
          view.textProperty().bind(
-                Bindings.format("Restores %s life points", model.healAmountProperty())
+            Bindings.createStringBinding(
+                () -> GeneralLanguageSettings.format(
+                    "food.heal_bonus",
+                    model.healAmountProperty().get()
+                ),
+                GeneralLanguageSettings.currentLanguageProperty(),
+                model.healAmountProperty()
+            )
         );
     }
 }

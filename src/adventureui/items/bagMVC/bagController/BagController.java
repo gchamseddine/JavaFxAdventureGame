@@ -4,6 +4,8 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
+import javafx.beans.binding.Bindings;
+import languagesettings.GeneralLanguageSettings;
 
 import adventureui.combatantsmvc.heroesmvc.heroesmodel.HeroesModel;
 import adventureui.items.bagMVC.bagModel.BagModel;
@@ -69,18 +71,19 @@ public class BagController extends ItemController {
 
         Map<String, Integer> counts = new HashMap<>();
         for (Item item : model.domainBag().getItems()) {
-            counts.put(item.getName(), counts.getOrDefault(item.getName(), 0) + 1);
+            String key = item.getClass().getSimpleName();
+            counts.put(key, counts.getOrDefault(key, 0) + 1);
         }
 
         Set<String> displayed = new HashSet<>();
 
         for (Item item : model.domainBag().getItems()) {
-            String itemName = item.getName();
+            String itemKey = item.getClass().getSimpleName();
 
-            if (displayed.contains(itemName)) continue;
-            displayed.add(itemName);
+            if (displayed.contains(itemKey)) continue;
+            displayed.add(itemKey);
 
-            int quantity = counts.get(itemName);
+            int quantity = counts.get(itemKey);
 
             if (item instanceof Food food) {
                 FoodModel foodModel = new FoodModel(food);
@@ -90,7 +93,12 @@ public class BagController extends ItemController {
                 FoodController foodController = new FoodController(foodModel, foodView);
 
                 foodView.getNameView().textProperty().unbind();
-                foodView.getNameView().setText(itemName + " x" + quantity);
+                foodView.getNameView().textProperty().bind(
+                    Bindings.createStringBinding(
+                        () -> GeneralLanguageSettings.itemName(item) + " x" + quantity,
+                        GeneralLanguageSettings.currentLanguageProperty()
+                    )
+                );
 
                 UseCommandModel useModel = new UseCommandModel();
                 UseCommandView useView = new UseCommandView();
@@ -121,7 +129,12 @@ public class BagController extends ItemController {
                 EquipmentController equipmentController = new EquipmentController(equipmentModel, equipmentView);
 
                 equipmentView.getNameView().textProperty().unbind();
-                equipmentView.getNameView().setText(itemName + " x" + quantity);
+                equipmentView.getNameView().textProperty().bind(
+                    Bindings.createStringBinding(
+                        () -> GeneralLanguageSettings.itemName(item) + " x" + quantity,
+                        GeneralLanguageSettings.currentLanguageProperty()
+                    )
+                );
 
                 UseCommandModel useModel = new UseCommandModel();
                 UseCommandView useView = new UseCommandView();
@@ -152,7 +165,12 @@ public class BagController extends ItemController {
                 WeaponsController weaponController = new WeaponsController(weaponModel, weaponView);
 
                 weaponView.getNameView().textProperty().unbind();
-                weaponView.getNameView().setText(itemName + " x" + quantity);
+                weaponView.getNameView().textProperty().bind(
+                    Bindings.createStringBinding(
+                        () -> GeneralLanguageSettings.itemName(item) + " x" + quantity,
+                        GeneralLanguageSettings.currentLanguageProperty()
+                    )
+                );
 
                 UseCommandModel useModel = new UseCommandModel();
                 UseCommandView useView = new UseCommandView();
@@ -183,7 +201,12 @@ public class BagController extends ItemController {
                 MagicController magicController = new MagicController(magicModel, magicView);
 
                 magicView.getNameView().textProperty().unbind();
-                magicView.getNameView().setText(itemName + " x" + quantity);
+                magicView.getNameView().textProperty().bind(
+                    Bindings.createStringBinding(
+                        () -> GeneralLanguageSettings.itemName(item) + " x" + quantity,
+                        GeneralLanguageSettings.currentLanguageProperty()
+                    )
+                );
 
                 UseCommandModel useModel = new UseCommandModel();
                 UseCommandView useView = new UseCommandView();

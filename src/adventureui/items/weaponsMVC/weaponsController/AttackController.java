@@ -2,6 +2,7 @@ package adventureui.items.weaponsMVC.weaponsController;
 
 import adventureui.items.weaponsMVC.weaponsModel.WeaponsModel;
 import adventureui.items.weaponsMVC.weaponsView.AttackView;
+import languagesettings.GeneralLanguageSettings;
 import javafx.beans.binding.Bindings;
 import mvc.Controller;
 
@@ -16,7 +17,14 @@ public class AttackController extends Controller {
         this.view = view;
 
         view.textProperty().bind(
-                Bindings.format("Adds %s attack", model.attackAmountProperty())
-            );
+            Bindings.createStringBinding(
+                () -> GeneralLanguageSettings.format(
+                    "weapon.attack_bonus",
+                    model.attackAmountProperty().get()
+                ),
+                GeneralLanguageSettings.currentLanguageProperty(),
+                model.attackAmountProperty()
+            )
+        );
     }
 }

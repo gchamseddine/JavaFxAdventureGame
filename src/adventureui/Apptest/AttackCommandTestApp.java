@@ -10,6 +10,9 @@ import adventureui.gameplay.GameplayWiring.WiredAttack;
 import adventureui.gameplay.commandgui.quitcommandmvc.quitcommandview.QuitCommandView;
 import adventureui.gameplay.commandgui.takecommandmvc.takecommandview.TakeCommandView;
 import adventureui.gameplay.commandgui.bagcommandMVC.bagcommandView.BagCommandView;
+import adventureui.gameplay.commandgui.languagecommandmvc.languagecommandView.LanguageCommandView;
+import adventureui.gameplay.commandgui.languagecommandmvc.languagecommandModel.LanguageCommandModel;
+import adventureui.gameplay.commandgui.languagecommandmvc.languagecommandController.LanguageCommandController;
 import adventureui.items.bagMVC.bagModel.BagModel;
 import domain.character.combatants.heroes.Assassins;
 import domain.character.combatants.monsters.Trolls;
@@ -67,6 +70,10 @@ public class AttackCommandTestApp extends Application {
 
         BagCommandView bagView = GameplayWiring.wireBag(stage, bagModel, heroModel);
 
+        LanguageCommandModel languageModel = new LanguageCommandModel();
+        LanguageCommandView languageView = new LanguageCommandView();
+        new LanguageCommandController(languageModel, languageView, stage);
+
         attack.attackController.monsterDeadProperty().addListener((obs, oldV, dead) -> {
             if (dead) {
                 panels.monsterView.hide();
@@ -81,7 +88,7 @@ public class AttackCommandTestApp extends Application {
             }
         });
 
-        HBox commands = new HBox(10, attack.attackView, bagView, takeView, quitView);
+        HBox commands = new HBox(10, attack.attackView, bagView, takeView, languageView, quitView);
         HBox combatRow = new HBox(30, panels.heroView, panels.monsterView);
         VBox root = new VBox(15, combatRow, commands);
         root.setPadding(new Insets(15));

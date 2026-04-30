@@ -20,6 +20,11 @@ public abstract class Weapon extends Item {
     }
 
     @Override
+    public String getEffect() {
+        return "Adds " + getAttackBonus() + " attack";
+    }
+
+    @Override
     public final void use(Heroes hero) {
         equip(hero);
     }

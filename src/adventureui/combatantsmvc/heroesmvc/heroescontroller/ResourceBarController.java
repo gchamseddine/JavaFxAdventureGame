@@ -2,6 +2,7 @@ package adventureui.combatantsmvc.heroesmvc.heroescontroller;
 
 import adventureui.combatantsmvc.heroesmvc.heroesmodel.HeroesModel;
 import adventureui.combatantsmvc.heroesmvc.heroesview.ResourceBarView;
+import languagesettings.GeneralLanguageSettings;
 import javafx.beans.binding.Bindings;
 import mvc.Controller;
 
@@ -24,11 +25,17 @@ public class ResourceBarController extends Controller {
     }
 
     private void bind() {
-        view.getTextLabel().textProperty().bind(
-                Bindings.format("%s : %d / %d",
-                        model.resourceNameProperty(),
-                        model.resourceProperty(),
-                        model.maxResourceProperty())
+       view.getTextLabel().textProperty().bind(
+            Bindings.createStringBinding(
+                () -> GeneralLanguageSettings.format(
+                    "hero.energy",
+                    model.resourceProperty().get(),
+                    model.maxResourceProperty().get()
+                ),
+                GeneralLanguageSettings.currentLanguageProperty(),
+                model.resourceProperty(),
+                model.maxResourceProperty()
+            )
         );
 
         view.getBar().progressProperty().bind(

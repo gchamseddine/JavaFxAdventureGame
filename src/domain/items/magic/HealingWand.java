@@ -10,6 +10,11 @@ public class HealingWand extends MagicItem {
     }
 
     @Override
+    public String getEffect() {
+        return "Restores " + getPower() + " HP";
+    }
+
+    @Override
     public void cast(Heroes hero) {
         hero.heal(getPower());
         System.out.println(hero.getName()

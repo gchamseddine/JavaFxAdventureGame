@@ -2,6 +2,7 @@ package adventureui.combatantsmvc.monstersmvc.monsterscontroller;
 
 import adventureui.combatantsmvc.monstersmvc.monstersmodel.MonstersModel;
 import adventureui.combatantsmvc.monstersmvc.monstersview.MonsterXPRewardView;
+import languagesettings.GeneralLanguageSettings;
 import javafx.beans.binding.Bindings;
 import mvc.Controller;
 
@@ -31,7 +32,14 @@ public class MonsterXPRewardController extends Controller {
 
     private void bind() {
         view.textProperty().bind(
-                Bindings.format("XP Reward: %d", model.xpRewardProperty())
+        Bindings.createStringBinding(
+            () -> GeneralLanguageSettings.format(
+                "monster.xp_reward",
+                model.xpRewardProperty().get()
+            ),
+            GeneralLanguageSettings.currentLanguageProperty(),
+            model.xpRewardProperty()
+            )
         );
     }
 }

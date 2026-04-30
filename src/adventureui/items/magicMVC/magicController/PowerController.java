@@ -3,6 +3,7 @@ package adventureui.items.magicMVC.magicController;
 import adventureui.items.magicMVC.magicModel.MagicModel;
 import adventureui.items.magicMVC.magicView.PowerView;
 import domain.items.magic.HealingWand;
+import languagesettings.GeneralLanguageSettings;
 import javafx.beans.binding.Bindings;
 import mvc.Controller;
 
@@ -18,11 +19,25 @@ public class PowerController extends Controller {
 
         if (model.domainMagicItem() instanceof HealingWand) {
             view.textProperty().bind(
-                Bindings.format("Heals %s life points", model.powerAmountProperty())
+                Bindings.createStringBinding(
+                    () -> GeneralLanguageSettings.format(
+                        "healingwand.healing_bonus",
+                        model.powerAmountProperty().get()
+                    ),
+                    GeneralLanguageSettings.currentLanguageProperty(),
+                    model.powerAmountProperty()
+                )
             );
         } else {
             view.textProperty().bind(
-                Bindings.format("Restores %s ressources", model.powerAmountProperty())
+                Bindings.createStringBinding(
+                    () -> GeneralLanguageSettings.format(
+                        "wand.power_bonus",
+                        model.powerAmountProperty().get()
+                    ),
+                    GeneralLanguageSettings.currentLanguageProperty(),
+                    model.powerAmountProperty()
+                )
             );
         }
     }

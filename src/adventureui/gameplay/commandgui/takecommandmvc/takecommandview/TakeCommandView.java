@@ -2,6 +2,8 @@ package adventureui.gameplay.commandgui.takecommandmvc.takecommandview;
 
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import languagesettings.GeneralLanguageSettings;
+import javafx.beans.binding.Bindings;
 import mvc.View;
 
 public class TakeCommandView extends Button implements View {
@@ -34,10 +36,10 @@ public class TakeCommandView extends Button implements View {
     }
 
     public void displayNoItemHere() {
-        popup(Alert.AlertType.ERROR, "There is no item on this tile.");
+        popup(Alert.AlertType.ERROR, GeneralLanguageSettings.text("take.no_item_here"));
     }
 
     public void displayTakeSuccess(String itemName) {
-        popup(Alert.AlertType.INFORMATION, itemName + " added to inventory.");
+        popup(Alert.AlertType.INFORMATION, GeneralLanguageSettings.format("take.taken", itemName));
     }
 }

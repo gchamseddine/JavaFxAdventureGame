@@ -2,6 +2,7 @@ package adventureui.combatantsmvc.combatantscontroller;
 
 import adventureui.combatantsmvc.combatantsmodel.CombatantModel;
 import adventureui.combatantsmvc.combatantsview.HealthBarView;
+import languagesettings.GeneralLanguageSettings;
 import javafx.beans.binding.Bindings;
 import mvc.Controller;
 
@@ -20,9 +21,16 @@ public class HealthBarController extends Controller{
 
     private void bind() {
         view.getTextLabel().textProperty().bind(
-                Bindings.format("HP : %d / %d",
-                        model.hpProperty(),
-                        model.maxHpProperty())
+            Bindings.createStringBinding(
+                () -> GeneralLanguageSettings.format(
+                    "combatant.hp",
+                    model.hpProperty().get(),
+                    model.maxHpProperty().get()
+                ),
+                GeneralLanguageSettings.currentLanguageProperty(),
+                model.hpProperty(),
+                model.maxHpProperty()
+            )
         );
 
         view.getBar().progressProperty().bind(

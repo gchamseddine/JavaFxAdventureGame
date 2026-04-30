@@ -2,6 +2,7 @@ package adventureui.gameplay.commandgui.quitcommandmvc.quitcommandcontroller;
 
 import adventureui.gameplay.commandgui.quitcommandmvc.quitcommandmodel.QuitCommandModel;
 import adventureui.gameplay.commandgui.quitcommandmvc.quitcommandview.QuitCommandView;
+import languagesettings.GeneralLanguageSettings;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.stage.Stage;
@@ -30,9 +31,9 @@ public class QuitCommandController extends Controller {
     private void onQuitClicked() {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
         alert.initOwner(stage);
-        alert.setTitle("Quit Game");
-        alert.setHeaderText("You are about to quit the game.");
-        alert.setContentText("Are you sure you want to exit?");
+        alert.setTitle(GeneralLanguageSettings.text("quit.title"));
+        alert.setHeaderText(GeneralLanguageSettings.text("quit.header"));
+        alert.setContentText(GeneralLanguageSettings.text("quit.confirm"));
 
         ButtonType result = alert.showAndWait().orElse(ButtonType.CANCEL);
 

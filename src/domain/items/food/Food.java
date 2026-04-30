@@ -20,6 +20,11 @@ public abstract class Food extends Item {
     }
 
     @Override
+    public String getEffect() {
+        return "Restores " + getHealAmount() + " HP";
+    }
+
+    @Override
     public final void use(Heroes hero) {
         eat(hero);
     }

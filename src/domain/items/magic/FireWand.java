@@ -9,6 +9,11 @@ public class FireWand extends MagicItem {
     }
 
     @Override
+    public String getEffect() {
+        return "Restores " + getPower() + " resources";
+    }
+
+    @Override
     public void cast(Heroes hero) {
         hero.recoverResource(getPower()); // par ex : récupère du mana
         System.out.println(hero.getName()

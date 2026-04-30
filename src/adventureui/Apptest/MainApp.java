@@ -12,16 +12,12 @@ import adventureui.items.foodMVC.foodView.FoodView;
 import adventureui.items.foodMVC.foodController.FoodController;
 
 import domain.items.equipment.LeatherArmor;
-import domain.items.equipment.WoodenShield;
 import adventureui.items.equipmentMVC.equipmentController.EquipmentController;
 import adventureui.items.equipmentMVC.equipmentModel.LeatherArmorModel;
-import adventureui.items.equipmentMVC.equipmentModel.WoodenShieldModel;
 import adventureui.items.equipmentMVC.equipmentView.EquipmentView;
 
 import domain.items.weapons.IronSword;
-import domain.items.weapons.LongBow;
 import adventureui.items.weaponsMVC.weaponsModel.IronSwordModel;
-import adventureui.items.weaponsMVC.weaponsModel.LongBowModel;
 import adventureui.items.weaponsMVC.weaponsView.WeaponsView;
 import adventureui.items.weaponsMVC.weaponsController.WeaponsController;
 
@@ -32,12 +28,10 @@ import adventureui.items.bagMVC.bagController.BagController;
 
 import domain.items.magic.FireWand;
 import domain.items.magic.HealingWand;
-import domain.items.magic.IceWand;
 import adventureui.items.magicMVC.magicView.MagicView;
 import adventureui.items.magicMVC.magicController.MagicController;
 import adventureui.items.magicMVC.magicModel.FireWandModel;
 import adventureui.items.magicMVC.magicModel.HealingWandModel;
-import adventureui.items.magicMVC.magicModel.IceWandModel;
 
 import adventureui.combatantsmvc.heroesmvc.assassins.AssassinsModel;
 import adventureui.combatantsmvc.heroesmvc.heroescontroller.HeroController;

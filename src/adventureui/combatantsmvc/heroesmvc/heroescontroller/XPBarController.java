@@ -3,6 +3,7 @@ package adventureui.combatantsmvc.heroesmvc.heroescontroller;
 import adventureui.combatantsmvc.heroesmvc.heroesmodel.HeroesModel;
 import adventureui.combatantsmvc.heroesmvc.heroesview.XPBarView;
 import javafx.beans.binding.Bindings;
+import languagesettings.GeneralLanguageSettings;
 import mvc.Controller;
 
 public class XPBarController extends Controller {
@@ -20,9 +21,16 @@ public class XPBarController extends Controller {
 
     private void bind() {
         view.getTextLabel().textProperty().bind(
-                Bindings.format("XP : %d / %d",
-                        model.xpProperty(),
-                        model.levelProperty().multiply(100))
+            Bindings.createStringBinding(
+                () -> GeneralLanguageSettings.format(
+                    "hero.xp",
+                    model.xpProperty().get(),
+                    model.levelProperty().get() * 100
+                ),
+                GeneralLanguageSettings.currentLanguageProperty(),
+                model.xpProperty(),
+                model.levelProperty()
+            )
         );
 
         view.getBar().progressProperty().bind(

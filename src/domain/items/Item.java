@@ -12,6 +12,10 @@ public abstract class Item {
         this.description = description;
     }
 
+    public String getEffect() {
+        return "";
+    }
+
     public String getName()        { return name; }
     public String getDescription() { return description; }
 

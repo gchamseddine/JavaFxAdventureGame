@@ -5,10 +5,13 @@ import domain.location.Location;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import javafx.beans.property.ObjectProperty;
+import javafx.beans.property.SimpleObjectProperty;
 
 public final class GeneralLanguageSettings {
 
-    private static AppLanguage current = AppLanguage.EN;
+    private static final ObjectProperty<AppLanguage> current =
+        new SimpleObjectProperty<>(AppLanguage.EN);
 
     private static final Map<String, String> EN = new HashMap<>();
     private static final Map<String, String> FR = new HashMap<>();
@@ -58,6 +61,10 @@ public final class GeneralLanguageSettings {
         EN.put("help.available", "Available commands:");
         FR.put("help.available", "Commandes disponibles :");
 
+        // ---------- Language ----------
+        EN.put("lang.choose", "Language:");
+        FR.put("lang.choose", "Langue :");
+
         // ---------- Go ----------
         EN.put("go.where", "Go where?");
         EN.put("go.no_room", "No room.");
@@ -90,6 +97,9 @@ public final class GeneralLanguageSettings {
         FR.put("attack.monster_defeated", "%s a été vaincu !");
         FR.put("attack.hero_defeated", "%s a été tué...");
 
+        EN.put("attack.hero_dead", "You are dead...");
+        FR.put("attack.hero_dead", "Vous êtes mort...");
+
         // ---------- Take / Use ----------
         EN.put("take.what", "Take what?");
         EN.put("take.no_item", "There is no such item here.");
@@ -97,6 +107,7 @@ public final class GeneralLanguageSettings {
         EN.put("use.what", "Use what?");
         EN.put("use.no_item", "You don’t have that item.");
         EN.put("use.used", "Used: %s");
+        EN.put("use.equipped", "Equipped : %s");
 
         FR.put("take.what", "Prendre quoi ?");
         FR.put("take.no_item", "Il n'y a pas cet objet ici.");
@@ -104,6 +115,11 @@ public final class GeneralLanguageSettings {
         FR.put("use.what", "Utiliser quoi ?");
         FR.put("use.no_item", "Vous n'avez pas cet objet.");
         FR.put("use.used", "Utilisé : %s");
+        FR.put("use.equipped", "Equipé : %s");
+
+        EN.put("take.no_item_here", "There is no item on this tile.");
+        FR.put("take.no_item_here", "Il n'y a aucun objet sur cette case.");
+
 
         // ---------- Talk ----------
         EN.put("talk.to_whom", "Talk to whom?");
@@ -150,6 +166,30 @@ public final class GeneralLanguageSettings {
         FR.put("quit.bye", "Merci d'avoir joué ! À la prochaine.");
         FR.put("restart.restarting", "Redémarrage du jeu...");
 
+        EN.put("quit.title", "Quit Game");
+        FR.put("quit.title", "Quitter le jeu");
+
+        EN.put("quit.header", "You are about to quit the game.");
+        FR.put("quit.header", "Vous êtes sur le point de quitter le jeu.");
+
+        EN.put("quit.confirm", "Are you sure you want to exit?");
+        FR.put("quit.confirm", "Voulez-vous vraiment quitter ?");
+
+        EN.put("restart.missing_state", "Missing game state.");
+        FR.put("restart.missing_state", "État du jeu manquant.");
+
+        EN.put("restart.hint", "Logs are printed in the console.");
+        FR.put("restart.hint", "Les messages sont affichés dans la console.");
+
+        EN.put("restart.restarting", "Restarting the game...");
+        FR.put("restart.restarting", "Redémarrage du jeu...");
+
+        EN.put("restart.done", "Game restarted.");
+        FR.put("restart.done", "Jeu redémarré.");
+
+        EN.put("restart.failed", "Restart failed: %s");
+        FR.put("restart.failed", "Échec du redémarrage : %s");
+
         // ---------- Load / Save ----------
         EN.put("load.no_save", "No save found. Use 'save' first, or pass the full path to 'load'.");
         EN.put("load.looking", "Looking for save at: %s");
@@ -157,6 +197,7 @@ public final class GeneralLanguageSettings {
         EN.put("load.loaded_hero", "Loaded hero: %s (Lvl %d) HP %d/%d Room: %s");
         EN.put("save.ok", "Game saved to: %s");
         EN.put("save.failed", "Save failed (could not write): %s");
+        EN.put("save.missing_state", "Missing game state.");
 
         FR.put("load.no_save", "Aucune sauvegarde trouvée. Utilisez 'save' d'abord, ou donnez le chemin complet à 'load'.");
         FR.put("load.looking", "Recherche de la sauvegarde : %s");
@@ -164,6 +205,7 @@ public final class GeneralLanguageSettings {
         FR.put("load.loaded_hero", "Héros chargé : %s (Niv %d) PV %d/%d Lieu : %s");
         FR.put("save.ok", "Partie sauvegardée : %s");
         FR.put("save.failed", "Échec de la sauvegarde (écriture impossible) : %s");
+        FR.put("save.missing_state", "État du jeu manquant.");
 
         // ---------- Combatant / Hero / Monster views ----------
         EN.put("combatant.line", "%s | HP %d/%d | ATK %d");
@@ -218,8 +260,42 @@ public final class GeneralLanguageSettings {
         FR.put("monster.troll_swing", "Le troll frappe avec une massue.");
         FR.put("monster.troll_angry", "Le troll rugit et se frappe la poitrine.");
 
+        EN.put("combatant.attack", "Attack : %d");
+        FR.put("combatant.attack", "Attaque : %d");
+
+        EN.put("combatant.hp", "HP  : %d / %d");
+        FR.put("combatant.hp", "PV : %d / %d");
+
+        EN.put("hero.location", "Location: %s");
+        FR.put("hero.location", "Lieu : %s");
+
+        EN.put("hero.energy", "Energy : %s");
+        FR.put("hero.energy", "Energie : %s");
+
+        EN.put("hero.total_attack", "Total Attack : %d");
+        FR.put("hero.total_attack", "Attaque Total: %d");
+
+        EN.put("hero.xp", "XP : %d / %d");
+        FR.put("hero.xp", "XP : %d / %d");
+
         // ---------- Domain objects (items / locations) ----------
         // Items (by class simple name)
+        EN.put("weapon.attack_bonus", "Adds %s attack");
+        FR.put("weapon.attack_bonus", "Ajoute %s attaque");
+
+        EN.put("equipment.defence_bonus", "Adds %s defence");
+        FR.put("equipment.defence_bonus", "Ajoute %s défense");
+        
+        EN.put("wand.power_bonus", "Adds %s resources");
+        FR.put("wand.power_bonus", "Ajoute %s ressources");
+
+        EN.put("healingwand.healing_bonus", "Adds %s HP");
+        FR.put("healingwand.healing_bonus", "Ajoute %s points de vie");
+
+        EN.put("food.heal_bonus", "Adds %s HP");
+        FR.put("food.heal_bonus", "Ajoute %s points de vie");
+        
+
         EN.put("item.Apple.name", "Apple");
         FR.put("item.Apple.name", "Pomme");
         EN.put("item.Apple.desc", "A simple apple.");
@@ -341,16 +417,20 @@ public final class GeneralLanguageSettings {
     private GeneralLanguageSettings() {}
 
     public static AppLanguage getCurrentLanguage() {
-        return current;
+        return current.get();
     }
 
     public static void setCurrentLanguage(AppLanguage language) {
-        current = Objects.requireNonNullElse(language, AppLanguage.EN);
+        current.set(language != null ? language : AppLanguage.EN);
+    }
+
+    public static ObjectProperty<AppLanguage> currentLanguageProperty() {
+        return current;
     }
 
     public static String text(String key) {
         if (key == null) return "";
-        Map<String, String> dict = current == AppLanguage.FR ? FR : EN;
+        Map<String, String> dict = getCurrentLanguage() == AppLanguage.FR ? FR : EN;
         return dict.getOrDefault(key, key);
     }
 

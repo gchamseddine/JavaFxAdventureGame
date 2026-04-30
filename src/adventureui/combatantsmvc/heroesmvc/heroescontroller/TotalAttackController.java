@@ -2,6 +2,7 @@ package adventureui.combatantsmvc.heroesmvc.heroescontroller;
 
 import adventureui.combatantsmvc.heroesmvc.heroesmodel.HeroesModel;
 import adventureui.combatantsmvc.heroesmvc.heroesview.TotalAttackView;
+import languagesettings.GeneralLanguageSettings;
 import javafx.beans.binding.Bindings;
 import mvc.Controller;
 
@@ -16,7 +17,14 @@ public class TotalAttackController extends Controller {
         this.view = view;
 
         view.textProperty().bind(
-                Bindings.format("Total Attack: %d", model.totalAttackProperty())
+        Bindings.createStringBinding(
+            () -> GeneralLanguageSettings.format(
+                "hero.total_attack",
+                model.totalAttackProperty().get()
+            ),
+            GeneralLanguageSettings.currentLanguageProperty(),
+            model.totalAttackProperty()
+            )
         );
     }
 }

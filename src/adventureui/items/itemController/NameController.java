@@ -2,6 +2,8 @@ package adventureui.items.itemController;
 
 import adventureui.items.itemModel.ItemModel;
 import adventureui.items.itemView.NameView;
+import languagesettings.GeneralLanguageSettings;
+import javafx.beans.binding.Bindings;
 import mvc.Controller;
 
 public class NameController extends Controller {
@@ -14,6 +16,11 @@ public class NameController extends Controller {
         this.model = model;
         this.view = view;
 
-        view.textProperty().bind(model.nameProperty());
+        view.textProperty().bind(
+            Bindings.createStringBinding(
+                () -> GeneralLanguageSettings.itemName(model.domainItem()),
+                GeneralLanguageSettings.currentLanguageProperty()
+            )
+        );
     }
 }

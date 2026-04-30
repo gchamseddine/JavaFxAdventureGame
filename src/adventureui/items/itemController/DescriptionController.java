@@ -2,6 +2,8 @@ package adventureui.items.itemController;
 
 import adventureui.items.itemModel.ItemModel;
 import adventureui.items.itemView.DescriptionView;
+import languagesettings.GeneralLanguageSettings;
+import javafx.beans.binding.Bindings;
 import mvc.Controller;
 
 public class DescriptionController extends Controller {
@@ -14,6 +16,11 @@ public class DescriptionController extends Controller {
         this.model = model;
         this.view = view;
 
-        view.textProperty().bind(model.descriptionProperty());
+        view.textProperty().bind(
+            Bindings.createStringBinding(
+                () -> GeneralLanguageSettings.itemDescription(model.domainItem()),
+                GeneralLanguageSettings.currentLanguageProperty()
+            )
+        );
     }
 }

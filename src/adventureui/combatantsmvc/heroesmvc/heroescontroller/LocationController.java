@@ -2,6 +2,7 @@ package adventureui.combatantsmvc.heroesmvc.heroescontroller;
 
 import adventureui.combatantsmvc.heroesmvc.heroesmodel.HeroesModel;
 import adventureui.combatantsmvc.heroesmvc.heroesview.LocationView;
+import languagesettings.GeneralLanguageSettings;
 import javafx.beans.binding.Bindings;
 import mvc.Controller;
 
@@ -16,7 +17,14 @@ public class LocationController extends Controller{
         this.view = view;
 
         view.textProperty().bind(
-                Bindings.format("Location: %s", model.locationProperty())
+            Bindings.createStringBinding(
+                () -> GeneralLanguageSettings.format(
+                    "hero.location",
+                    model.locationProperty().get()
+                ),
+                GeneralLanguageSettings.currentLanguageProperty(),
+                model.locationProperty()
+            )
         );
     }
 }
