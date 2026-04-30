@@ -1,9 +1,14 @@
 package launcherfx;
 
+import adventureui.gameplay.commandgui.halloffamecommandmvc.halloffamecommandView.HallOfFameCommandView;
+import adventureui.gameplay.commandgui.languagecommandmvc.languagecommandView.LanguageCommandView;
+import adventureui.gameplay.commandgui.quitcommandmvc.quitcommandview.QuitCommandView;
+import javafx.beans.binding.Bindings;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import languagesettings.GeneralLanguageSettings;
 import mvc.View;
@@ -11,33 +16,67 @@ import mvc.View;
 public class ModeSelectorView extends VBox implements View {
 
     private final Label titleLabel = new Label();
+
     private final Button consoleButton = new Button();
     private final Button graphicButton = new Button();
 
+    private final LanguageCommandView languageButton = new LanguageCommandView();
+    private final HallOfFameCommandView hallButton = new HallOfFameCommandView();
+    private final Button authorsButton = new Button();
+    private final QuitCommandView quitButton = new QuitCommandView();
+
     public ModeSelectorView() {
-        setSpacing(12);
+        setSpacing(14);
         setPadding(new Insets(20));
         setAlignment(Pos.CENTER);
         setStyle("-fx-background-color: #0a0a1a;");
 
         titleLabel.setStyle("-fx-text-fill: #ffffff; -fx-font-size: 18; -fx-font-weight: bold;");
+        titleLabel.textProperty().bind(
+            Bindings.createStringBinding(
+                () -> GeneralLanguageSettings.text("launcher.title"),
+                GeneralLanguageSettings.currentLanguageProperty()
+            )
+        );
 
-        consoleButton.setPrefWidth(240);
-        consoleButton.setPrefHeight(44);
+        consoleButton.setPrefWidth(300);
+        consoleButton.setPrefHeight(55);
         consoleButton.setStyle("-fx-background-color: #2a2a5a; -fx-text-fill: #ffffff; -fx-cursor: hand;");
+        consoleButton.textProperty().bind(
+            Bindings.createStringBinding(
+                () -> GeneralLanguageSettings.text("launcher.option_console"),
+                GeneralLanguageSettings.currentLanguageProperty()
+            )
+        );
 
-        graphicButton.setPrefWidth(240);
-        graphicButton.setPrefHeight(44);
+        graphicButton.setPrefWidth(300);
+        graphicButton.setPrefHeight(55);
         graphicButton.setStyle("-fx-background-color: #2a5a2a; -fx-text-fill: #ffffff; -fx-cursor: hand;");
+        graphicButton.textProperty().bind(
+            Bindings.createStringBinding(
+                () -> GeneralLanguageSettings.text("launcher.option_graphic"),
+                GeneralLanguageSettings.currentLanguageProperty()
+            )
+        );
 
-        refreshTexts();
-        getChildren().addAll(titleLabel, consoleButton, graphicButton);
-    }
+        languageButton.setPrefWidth(110);
+        hallButton.setPrefWidth(130);
+        authorsButton.setPrefWidth(100);
+        quitButton.setPrefWidth(90);
 
-    public void refreshTexts() {
-        titleLabel.setText(GeneralLanguageSettings.text("launcher.title"));
-        consoleButton.setText(GeneralLanguageSettings.text("launcher.option_console"));
-        graphicButton.setText(GeneralLanguageSettings.text("launcher.option_graphic"));
+        authorsButton.setPrefHeight(40);
+        authorsButton.setStyle("-fx-background-color: #444444; -fx-text-fill: white; -fx-cursor: hand;");
+        authorsButton.textProperty().bind(
+            Bindings.createStringBinding(
+                () -> GeneralLanguageSettings.text("authors.button"),
+                GeneralLanguageSettings.currentLanguageProperty()
+            )
+        );
+
+        HBox bottomBar = new HBox(10, languageButton, hallButton, authorsButton, quitButton);
+        bottomBar.setAlignment(Pos.CENTER);
+
+        getChildren().addAll(titleLabel, consoleButton, graphicButton, bottomBar);
     }
 
     public Button getConsoleButton() {
@@ -46,6 +85,22 @@ public class ModeSelectorView extends VBox implements View {
 
     public Button getGraphicButton() {
         return graphicButton;
+    }
+
+    public LanguageCommandView getLanguageButton() {
+        return languageButton;
+    }
+
+    public HallOfFameCommandView getHallButton() {
+        return hallButton;
+    }
+
+    public Button getAuthorsButton() {
+        return authorsButton;
+    }
+
+    public QuitCommandView getQuitButton() {
+        return quitButton;
     }
 
     @Override
@@ -60,4 +115,3 @@ public class ModeSelectorView extends VBox implements View {
         setManaged(true);
     }
 }
-
