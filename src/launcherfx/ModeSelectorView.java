@@ -21,6 +21,7 @@ public class ModeSelectorView extends VBox implements View {
     private final Button graphicButton = new Button();
 
     private final LanguageCommandView languageButton = new LanguageCommandView();
+    private final Button configButton = new Button();
     private final HallOfFameCommandView hallButton = new HallOfFameCommandView();
     private final Button authorsButton = new Button("Authors");
     private final QuitCommandView quitButton = new QuitCommandView();
@@ -60,6 +61,16 @@ public class ModeSelectorView extends VBox implements View {
         );
 
         languageButton.setPrefWidth(110);
+        configButton.setPrefWidth(110);
+        configButton.setPrefHeight(40);
+        configButton.setStyle("-fx-background-color: #dddddd; -fx-text-fill: black;");
+        configButton.textProperty().bind(
+            Bindings.createStringBinding(
+                () -> GeneralLanguageSettings.text("launcher.config"),
+                GeneralLanguageSettings.currentLanguageProperty()
+            )
+        );
+
         hallButton.setPrefWidth(130);
         authorsButton.setPrefWidth(100);
         quitButton.setPrefWidth(90);
@@ -68,7 +79,7 @@ public class ModeSelectorView extends VBox implements View {
         authorsButton.setStyle( "-fx-background-color: #dddddd; " + "-fx-text-fill: black;");
         authorsButton.setText("AUTHORS");
 
-        HBox bottomBar = new HBox(10, languageButton, hallButton, authorsButton, quitButton);
+        HBox bottomBar = new HBox(10, languageButton, configButton, hallButton, authorsButton, quitButton);
         bottomBar.setAlignment(Pos.CENTER);
 
         getChildren().addAll(titleLabel, consoleButton, graphicButton, bottomBar);
@@ -88,6 +99,10 @@ public class ModeSelectorView extends VBox implements View {
 
     public HallOfFameCommandView getHallButton() {
         return hallButton;
+    }
+
+    public Button getConfigButton() {
+        return configButton;
     }
 
     public Button getAuthorsButton() {

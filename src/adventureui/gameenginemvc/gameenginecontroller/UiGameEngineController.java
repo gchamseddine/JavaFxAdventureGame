@@ -77,6 +77,10 @@ public class UiGameEngineController extends mvc.Controller {
     }
 
     public boolean start(Stage stage) {
+        return start(stage, 0, 0, true);
+    }
+
+    public boolean start(Stage stage, double width, double height, boolean maximized) {
         if (stage == null) {
             throw new IllegalArgumentException("stage required");
         }
@@ -99,20 +103,30 @@ public class UiGameEngineController extends mvc.Controller {
         stage.setTitle("Colossal Cave Adventure (UI)");
         // Important: si on vient du launcher, la Scene existante est petite (ex: 420x260).
         // On recree une Scene "propre" avec la bonne taille pour voir la carte + commandes.
-        stage.setScene(new Scene(view, 980, 700));
+        double sceneW = width > 0 ? width : 980;
+        double sceneH = height > 0 ? height : 700;
+        stage.setScene(new Scene(view, sceneW, sceneH));
 
         // Fenetre redimensionnable + demarrage en "grand".
         stage.setResizable(true);
-        stage.setMinWidth(1100);
-        stage.setMinHeight(750);
+        stage.setMinWidth(800);
+        stage.setMinHeight(600);
 
-        // Maximize ne marche pas toujours pareil selon OS/WM, donc on fixe aussi la taille sur l'ecran.
         Rectangle2D bounds = Screen.getPrimary().getVisualBounds();
-        stage.setX(bounds.getMinX());
-        stage.setY(bounds.getMinY());
-        stage.setWidth(bounds.getWidth());
-        stage.setHeight(bounds.getHeight());
-        stage.setMaximized(true);
+        if (maximized) {
+            // Maximize ne marche pas toujours pareil selon OS/WM, donc on fixe aussi la taille sur l'ecran.
+            stage.setX(bounds.getMinX());
+            stage.setY(bounds.getMinY());
+            stage.setWidth(bounds.getWidth());
+            stage.setHeight(bounds.getHeight());
+            stage.setMaximized(true);
+        } else {
+            stage.setMaximized(false);
+            stage.setWidth(sceneW);
+            stage.setHeight(sceneH);
+            stage.setX(bounds.getMinX() + (bounds.getWidth() - sceneW) / 2.0);
+            stage.setY(bounds.getMinY() + (bounds.getHeight() - sceneH) / 2.0);
+        }
         stage.show();
 
         GameLog.setSink(msg -> javafx.application.Platform.runLater(() -> view.appendLog(msg)));

@@ -19,9 +19,12 @@ import audio.BackgroundMusic;
 import javafx.application.Platform;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
+import javafx.scene.control.ChoiceDialog;
 import javafx.stage.Stage;
 import languagesettings.GeneralLanguageSettings;
 import mvc.Controller;
+
+import java.util.List;
 
 public class ModeSelectorController extends Controller {
 
@@ -47,6 +50,7 @@ public class ModeSelectorController extends Controller {
     public void start(Stage stage) {
         view.getConsoleButton().setOnAction(e -> startConsoleAndExit(stage));
         view.getGraphicButton().setOnAction(e -> startGraphic(stage));
+        view.getConfigButton().setOnAction(e -> configureResolution(stage));
 
         new LanguageCommandController(
             new LanguageCommandModel(),
@@ -88,11 +92,29 @@ public class ModeSelectorController extends Controller {
         UiGameEngineModel engineModel = new UiGameEngineModel();
         UiGameEngineView engineView = new UiGameEngineView();
         UiGameEngineController engine = new UiGameEngineController(engineModel, engineView);
-        boolean started = engine.start(stage);
+        ModeSelectorModel.ResolutionPreset preset = model.getResolutionPreset();
+        boolean started = engine.start(stage, preset.getWidth(), preset.getHeight(), preset.isMaximized());
         if (!started) return;
 
         BackgroundMusic.startLoop(0.25);
         stage.setOnHidden(ev -> BackgroundMusic.stop());
+    }
+
+    private void configureResolution(Stage stage) {
+        List<ModeSelectorModel.ResolutionPreset> options = List.of(
+            ModeSelectorModel.ResolutionPreset.FULLSCREEN,
+            ModeSelectorModel.ResolutionPreset.HD_1280_720,
+            ModeSelectorModel.ResolutionPreset.SD_1024_576
+        );
+
+        ChoiceDialog<ModeSelectorModel.ResolutionPreset> dialog =
+            new ChoiceDialog<>(model.getResolutionPreset(), options);
+        dialog.initOwner(stage);
+        dialog.setTitle(GeneralLanguageSettings.text("launcher.config.title"));
+        dialog.setHeaderText(GeneralLanguageSettings.text("launcher.config.header"));
+        dialog.setContentText(GeneralLanguageSettings.text("launcher.config.content"));
+
+        dialog.showAndWait().ifPresent(model::setResolutionPreset);
     }
 
     private void showAuthors(Stage stage) {

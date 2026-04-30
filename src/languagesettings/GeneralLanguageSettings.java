@@ -403,6 +403,11 @@ public final class GeneralLanguageSettings {
         EN.put("launcher.title", "Choose game mode:");
         EN.put("launcher.option_console", "1) Console (Text UI)");
         EN.put("launcher.option_graphic", "2) Graphic (JavaFX)");
+        EN.put("launcher.config", "CONFIG");
+        EN.put("launcher.config.title", "Graphics configuration");
+        EN.put("launcher.config.header", "Choose game resolution");
+        EN.put("launcher.config.content", "Resolution:");
+        EN.put("launcher.res.fullscreen", "Fullscreen");
         EN.put("launcher.prompt", "> ");
         EN.put("launcher.invalid", "Invalid choice. Type 1 or 2.");
         EN.put("ui.hero_choice.title", "Hero selection");
@@ -415,6 +420,11 @@ public final class GeneralLanguageSettings {
         FR.put("launcher.title", "Choisissez le mode de jeu :");
         FR.put("launcher.option_console", "1) Console (Text UI)");
         FR.put("launcher.option_graphic", "2) Graphique (JavaFX)");
+        FR.put("launcher.config", "CONFIG");
+        FR.put("launcher.config.title", "Configuration graphique");
+        FR.put("launcher.config.header", "Choisissez la résolution du jeu");
+        FR.put("launcher.config.content", "Résolution :");
+        FR.put("launcher.res.fullscreen", "Plein écran");
         FR.put("launcher.prompt", "> ");
         FR.put("launcher.invalid", "Choix invalide. Tapez 1 ou 2.");
         FR.put("ui.hero_choice.title", "Choix du héros");
