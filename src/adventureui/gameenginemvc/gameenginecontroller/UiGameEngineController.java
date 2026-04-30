@@ -37,6 +37,7 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.ChoiceDialog;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextInputDialog;
+import javafx.scene.control.TextArea;
 import javafx.beans.binding.Bindings;
 import javafx.geometry.Pos;
 import locationMVC.model.LocationModel;
@@ -132,6 +133,15 @@ public class UiGameEngineController extends mvc.Controller {
         monsterSlot.setStyle("-fx-padding: 10;");
         monsterSlot.setMaxWidth(260);
 
+        // Codes de la map (affiche a gauche, sous les stats)
+        TextArea codesArea = new TextArea(buildCodesText(model.getMap()));
+        codesArea.setEditable(false);
+        codesArea.setWrapText(true);
+        codesArea.setPrefRowCount(6);
+        codesArea.setStyle("-fx-font-size: 12;");
+        VBox codesBox = new VBox(6, new Label("CODES"), codesArea);
+        codesBox.setStyle("-fx-padding: 8; -fx-border-color: #2a2a2a; -fx-border-width: 1;");
+
         // Commandes de jeu
         MoveCommandView moveView = new MoveCommandView();
         MoveCommandController moveController = new MoveCommandController(hero, locationModel, moveView);
@@ -174,7 +184,9 @@ public class UiGameEngineController extends mvc.Controller {
 
         // Changement de salle : on reconstruit tout ce qui depend du LocationModel.
         moveView.getChangeLocationButton().setOnAction(e -> {
-            Exit nearbyExit = locationModel.getNearbyExit();
+            // IMPORTANT: on prend l'exit depuis le model courant du move controller
+            // (evite les desync si la reference de LocationModel change).
+            Exit nearbyExit = moveController.getLocationModel().getNearbyExit();
             if (nearbyExit instanceof UiSecretCodeExit uiExit && uiExit.needsCode()) {
                 TextInputDialog d = new TextInputDialog();
                 d.setTitle("Secret code");
@@ -257,11 +269,11 @@ public class UiGameEngineController extends mvc.Controller {
         };
         hookMoveRefresh(moveView, afterMove);
 
-        VBox leftPanel = new VBox(15, heroView, monsterSlot);
+        VBox leftPanel = new VBox(15, heroView, monsterSlot, codesBox);
         leftPanel.setStyle("-fx-padding: 10;");
         leftPanel.setMaxWidth(300);
 
-        view.setLeft(leftPanel);
+        view.setGameLeft(leftPanel);
         StackPane center = new StackPane(locationController.getLocationView());
         center.setStyle("-fx-padding: 10;");
         center.setAlignment(Pos.CENTER);
@@ -292,8 +304,29 @@ public class UiGameEngineController extends mvc.Controller {
             center.heightProperty().addListener((o, a, b) -> resizeGrid.run());
             resizeGrid.run();
         }
-        view.setCenter(center);
-        view.setRight(commands);
+        view.setGameCenter(center);
+        view.setGameRight(commands);
+    }
+
+    private String buildCodesText(GameMapModel map) {
+        if (map == null) return "";
+        String name = map.getNameOfMap() == null ? "" : map.getNameOfMap().trim().toUpperCase();
+
+        if ("JUNGLE".equals(name)) {
+            return "JUNGLE\n"
+                + "- DragonLairZone -> Bigcave : 13445\n"
+                + "- Losttemple -> rootcavern : 1234\n"
+                + "- village -> DragonLairZone : 2313\n"
+                + "- tower -> Mirage : 234\n";
+        }
+        if ("DUNGEON".equals(name)) {
+            return "DUNGEON\n"
+                + "- DarkEntrance -> SecretTunnel : 9999\n"
+                + "- AncientCrypt -> DarkLaboratory : 666\n"
+                + "- DarkLaboratory -> ThroneRoom : 1313\n"
+                + "- OldPrison -> ThroneRoom : 4242\n";
+        }
+        return name;
     }
 
     private void hookMoveRefresh(MoveCommandView moveView, javafx.event.EventHandler<ActionEvent> refresh) {
