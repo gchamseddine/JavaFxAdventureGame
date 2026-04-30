@@ -27,16 +27,16 @@ public final class UiConsole {
             public void write(int b) {
                 char c = (char) b;
                 buf.append(c);
-                if (c == '\n') flush();
+                if (c == '\n') flushBuf();
             }
 
             @Override
             public void write(byte[] b, int off, int len) {
                 buf.append(new String(b, off, len, StandardCharsets.UTF_8));
-                if (buf.indexOf("\n") >= 0) flush();
+                if (buf.indexOf("\n") >= 0) flushBuf();
             }
 
-            private void flush() {
+            private void flushBuf() {
                 String s = buf.toString();
                 buf.setLength(0);
                 if (s.isEmpty()) return;
