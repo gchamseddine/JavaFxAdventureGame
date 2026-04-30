@@ -4,6 +4,7 @@ import adventureui.combatantsmvc.heroesmvc.heroesmodel.HeroesModel;
 import adventureui.combatantsmvc.monstersmvc.monstersmodel.MonstersModel;
 import adventureui.gameplay.commandgui.attackcommandmvc.attackcommandmodel.AttackCommandModel;
 import adventureui.gameplay.commandgui.attackcommandmvc.attackcommandview.AttackCommandView;
+import persistence.halloffame.HallOfFamePersistence;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleBooleanProperty;
@@ -96,6 +97,7 @@ public class AttackCommandController extends Controller {
         if (model.isHeroDead()) {
             heroDeadProperty.set(true);
             view.displayHeroDead();
+            HallOfFamePersistence.record(hero.getHero());
         }
 
         hideOrShowButton();
