@@ -194,6 +194,21 @@ public class UiGameEngineController extends mvc.Controller {
             }
         };
 
+        // Quand un monstre meurt, on le retire de la carte + du domaine.
+        if (attackController != null) {
+            attackController.monsterDeadProperty().addListener((obs, oldV, newV) -> {
+                if (!Boolean.TRUE.equals(newV)) return;
+
+                Monsters m = locationModel.getNearbyMonster();
+                if (m != null && !m.isAlive()) {
+                    locationModel.removeMonsterFromGrid(m);
+                }
+
+                locationController.refresh();
+                updateEncounter.run();
+            });
+        }
+
         // initial
         updateEncounter.run();
 

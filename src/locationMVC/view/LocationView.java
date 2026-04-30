@@ -6,6 +6,7 @@ import oldgame.domain.items.Item;
 import oldgame.domain.character.combatants.monsters.Monsters;
 import oldgame.domain.character.npcs.Creatures;
 import oldgame.domain.character.combatants.heroes.Assassins;
+import oldgame.domain.location.Direction;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -164,7 +165,18 @@ public class LocationView extends GridPane implements View {
     }
 
     private String getCellText(Object content) {
-        if (content instanceof Exit)      return "🚪";
+        if (content instanceof Exit exit) {
+            // Emoji 🚪 n'est pas fiable sur Windows, on met un texte clair.
+            Direction d = exit.getExit();
+            if (d == null) return "EXIT";
+            return switch (d) {
+                case NORTH -> "EXIT N";
+                case SOUTH -> "EXIT S";
+                case EAST  -> "EXIT E";
+                case WEST  -> "EXIT W";
+                default    -> "EXIT";
+            };
+        }
         if (content instanceof Item)      return ((Item) content).getName();
         if (content instanceof Monsters)  return ((Monsters) content).getName();
         if (content instanceof Creatures) return ((Creatures) content).getName();
@@ -172,7 +184,7 @@ public class LocationView extends GridPane implements View {
     }
 
     private String getCellStyle(Object content) {
-        if (content instanceof Exit)      return "-fx-text-fill: #ffdd44; -fx-font-size: 34; -fx-font-weight: bold;";
+        if (content instanceof Exit)      return "-fx-text-fill: #ffdd44; -fx-font-size: 18; -fx-font-weight: bold;";
         if (content instanceof Item)      return "-fx-text-fill: #44ddaa; -fx-font-size: 10;";
         if (content instanceof Monsters)  return "-fx-text-fill: #ff4444; -fx-font-size: 10;";
         if (content instanceof Creatures) return "-fx-text-fill: #44aaff; -fx-font-size: 10;";

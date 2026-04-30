@@ -68,10 +68,7 @@ public class DungeonMapModel extends GameMapModel {
         throneRoom.addMonster(new Dragon("DarkLord", "the final boss — master of the dungeon", throneRoom));
         tunnel.addMonster(new Dwarfs("Sneaky", "lurks in the shadows",     tunnel));
 
-        // --- Ajout des PNJ ---
-        entrance.addNPC(new Guide("OldGhost",  "the ghost of a former adventurer", entrance, "Beware the DarkLord... he destroyed us all."));
-        armory.addNPC(new Trader("BlackSmith", "a mysterious trader",              armory,   new IronSword()));
-        prison.addNPC(new Healer("Prisoner",   "a wounded prisoner",               prison,   20));
+        // --- PNJ desactive (pas utilise dans le mode UI pour le moment) ---
 
         // --- Ajout des lieux a la liste ---
         this.locations.add(entrance);

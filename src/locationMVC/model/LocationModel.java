@@ -52,7 +52,7 @@ public class LocationModel implements Model {
         List<Object> elements = new ArrayList<>();
         elements.addAll(location.getObjects());
         elements.addAll(location.getMonsters());
-        elements.addAll(location.getNPCs());
+        // NPCs desactive: pas implemente + ca surcharge la carte
         Collections.shuffle(elements);
 
         // Cases interieures disponibles (hors bords).
@@ -209,6 +209,27 @@ public class LocationModel implements Model {
         }
 
         return null;
+    }
+
+    public boolean removeMonsterFromGrid(Monsters monster) {
+        if (monster == null) return false;
+
+        boolean removed = false;
+
+        // Retire du domaine (liste de la location)
+        removed |= location.getMonsters().remove(monster);
+
+        // Retire aussi de la grille (au cas ou il est pose sur une case)
+        for (int r = 0; r < GRID_SIZE; r++) {
+            for (int c = 0; c < GRID_SIZE; c++) {
+                if (grid[r][c] == monster) {
+                    grid[r][c] = null;
+                    removed = true;
+                }
+            }
+        }
+
+        return removed;
     }
 
     // --- Delegue a Location ---

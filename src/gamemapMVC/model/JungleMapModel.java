@@ -67,10 +67,7 @@ public class JungleMapModel extends GameMapModel {
         start.addMonster(new Dragon("Bo",           "i am sick",      start));
         start.addMonster(new Trolls("Bl",           "i am sick",      start));
 
-        // --- Ajout des PNJ ---
-        start.addNPC(new Guide("guide",   " i'm the guide ",  start, "salut"));
-        start.addNPC(new Healer("healer", " i'm the giving ", start, 12));
-        start.addNPC(new Trader("trader", " i'm the trader ", start, new Apple()));
+        // --- PNJ desactive (pas utilise dans le mode UI pour le moment) ---
 
         // --- Ajout des lieux a la liste ---
         this.locations.add(village);
