@@ -249,10 +249,12 @@ public class UiGameEngineController extends mvc.Controller {
                 double h = Math.max(1.0, center.getHeight());
                 double target = Math.min(w, h);
 
-                // retire un peu pour le padding et les gaps
-                double pad = 30;
-                double gaps = (9 - 1) * 2;
+                // Retire padding + gaps pour garder une taille proportionnee.
+                // Puis on limite la taille max pour eviter une map "gigante" sur grand ecran.
+                double pad = 80; // marge globale (StackPane + padding interne de la map)
+                double gaps = (9 - 1) * Math.max(0.0, lv.getHgap());
                 double size = (target - pad - gaps) / 9.0;
+                size = Math.max(60, Math.min(140, size));
 
                 lv.setCellSize(size);
                 locationController.refresh();
