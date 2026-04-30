@@ -55,6 +55,7 @@ public class MoveCommandView extends VBox implements View {
 
         getChildren().addAll(grid, changeLocationButton);
 
+        // Cache par defaut: il apparait seulement quand on est pres d'une sortie.
         hideChangeLocationButton();
     }
 

@@ -22,7 +22,7 @@ import java.util.Map;
 public class LocationView extends GridPane implements View {
 
     private static final int GRID_SIZE = 9;
-    private static final int CELL_SIZE = 88;
+    private static final int CELL_SIZE = 110;
 
     @FunctionalInterface
     public interface CellContentProvider {
@@ -127,8 +127,8 @@ public class LocationView extends GridPane implements View {
             Image img = resolveImage(content);
             if (img != null) {
                 ImageView iv = new ImageView(img);
-                iv.setFitWidth(62);
-                iv.setFitHeight(62);
+                iv.setFitWidth(78);
+                iv.setFitHeight(78);
                 iv.setPreserveRatio(true);
                 iv.setSmooth(true);
                 cell.getChildren().add(iv);
@@ -146,16 +146,16 @@ public class LocationView extends GridPane implements View {
         if (isPlayerHere) {
             if (playerImage != null) {
                 ImageView hero = new ImageView(playerImage);
-                hero.setFitWidth(44);
-                hero.setFitHeight(44);
+                hero.setFitWidth(58);
+                hero.setFitHeight(58);
                 hero.setPreserveRatio(true);
                 hero.setSmooth(true);
-                StackPane.setAlignment(hero, Pos.TOP_LEFT);
+                StackPane.setAlignment(hero, Pos.CENTER);
                 cell.getChildren().add(hero);
             } else {
                 Label player = new Label("🙂");
                 player.setStyle("-fx-font-size: 18;");
-                StackPane.setAlignment(player, Pos.TOP_LEFT);
+                StackPane.setAlignment(player, Pos.CENTER);
                 cell.getChildren().add(player);
             }
         }
@@ -172,7 +172,7 @@ public class LocationView extends GridPane implements View {
     }
 
     private String getCellStyle(Object content) {
-        if (content instanceof Exit)      return "-fx-text-fill: #ffdd44; -fx-font-size: 20;";
+        if (content instanceof Exit)      return "-fx-text-fill: #ffdd44; -fx-font-size: 34; -fx-font-weight: bold;";
         if (content instanceof Item)      return "-fx-text-fill: #44ddaa; -fx-font-size: 10;";
         if (content instanceof Monsters)  return "-fx-text-fill: #ff4444; -fx-font-size: 10;";
         if (content instanceof Creatures) return "-fx-text-fill: #44aaff; -fx-font-size: 10;";

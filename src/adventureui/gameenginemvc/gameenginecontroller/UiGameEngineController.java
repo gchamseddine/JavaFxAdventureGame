@@ -36,6 +36,7 @@ import javafx.scene.control.ChoiceDialog;
 import javafx.scene.control.Label;
 import locationMVC.model.LocationModel;
 import locationMVC.controller.LocationController;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import oldgame.domain.character.combatants.monsters.Monsters;
@@ -111,7 +112,7 @@ public class UiGameEngineController extends mvc.Controller {
         }
         locationController.start();
 
-        var refresh = (javafx.event.EventHandler<ActionEvent>) e -> locationController.refresh();
+        var refreshOnly = (javafx.event.EventHandler<ActionEvent>) e -> locationController.refresh();
 
         // Panneaux (heros toujours visible, monstre seulement si proche)
         HeroView heroView = new HeroView();
@@ -124,15 +125,12 @@ public class UiGameEngineController extends mvc.Controller {
         // Commandes de jeu
         MoveCommandView moveView = new MoveCommandView();
         MoveCommandController moveController = new MoveCommandController(hero, locationModel, moveView);
-        hookMoveRefresh(moveView, e -> {
-            refresh.handle(e);
-        });
 
         WiredAttack attack = GameplayWiring.wireAttack(hero, monster);
         AttackCommandView attackView = attack.attackView;
         AttackCommandController attackController = attack.attackController;
 
-        TakeCommandView takeView = GameplayWiring.wireTake(hero, locationModel, refresh);
+        TakeCommandView takeView = GameplayWiring.wireTake(hero, locationModel, refreshOnly);
         BagModel bagModel = new BagModel(hero.getBag());
         BagCommandView bagView = GameplayWiring.wireBag(stage, bagModel, hero);
 
@@ -199,22 +197,21 @@ public class UiGameEngineController extends mvc.Controller {
         // initial
         updateEncounter.run();
 
-        // a chaque deplacement dans la grille, on refresh la carte + rencontre
-        moveView.getNorthButton().addEventHandler(ActionEvent.ACTION, e -> updateEncounter.run());
-        moveView.getSouthButton().addEventHandler(ActionEvent.ACTION, e -> updateEncounter.run());
-        moveView.getWestButton().addEventHandler(ActionEvent.ACTION, e -> updateEncounter.run());
-        moveView.getEastButton().addEventHandler(ActionEvent.ACTION, e -> updateEncounter.run());
-        moveView.getNorthWestButton().addEventHandler(ActionEvent.ACTION, e -> updateEncounter.run());
-        moveView.getNorthEastButton().addEventHandler(ActionEvent.ACTION, e -> updateEncounter.run());
-        moveView.getSouthWestButton().addEventHandler(ActionEvent.ACTION, e -> updateEncounter.run());
-        moveView.getSouthEastButton().addEventHandler(ActionEvent.ACTION, e -> updateEncounter.run());
+        // Apres chaque deplacement : on refresh la carte + on met a jour la rencontre.
+        var afterMove = (javafx.event.EventHandler<ActionEvent>) e -> {
+            locationController.refresh();
+            updateEncounter.run();
+        };
+        hookMoveRefresh(moveView, afterMove);
 
         VBox leftPanel = new VBox(15, heroView, monsterSlot);
         leftPanel.setStyle("-fx-padding: 10;");
         leftPanel.setMaxWidth(300);
 
         view.setLeft(leftPanel);
-        view.setCenter(locationController.getLocationView());
+        StackPane center = new StackPane(locationController.getLocationView());
+        center.setStyle("-fx-padding: 10;");
+        view.setCenter(center);
         view.setRight(commands);
     }
 
