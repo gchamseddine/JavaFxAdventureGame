@@ -405,12 +405,24 @@ public final class GeneralLanguageSettings {
         EN.put("launcher.option_graphic", "2) Graphic (JavaFX)");
         EN.put("launcher.prompt", "> ");
         EN.put("launcher.invalid", "Invalid choice. Type 1 or 2.");
+        EN.put("ui.hero_choice.title", "Hero selection");
+        EN.put("ui.hero_choice.header", "Choose your hero");
+        EN.put("ui.hero_choice.content", "Class:");
+        EN.put("ui.map_choice.title", "Map selection");
+        EN.put("ui.map_choice.header", "Choose a map");
+        EN.put("ui.map_choice.content", "Map:");
 
         FR.put("launcher.title", "Choisissez le mode de jeu :");
         FR.put("launcher.option_console", "1) Console (Text UI)");
         FR.put("launcher.option_graphic", "2) Graphique (JavaFX)");
         FR.put("launcher.prompt", "> ");
         FR.put("launcher.invalid", "Choix invalide. Tapez 1 ou 2.");
+        FR.put("ui.hero_choice.title", "Choix du héros");
+        FR.put("ui.hero_choice.header", "Choisissez votre héros");
+        FR.put("ui.hero_choice.content", "Classe :");
+        FR.put("ui.map_choice.title", "Choix de la map");
+        FR.put("ui.map_choice.header", "Choisissez une map");
+        FR.put("ui.map_choice.content", "Map :");
     }
 
     private GeneralLanguageSettings() {}

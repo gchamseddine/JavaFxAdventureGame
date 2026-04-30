@@ -88,7 +88,8 @@ public class ModeSelectorController extends Controller {
         UiGameEngineModel engineModel = new UiGameEngineModel();
         UiGameEngineView engineView = new UiGameEngineView();
         UiGameEngineController engine = new UiGameEngineController(engineModel, engineView);
-        engine.start(stage);
+        boolean started = engine.start(stage);
+        if (!started) return;
 
         BackgroundMusic.startLoop(0.25);
         stage.setOnHidden(ev -> BackgroundMusic.stop());

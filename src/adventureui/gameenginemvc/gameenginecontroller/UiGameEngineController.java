@@ -27,6 +27,7 @@ import adventureui.gameplay.commandgui.savecommandmvc.savecommandView.SaveComman
 import adventureui.items.bagMVC.bagModel.BagModel;
 import oldgame.domain.util.GameLog;
 import persistence.halloffame.HallOfFamePersistence;
+import languagesettings.GeneralLanguageSettings;
 import gamemapMVC.model.DungeonMapModel;
 import gamemapMVC.model.GameMapModel;
 import gamemapMVC.model.JungleMapModel;
@@ -75,13 +76,19 @@ public class UiGameEngineController extends mvc.Controller {
         return view;
     }
 
-    public void start(Stage stage) {
+    public boolean start(Stage stage) {
         if (stage == null) {
             throw new IllegalArgumentException("stage required");
         }
 
         GameMapModel chosenMap = promptMap();
+        if (chosenMap == null) {
+            return false;
+        }
         HeroKind kind = promptHeroKind();
+        if (kind == null) {
+            return false;
+        }
         model.resetWorld(kind, chosenMap);
 
         HeroesModel hero = model.getHeroModel();
@@ -109,6 +116,7 @@ public class UiGameEngineController extends mvc.Controller {
         stage.show();
 
         GameLog.setSink(msg -> javafx.application.Platform.runLater(() -> view.appendLog(msg)));
+        return true;
     }
 
     private void wireScene(Stage stage, HeroesModel hero, LocationModel locationModel) {
@@ -351,10 +359,10 @@ public class UiGameEngineController extends mvc.Controller {
 
     private HeroKind promptHeroKind() {
         ChoiceDialog<HeroKind> dialog = new ChoiceDialog<>(HeroKind.WARRIOR, List.of(HeroKind.WARRIOR, HeroKind.MAGE, HeroKind.ASSASSIN));
-        dialog.setTitle("Choix du héros");
-        dialog.setHeaderText("Choisissez votre héros");
-        dialog.setContentText("Classe :");
-        return dialog.showAndWait().orElse(HeroKind.WARRIOR);
+        dialog.setTitle(GeneralLanguageSettings.text("ui.hero_choice.title"));
+        dialog.setHeaderText(GeneralLanguageSettings.text("ui.hero_choice.header"));
+        dialog.setContentText(GeneralLanguageSettings.text("ui.hero_choice.content"));
+        return dialog.showAndWait().orElse(null);
     }
 
     private GameMapModel promptMap() {
@@ -362,11 +370,12 @@ public class UiGameEngineController extends mvc.Controller {
         // On passe donc par une liste de noms, puis on reconstruit le bon modele.
         List<String> names = List.of("JUNGLE", "DUNGEON");
         ChoiceDialog<String> dialog = new ChoiceDialog<>(names.get(0), names);
-        dialog.setTitle("Choix de la map");
-        dialog.setHeaderText("Choisissez une map");
-        dialog.setContentText("Map :");
+        dialog.setTitle(GeneralLanguageSettings.text("ui.map_choice.title"));
+        dialog.setHeaderText(GeneralLanguageSettings.text("ui.map_choice.header"));
+        dialog.setContentText(GeneralLanguageSettings.text("ui.map_choice.content"));
 
-        String picked = dialog.showAndWait().orElse(names.get(0));
+        String picked = dialog.showAndWait().orElse(null);
+        if (picked == null) return null;
         if ("DUNGEON".equalsIgnoreCase(picked)) {
             return new DungeonMapModel();
         }
