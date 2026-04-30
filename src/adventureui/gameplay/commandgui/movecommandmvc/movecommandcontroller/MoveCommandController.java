@@ -34,6 +34,12 @@ public class MoveCommandController extends Controller {
         return moveModel().getLocationModel();
     }
 
+    public boolean tryChangeLocation() {
+        boolean ok = moveModel().changeLocation();
+        reset();
+        return ok;
+    }
+
     public void reset() {
         if (!hero.isAlive()) {
             view.hide();
@@ -85,10 +91,8 @@ public class MoveCommandController extends Controller {
             updateChangeLocationButton();
         });
 
-        view.getChangeLocationButton().setOnAction(e -> {
-            moveModel().changeLocation();
-            reset();
-        });
+        // Le changement de location est gere par le moteur UI (pour recabler la scene correctement).
+        // Ici on ne met pas de handler pour eviter un double appel.
     }
 
     private void updateChangeLocationButton() {

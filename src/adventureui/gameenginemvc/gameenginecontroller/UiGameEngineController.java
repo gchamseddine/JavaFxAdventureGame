@@ -168,10 +168,12 @@ public class UiGameEngineController extends mvc.Controller {
         commands.setMaxWidth(220);
 
         // Changement de salle : on reconstruit tout ce qui depend du LocationModel.
-        moveView.getChangeLocationButton().addEventHandler(ActionEvent.ACTION, e -> {
+        moveView.getChangeLocationButton().setOnAction(e -> {
             // Evite de recabler "au milieu" de l'event handler (ca peut geler selon les machines).
             Platform.runLater(() -> {
-                moveController.reset();
+                boolean changed = moveController.tryChangeLocation();
+                if (!changed) return;
+
                 model.changeLocation(hero.getCurrentLocation());
                 wireScene(stage, hero, model.getLocationModel());
                 view.requestFocus();
