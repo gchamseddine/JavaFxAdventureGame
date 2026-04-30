@@ -63,7 +63,6 @@ public class DungeonMapModel extends GameMapModel {
         crypt.addMonster(new Dwarfs("Grimstone", "an undead dwarf",       crypt));
         crypt.addMonster(new Trolls("Bonecrusher", "a troll made of bones", crypt));
         armory.addMonster(new Dwarfs("Ironblood", "a fierce dwarf guard",  armory));
-        laboratory.addMonster(new Dragon("Shadowfang", "a shadow dragon",  laboratory));
         prison.addMonster(new Trolls("Rotjaw", "a massive prison troll",   prison));
         throneRoom.addMonster(new Dragon("DarkLord", "the final boss — master of the dungeon", throneRoom));
         tunnel.addMonster(new Dwarfs("Sneaky", "lurks in the shadows",     tunnel));

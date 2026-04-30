@@ -32,14 +32,17 @@ import javafx.event.ActionEvent;
 import javafx.geometry.Rectangle2D;
 import javafx.stage.Screen;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.ChoiceDialog;
 import javafx.scene.control.Label;
+import javafx.beans.binding.Bindings;
 import locationMVC.model.LocationModel;
 import locationMVC.controller.LocationController;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import oldgame.domain.character.combatants.monsters.Monsters;
+import oldgame.domain.character.combatants.monsters.Dragon;
 
 import java.util.List;
 
@@ -201,6 +204,13 @@ public class UiGameEngineController extends mvc.Controller {
 
                 Monsters m = locationModel.getNearbyMonster();
                 if (m != null && !m.isAlive()) {
+                    // Victoire si c'est le boss final (Dragon)
+                    if (m instanceof Dragon) {
+                        Alert a = new Alert(Alert.AlertType.INFORMATION);
+                        a.setHeaderText(null);
+                        a.setContentText("VICTORY! Game completed.");
+                        a.showAndWait();
+                    }
                     locationModel.removeMonsterFromGrid(m);
                 }
 
@@ -226,6 +236,22 @@ public class UiGameEngineController extends mvc.Controller {
         view.setLeft(leftPanel);
         StackPane center = new StackPane(locationController.getLocationView());
         center.setStyle("-fx-padding: 10;");
+
+        // Fait grossir/reduire la carte pour occuper la zone centrale.
+        // On garde le ratio (scale identique en X/Y).
+        if (locationController.getLocationView() instanceof locationMVC.view.LocationView lv) {
+            var scale = Bindings.createDoubleBinding(() -> {
+                double w = Math.max(1.0, center.getWidth());
+                double h = Math.max(1.0, center.getHeight());
+                double sx = w / Math.max(1.0, lv.basePixelWidth());
+                double sy = h / Math.max(1.0, lv.basePixelHeight());
+                // on evite de depasser trop (padding etc.)
+                return Math.max(0.1, Math.min(sx, sy));
+            }, center.widthProperty(), center.heightProperty());
+
+            lv.scaleXProperty().bind(scale);
+            lv.scaleYProperty().bind(scale);
+        }
         view.setCenter(center);
         view.setRight(commands);
     }

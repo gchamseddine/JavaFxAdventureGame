@@ -46,6 +46,22 @@ public class LocationView extends GridPane implements View {
         applyTheme();
     }
 
+    public double basePixelWidth() {
+        // Largeur "naturelle" de la grille (sans scale) : cellules + gaps + padding.
+        double cells = GRID_SIZE * CELL_SIZE;
+        double gaps = (GRID_SIZE - 1) * getHgap();
+        double pad = getPadding() == null ? 0 : (getPadding().getLeft() + getPadding().getRight());
+        return cells + gaps + pad;
+    }
+
+    public double basePixelHeight() {
+        // Hauteur "naturelle" de la grille (sans scale) : cellules + gaps + padding.
+        double cells = GRID_SIZE * CELL_SIZE;
+        double gaps = (GRID_SIZE - 1) * getVgap();
+        double pad = getPadding() == null ? 0 : (getPadding().getTop() + getPadding().getBottom());
+        return cells + gaps + pad;
+    }
+
     private void lockGridGeometry() {
         // Force une grille uniforme : meme taille pour chaque case,
         // sinon GridPane peut "tricher" en fonction du contenu (labels/images).
@@ -166,7 +182,7 @@ public class LocationView extends GridPane implements View {
 
     private String getCellText(Object content) {
         if (content instanceof Exit exit) {
-            // Emoji 🚪 n'est pas fiable sur Windows, on met un texte clair.
+            // Emoji  n'est pas fiable sur Windows, on met un texte clair.
             Direction d = exit.getExit();
             if (d == null) return "EXIT";
             return switch (d) {

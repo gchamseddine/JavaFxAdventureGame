@@ -64,7 +64,6 @@ public class JungleMapModel extends GameMapModel {
         village.addMonster(new Trolls("Gaga",       "i am a monster", village));
         cavern.addMonster(new Dwarfs("BriBri",      "i am sick",      cavern));
         start.addMonster(new Dwarfs("Br",           "i am sick",      start));
-        start.addMonster(new Dragon("Bo",           "i am sick",      start));
         start.addMonster(new Trolls("Bl",           "i am sick",      start));
 
         // --- PNJ desactive (pas utilise dans le mode UI pour le moment) ---
