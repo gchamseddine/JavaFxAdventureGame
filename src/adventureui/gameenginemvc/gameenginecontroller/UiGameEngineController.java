@@ -146,7 +146,8 @@ public class UiGameEngineController extends mvc.Controller {
         }
         locationController.start();
 
-        var refreshOnly = (javafx.event.EventHandler<ActionEvent>) e -> locationController.refresh();
+        javafx.event.EventHandler<ActionEvent> refreshOnly =
+            (javafx.event.EventHandler<ActionEvent>) e -> locationController.refresh();
 
         // Panneaux (heros toujours visible, monstre seulement si proche)
         HeroView heroView = new HeroView();
@@ -210,7 +211,8 @@ public class UiGameEngineController extends mvc.Controller {
             // IMPORTANT: on prend l'exit depuis le model courant du move controller
             // (evite les desync si la reference de LocationModel change).
             Exit nearbyExit = moveController.getLocationModel().getNearbyExit();
-            if (nearbyExit instanceof UiSecretCodeExit uiExit && uiExit.needsCode()) {
+            if (nearbyExit instanceof UiSecretCodeExit && ((UiSecretCodeExit) nearbyExit).needsCode()) {
+                UiSecretCodeExit uiExit = (UiSecretCodeExit) nearbyExit;
                 TextInputDialog d = new TextInputDialog();
                 d.setTitle("Secret code");
                 d.setHeaderText("This door needs a secret code");
@@ -292,7 +294,7 @@ public class UiGameEngineController extends mvc.Controller {
         updateEncounter.run();
 
         // Apres chaque deplacement : on refresh la carte + on met a jour la rencontre.
-        var afterMove = (javafx.event.EventHandler<ActionEvent>) e -> {
+        javafx.event.EventHandler<ActionEvent> afterMove = (javafx.event.EventHandler<ActionEvent>) e -> {
             locationController.refresh();
             updateEncounter.run();
         };
@@ -309,7 +311,8 @@ public class UiGameEngineController extends mvc.Controller {
 
         // Fait grossir/reduire la carte pour occuper la zone centrale
         // en recalculant la taille des cases (plus fiable qu'un scale transform).
-        if (locationController.getLocationView() instanceof locationMVC.view.LocationView lv) {
+        if (locationController.getLocationView() instanceof locationMVC.view.LocationView) {
+            locationMVC.view.LocationView lv = (locationMVC.view.LocationView) locationController.getLocationView();
             StackPane.setAlignment(lv, Pos.CENTER);
 
             Runnable resizeGrid = () -> {
