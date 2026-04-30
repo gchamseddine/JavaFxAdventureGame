@@ -146,8 +146,7 @@ public class UiGameEngineController extends mvc.Controller {
         }
         locationController.start();
 
-        javafx.event.EventHandler<ActionEvent> refreshOnly =
-            (javafx.event.EventHandler<ActionEvent>) e -> locationController.refresh();
+        var refreshOnly = (javafx.event.EventHandler<ActionEvent>) e -> locationController.refresh();
 
         // Panneaux (heros toujours visible, monstre seulement si proche)
         HeroView heroView = new HeroView();
@@ -294,7 +293,7 @@ public class UiGameEngineController extends mvc.Controller {
         updateEncounter.run();
 
         // Apres chaque deplacement : on refresh la carte + on met a jour la rencontre.
-        javafx.event.EventHandler<ActionEvent> afterMove = (javafx.event.EventHandler<ActionEvent>) e -> {
+        var afterMove = (javafx.event.EventHandler<ActionEvent>) e -> {
             locationController.refresh();
             updateEncounter.run();
         };
