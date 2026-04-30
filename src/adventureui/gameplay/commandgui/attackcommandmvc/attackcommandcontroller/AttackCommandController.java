@@ -95,8 +95,8 @@ public class AttackCommandController extends Controller {
         }
 
         if (model.isHeroDead()) {
-            heroDeadProperty.set(true);
             view.displayHeroDead();
+            heroDeadProperty.set(true);
             HallOfFamePersistence.record(hero.getHero());
         }
 

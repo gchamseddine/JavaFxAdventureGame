@@ -25,6 +25,10 @@ import adventureui.gameplay.commandgui.savecommandmvc.savecommandController.Save
 import adventureui.gameplay.commandgui.savecommandmvc.savecommandModel.SaveCommandModel;
 import adventureui.gameplay.commandgui.savecommandmvc.savecommandView.SaveCommandView;
 import adventureui.items.bagMVC.bagModel.BagModel;
+import audio.BackgroundMusic;
+import launcherfx.ModeSelectorController;
+import launcherfx.ModeSelectorModel;
+import launcherfx.ModeSelectorView;
 import oldgame.domain.util.GameLog;
 import persistence.halloffame.HallOfFamePersistence;
 import languagesettings.GeneralLanguageSettings;
@@ -286,6 +290,25 @@ public class UiGameEngineController extends mvc.Controller {
 
                 locationController.refresh();
                 updateEncounter.run();
+            });
+
+            attackController.heroDeadProperty().addListener((obs, oldV, newV) -> {
+                if (!Boolean.TRUE.equals(newV)) return;
+
+                moveView.setDisable(true);
+                attackView.setDisable(true);
+                bagView.setDisable(true);
+                takeView.setDisable(true);
+                saveView.setDisable(true);
+                loadView.setDisable(true);
+                quitView.setDisable(true);
+
+                Alert a = new Alert(Alert.AlertType.INFORMATION);
+                a.setHeaderText(null);
+                a.setContentText("GAME OVER");
+                a.showAndWait();
+                BackgroundMusic.stop();
+                new ModeSelectorController(new ModeSelectorModel(), new ModeSelectorView()).start(stage);
             });
         }
 
