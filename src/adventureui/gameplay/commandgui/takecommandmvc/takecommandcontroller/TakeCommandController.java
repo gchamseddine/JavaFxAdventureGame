@@ -3,6 +3,7 @@ package adventureui.gameplay.commandgui.takecommandmvc.takecommandcontroller;
 import adventureui.combatantsmvc.heroesmvc.heroesmodel.HeroesModel;
 import adventureui.gameplay.commandgui.takecommandmvc.takecommandmodel.TakeCommandModel;
 import adventureui.gameplay.commandgui.takecommandmvc.takecommandview.TakeCommandView;
+import languagesettings.GeneralLanguageSettings;
 import locationMVC.model.LocationModel;
 import mvc.Controller;
 
@@ -33,7 +34,7 @@ public class TakeCommandController extends Controller {
         }
 
         if (model.isTakeSucceeded()) {
-            view.displayTakeSuccess(model.getTakenItem().getName());
+            view.displayTakeSuccess(GeneralLanguageSettings.itemName(model.getTakenItem()));
         }
     }
 
