@@ -26,6 +26,7 @@ import adventureui.gameplay.commandgui.savecommandmvc.savecommandModel.SaveComma
 import adventureui.gameplay.commandgui.savecommandmvc.savecommandView.SaveCommandView;
 import adventureui.items.bagMVC.bagModel.BagModel;
 import oldgame.domain.util.GameLog;
+import persistence.halloffame.HallOfFamePersistence;
 import gamemapMVC.model.DungeonMapModel;
 import gamemapMVC.model.GameMapModel;
 import gamemapMVC.model.JungleMapModel;
@@ -246,10 +247,16 @@ public class UiGameEngineController extends mvc.Controller {
                 if (m != null && !m.isAlive()) {
                     // Victoire si c'est le boss final (Dragon)
                     if (m instanceof Dragon) {
+                        int score = HallOfFamePersistence.calculateScore(hero.getHero());
+                        HallOfFamePersistence.record(hero.getHero());
+
                         Alert a = new Alert(Alert.AlertType.INFORMATION);
                         a.setHeaderText(null);
-                        a.setContentText("VICTORY! Game completed.");
+                        a.setContentText("VICTORY! Game completed.\n\nYour score: " + score);
                         a.showAndWait();
+
+                        stage.close();
+                        return;
                     }
                     locationModel.removeMonsterFromGrid(m);
                 }
@@ -314,7 +321,6 @@ public class UiGameEngineController extends mvc.Controller {
 
         if ("JUNGLE".equals(name)) {
             return "JUNGLE\n"
-                + "- DragonLairZone -> Bigcave : 13445\n"
                 + "- Losttemple -> rootcavern : 1234\n"
                 + "- village -> DragonLairZone : 2313\n"
                 + "- tower -> Mirage : 234\n";

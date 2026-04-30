@@ -35,7 +35,6 @@ public class JungleMapModel extends GameMapModel {
         Location start      = new Location("tower",          "this is the starting's point of the game");
 
         // --- Ajout des sorties ---
-        dragonLair.addExits(cave.getName(),    new UiSecretCodeExit(Direction.NORTH, cave,       13445));
         cave.addExits(oasis.getName(),         new SimpleExit(Direction.WEST,      oasis));
         oasis.addExits(temple.getName(),       new SimpleExit(Direction.SOUTH,     temple));
         temple.addExits(cavern.getName(),      new UiSecretCodeExit(Direction.EAST,  cavern,     1234));

@@ -62,7 +62,8 @@ public final class HallOfFamePersistence {
         return list;
     }
 
-    private static int calculateScore(Heroes hero) {
+    public static int calculateScore(Heroes hero) {
+        if (hero == null) return 0;
         return hero.getLevel() * 1000
                 + hero.getXP()
                 + hero.getCurrentHealth() * 5
