@@ -241,23 +241,5 @@ public class UiGameEngineController extends mvc.Controller {
         }
         return new JungleMapModel();
     }
-
-    public void wire(Stage stage, HeroesModel hero, MonstersModel monster, LocationModel locationModel) {
-        HeroMonsterPanels panels = GameplayWiring.wireHeroAndMonster(hero, monster);
-
-        MoveCommandView moveView = new MoveCommandView();
-        new MoveCommandController(hero, locationModel, moveView);
-
-        WiredAttack attack = GameplayWiring.wireAttack(hero, monster);
-        AttackCommandView attackView = attack.attackView;
-
-        QuitCommandView quitView = GameplayWiring.wireQuit(stage).quitView;
-
-        HBox top = new HBox(20, panels.heroView, panels.monsterView);
-        VBox bottom = new VBox(10, moveView, attackView, quitView);
-
-        view.setCenter(top);
-        view.setBottom(bottom);
-    }
 }
 
