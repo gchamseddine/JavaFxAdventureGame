@@ -1,4 +1,4 @@
-package adventureui.gameplay.commandgui.savecommandmvc.saveCommandModel;
+package adventureui.gameplay.commandgui.savecommandmvc.savecommandModel;
 
 import adventureui.gameplay.commandgui.MyCommand;
 

@@ -158,26 +158,19 @@ public class UiGameEngineController extends mvc.Controller {
     }
 
     private GameMapModel promptMap() {
-        List<GameMapModel> maps = List.of(new JungleMapModel(), new DungeonMapModel());
-        ChoiceDialog<GameMapModel> dialog = new ChoiceDialog<>(maps.get(0), maps);
+        // Note: ChoiceDialog n'a pas setConverter dans certaines versions JavaFX.
+        // On passe donc par une liste de noms, puis on reconstruit le bon modele.
+        List<String> names = List.of("JUNGLE", "DUNGEON");
+        ChoiceDialog<String> dialog = new ChoiceDialog<>(names.get(0), names);
         dialog.setTitle("Choix de la map");
         dialog.setHeaderText("Choisissez une map");
         dialog.setContentText("Map :");
 
-        // Affichage plus lisible que "gamemapMVC.model.JungleMapModel@..."
-        dialog.setConverter(new javafx.util.StringConverter<>() {
-            @Override
-            public String toString(GameMapModel m) {
-                return m == null ? "" : m.getNameOfMap();
-            }
-            @Override
-            public GameMapModel fromString(String s) {
-                // Pas utilise par ChoiceDialog
-                return null;
-            }
-        });
-
-        return dialog.showAndWait().orElse(maps.get(0));
+        String picked = dialog.showAndWait().orElse(names.get(0));
+        if ("DUNGEON".equalsIgnoreCase(picked)) {
+            return new DungeonMapModel();
+        }
+        return new JungleMapModel();
     }
 
     public void wire(Stage stage, HeroesModel hero, MonstersModel monster, LocationModel locationModel) {
