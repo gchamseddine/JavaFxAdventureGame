@@ -44,7 +44,6 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import oldgame.domain.character.combatants.monsters.Monsters;
 import oldgame.domain.character.combatants.monsters.Dragon;
-import javafx.application.Platform;
 
 import java.util.List;
 
@@ -169,15 +168,12 @@ public class UiGameEngineController extends mvc.Controller {
 
         // Changement de salle : on reconstruit tout ce qui depend du LocationModel.
         moveView.getChangeLocationButton().setOnAction(e -> {
-            // Evite de recabler "au milieu" de l'event handler (ca peut geler selon les machines).
-            Platform.runLater(() -> {
-                boolean changed = moveController.tryChangeLocation();
-                if (!changed) return;
+            boolean changed = moveController.tryChangeLocation();
+            if (!changed) return;
 
-                model.changeLocation(hero.getCurrentLocation());
-                wireScene(stage, hero, model.getLocationModel());
-                view.requestFocus();
-            });
+            // Recable l'UI sur la nouvelle location.
+            wireScene(stage, hero, moveController.getLocationModel());
+            view.requestFocus();
         });
 
         // Mise a jour du monstre affiche (proximite) + cible d'attaque
