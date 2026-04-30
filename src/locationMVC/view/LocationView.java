@@ -46,11 +46,12 @@ public class LocationView extends GridPane implements View {
         applyTheme();
     }
 
-    public void setCellSize(double newCellSize) {
+    public boolean setCellSize(double newCellSize) {
         double s = Math.max(30, Math.min(260, newCellSize));
-        if (Math.abs(s - cellSize) < 0.5) return;
+        if (Math.abs(s - cellSize) < 0.5) return false;
         cellSize = s;
         lockGridGeometry();
+        return true;
     }
 
     public double getCellSize() {
