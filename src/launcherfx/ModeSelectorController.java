@@ -1,20 +1,30 @@
 package launcherfx;
 
-import adventureui.gameenginemvc.gameenginecontroller.UiGameEngineController;
-import adventureui.gameenginemvc.gameenginemodel.UiGameEngineModel;
-import adventureui.gameenginemvc.gameengineview.UiGameEngineView;
 import adventuretextui.gameenginemvc.gameenginecontroller.TextGameEngineController;
 import adventuretextui.gameenginemvc.gameenginemodel.TextGameEngineModel;
 import adventuretextui.gameenginemvc.gameengineview.TextGameEngineView;
+
+import adventureui.gameenginemvc.gameenginecontroller.UiGameEngineController;
+import adventureui.gameenginemvc.gameenginemodel.UiGameEngineModel;
+import adventureui.gameenginemvc.gameengineview.UiGameEngineView;
+
+import adventureui.gameplay.commandgui.halloffamecommandmvc.halloffamecommandController.HallOfFameCommandController;
+import adventureui.gameplay.commandgui.halloffamecommandmvc.halloffamecommandModel.HallOfFameCommandModel;
+import adventureui.gameplay.commandgui.languagecommandmvc.languagecommandController.LanguageCommandController;
+import adventureui.gameplay.commandgui.languagecommandmvc.languagecommandModel.LanguageCommandModel;
+import adventureui.gameplay.commandgui.quitcommandmvc.quitcommandcontroller.QuitCommandController;
+import adventureui.gameplay.commandgui.quitcommandmvc.quitcommandmodel.QuitCommandModel;
+
 import audio.BackgroundMusic;
 import javafx.application.Platform;
 import javafx.scene.Scene;
-import javafx.scene.layout.BorderPane;
+import javafx.scene.control.Alert;
 import javafx.scene.control.ChoiceDialog;
 import javafx.stage.Stage;
 import languagesettings.GeneralLanguageSettings;
 import mvc.Controller;
 
+import java.util.List;
 import java.util.Arrays;
 
 public class ModeSelectorController extends Controller {
@@ -43,48 +53,73 @@ public class ModeSelectorController extends Controller {
         view.getGraphicButton().setOnAction(e -> startGraphic(stage));
         view.getConfigButton().setOnAction(e -> openConfigDialog(stage));
 
+        new LanguageCommandController(
+            new LanguageCommandModel(),
+            view.getLanguageButton(),
+            stage
+        );
+
+        new HallOfFameCommandController(
+            new HallOfFameCommandModel(),
+            view.getHallButton()
+        );
+
+        new QuitCommandController(
+            new QuitCommandModel(),
+            view.getQuitButton(),
+            stage
+        );
+
+        view.getAuthorsButton().setOnAction(e -> showAuthors(stage));
+
         stage.setTitle("Game Launcher");
-        stage.setScene(new Scene(view, 420, 260));
+        stage.setScene(new Scene(view, 560, 320));
         stage.show();
     }
 
     private void startConsoleAndExit(Stage stage) {
-        // On ferme la fenetre JavaFX, puis on lance la boucle console.
         stage.close();
         Platform.exit();
-        new Thread(() -> new TextGameEngineController(new TextGameEngineModel(), new TextGameEngineView()).start())
-                .start();
+
+        new Thread(() ->
+            new TextGameEngineController(
+                new TextGameEngineModel(),
+                new TextGameEngineView()
+            ).start()
+        ).start();
     }
 
     private void startGraphic(Stage stage) {
-        // Demarre le moteur UI (JavaFX) directement.
         UiGameEngineModel engineModel = new UiGameEngineModel();
         UiGameEngineView engineView = new UiGameEngineView();
         UiGameEngineController engine = new UiGameEngineController(engineModel, engineView);
         ModeSelectorModel.ResolutionPreset preset = model.getResolutionPreset();
         if (preset == null) preset = ModeSelectorModel.ResolutionPreset.FULLSCREEN;
-        engine.start(stage, preset.getWidth(), preset.getHeight(), preset.isMaximized());
+        boolean started = engine.start(stage, preset.getWidth(), preset.getHeight(), preset.isMaximized());
+        if (!started) return;
 
         BackgroundMusic.startLoop(0.25);
         stage.setOnHidden(ev -> BackgroundMusic.stop());
     }
 
     private void openConfigDialog(Stage stage) {
-        ModeSelectorModel.ResolutionPreset current = model.getResolutionPreset();
-        if (current == null) current = ModeSelectorModel.ResolutionPreset.FULLSCREEN;
+        List<ModeSelectorModel.ResolutionPreset> options = Arrays.asList(ModeSelectorModel.ResolutionPreset.values());
+        ChoiceDialog<ModeSelectorModel.ResolutionPreset> dialog =
+            new ChoiceDialog<>(model.getResolutionPreset(), options);
+        dialog.initOwner(stage);
+        dialog.setTitle(GeneralLanguageSettings.text("launcher.config.title"));
+        dialog.setHeaderText(GeneralLanguageSettings.text("launcher.config.header"));
+        dialog.setContentText(GeneralLanguageSettings.text("launcher.config.content"));
 
-        ChoiceDialog<ModeSelectorModel.ResolutionPreset> d = new ChoiceDialog<>(
-            current,
-            Arrays.asList(ModeSelectorModel.ResolutionPreset.values())
-        );
-        d.setTitle(GeneralLanguageSettings.text("launcher.config.title"));
-        d.setHeaderText(GeneralLanguageSettings.text("launcher.config.header"));
-        d.setContentText(GeneralLanguageSettings.text("launcher.config.content"));
+        dialog.showAndWait().ifPresent(model::setResolutionPreset);
+    }
 
-        ModeSelectorModel.ResolutionPreset chosen = d.showAndWait().orElse(null);
-        if (chosen != null) {
-            model.setResolutionPreset(chosen);
-        }
+    private void showAuthors(Stage stage) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.initOwner(stage);
+        alert.setHeaderText(null);
+        alert.setTitle(GeneralLanguageSettings.text("authors.title"));
+        alert.setContentText(GeneralLanguageSettings.text("authors.content"));
+        alert.showAndWait();
     }
 }
-
