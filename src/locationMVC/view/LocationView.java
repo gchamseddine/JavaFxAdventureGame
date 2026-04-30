@@ -12,7 +12,9 @@ import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.RowConstraints;
 import javafx.scene.layout.StackPane;
 
 import java.util.Map;
@@ -39,7 +41,29 @@ public class LocationView extends GridPane implements View {
         this.setHgap(2);
         this.setVgap(2);
         this.setPadding(new Insets(10));
+        lockGridGeometry();
         applyTheme();
+    }
+
+    private void lockGridGeometry() {
+        // Force une grille uniforme : meme taille pour chaque case,
+        // sinon GridPane peut "tricher" en fonction du contenu (labels/images).
+        getColumnConstraints().clear();
+        getRowConstraints().clear();
+
+        for (int i = 0; i < GRID_SIZE; i++) {
+            ColumnConstraints cc = new ColumnConstraints();
+            cc.setMinWidth(CELL_SIZE);
+            cc.setPrefWidth(CELL_SIZE);
+            cc.setMaxWidth(CELL_SIZE);
+            getColumnConstraints().add(cc);
+
+            RowConstraints rc = new RowConstraints();
+            rc.setMinHeight(CELL_SIZE);
+            rc.setPrefHeight(CELL_SIZE);
+            rc.setMaxHeight(CELL_SIZE);
+            getRowConstraints().add(rc);
+        }
     }
 
     // --- mvc.View ---
@@ -90,6 +114,8 @@ public class LocationView extends GridPane implements View {
     private StackPane buildCell(int row, int col, Object content, boolean isPlayerHere) {
         StackPane cell = new StackPane();
         cell.setPrefSize(CELL_SIZE, CELL_SIZE);
+        cell.setMinSize(CELL_SIZE, CELL_SIZE);
+        cell.setMaxSize(CELL_SIZE, CELL_SIZE);
 
         boolean isBorder = (row == 0 || row == GRID_SIZE - 1
                 || col == 0 || col == GRID_SIZE - 1);
@@ -111,6 +137,8 @@ public class LocationView extends GridPane implements View {
                 label.setWrapText(true);
                 label.setAlignment(Pos.CENTER);
                 label.setStyle(getCellStyle(content));
+                label.setMaxWidth(CELL_SIZE - 8);
+                label.setMaxHeight(CELL_SIZE - 8);
                 cell.getChildren().add(label);
             }
         }
