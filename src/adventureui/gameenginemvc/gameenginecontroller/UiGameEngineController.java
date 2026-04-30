@@ -73,11 +73,9 @@ public class UiGameEngineController extends mvc.Controller {
         wireScene(stage, hero, locationModel);
 
         stage.setTitle("Colossal Cave Adventure (UI)");
-        if (stage.getScene() == null) {
-            stage.setScene(new Scene(view, 980, 700));
-        } else {
-            stage.getScene().setRoot(view);
-        }
+        // Important: si on vient du launcher, la Scene existante est petite (ex: 420x260).
+        // On recree une Scene "propre" avec la bonne taille pour voir la carte + commandes.
+        stage.setScene(new Scene(view, 980, 700));
         stage.show();
     }
 
