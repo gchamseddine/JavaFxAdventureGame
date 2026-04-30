@@ -29,6 +29,8 @@ import gamemapMVC.model.DungeonMapModel;
 import gamemapMVC.model.GameMapModel;
 import gamemapMVC.model.JungleMapModel;
 import javafx.event.ActionEvent;
+import javafx.geometry.Rectangle2D;
+import javafx.stage.Screen;
 import javafx.scene.Scene;
 import javafx.scene.control.ChoiceDialog;
 import javafx.scene.control.Label;
@@ -80,6 +82,18 @@ public class UiGameEngineController extends mvc.Controller {
         // Important: si on vient du launcher, la Scene existante est petite (ex: 420x260).
         // On recree une Scene "propre" avec la bonne taille pour voir la carte + commandes.
         stage.setScene(new Scene(view, 980, 700));
+
+        // Fenetre redimensionnable + demarrage en "grand".
+        stage.setResizable(true);
+        stage.setMinWidth(1100);
+        stage.setMinHeight(750);
+
+        // Maximize ne marche pas toujours pareil selon OS/WM, donc on fixe aussi la taille sur l'ecran.
+        Rectangle2D bounds = Screen.getPrimary().getVisualBounds();
+        stage.setX(bounds.getMinX());
+        stage.setY(bounds.getMinY());
+        stage.setWidth(bounds.getWidth());
+        stage.setHeight(bounds.getHeight());
         stage.setMaximized(true);
         stage.show();
     }
