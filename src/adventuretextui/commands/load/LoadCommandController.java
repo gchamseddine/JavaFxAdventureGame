@@ -97,12 +97,12 @@ public class LoadCommandController extends mvc.Controller {
         hero.getModel().domainHero().unequipEquipment();
 
         Item weapon = DomainFactories.createItem(s.equippedWeaponType != null ? s.equippedWeaponType : s.equippedWeaponName);
-        if (weapon instanceof domain.items.weapons.Weapon w) {
+        if (weapon instanceof oldgame.domain.items.weapons.Weapon w) {
             hero.getModel().domainHero().equipWeapon(w);
         }
 
         Item armor = DomainFactories.createItem(s.equippedArmorType != null ? s.equippedArmorType : s.equippedArmorName);
-        if (armor instanceof domain.items.equipment.Equipment e) {
+        if (armor instanceof oldgame.domain.items.equipment.Equipment e) {
             hero.getModel().domainHero().equipEquipment(e);
         }
 

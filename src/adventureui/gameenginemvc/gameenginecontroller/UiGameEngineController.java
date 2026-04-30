@@ -14,6 +14,12 @@ import adventureui.gameplay.commandgui.movecommandmvc.movecommandcontroller.Move
 import adventureui.gameplay.commandgui.movecommandmvc.movecommandview.MoveCommandView;
 import adventureui.gameplay.commandgui.quitcommandmvc.quitcommandview.QuitCommandView;
 import adventureui.gameplay.commandgui.takecommandmvc.takecommandview.TakeCommandView;
+import adventureui.gameplay.commandgui.loadcommandmvc.loadcommandController.LoadCommandController;
+import adventureui.gameplay.commandgui.loadcommandmvc.loadcommandModel.LoadCommandModel;
+import adventureui.gameplay.commandgui.loadcommandmvc.loadcommandView.LoadCommandView;
+import adventureui.gameplay.commandgui.savecommandmvc.savecommandController.SaveCommandController;
+import adventureui.gameplay.commandgui.savecommandmvc.savecommandModel.SaveCommandModel;
+import adventureui.gameplay.commandgui.savecommandmvc.savecommandView.SaveCommandView;
 import adventureui.items.bagMVC.bagModel.BagModel;
 import gamemapMVC.model.DungeonMapModel;
 import gamemapMVC.model.GameMapModel;
@@ -103,6 +109,18 @@ public class UiGameEngineController extends mvc.Controller {
         BagModel bagModel = new BagModel(hero.getBag());
         BagCommandView bagView = GameplayWiring.wireBag(stage, bagModel, hero);
 
+        // Save / Load (pas indispensable pour jouer, mais pratique pour tester)
+        SaveCommandView saveView = new SaveCommandView();
+        new SaveCommandController(new SaveCommandModel(), saveView, hero, model.getMap(), stage);
+
+        LoadCommandView loadView = new LoadCommandView();
+        new LoadCommandController(new LoadCommandModel(), loadView, hero, model.getMap(), stage, () -> {
+            // Après un load, on doit recâbler la scène sur la location chargée
+            // (grille + monstre + take, etc.)
+            model.changeLocation(hero.getCurrentLocation());
+            wireScene(stage, hero, model.getLocationModel());
+        });
+
         QuitCommandView quitView = GameplayWiring.wireQuit(stage).quitView;
 
         VBox commands = new VBox(
@@ -112,6 +130,8 @@ public class UiGameEngineController extends mvc.Controller {
             attackView,
             bagView,
             takeView,
+            saveView,
+            loadView,
             quitView
         );
 
