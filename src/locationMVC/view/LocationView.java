@@ -5,6 +5,7 @@ import oldgame.domain.location.exits.Exit;
 import oldgame.domain.items.Item;
 import oldgame.domain.character.combatants.monsters.Monsters;
 import oldgame.domain.character.npcs.Creatures;
+import oldgame.domain.character.combatants.heroes.Assassins;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -19,7 +20,7 @@ import java.util.Map;
 public class LocationView extends GridPane implements View {
 
     private static final int GRID_SIZE = 9;
-    private static final int CELL_SIZE = 64;
+    private static final int CELL_SIZE = 88;
 
     @FunctionalInterface
     public interface CellContentProvider {
@@ -30,6 +31,9 @@ public class LocationView extends GridPane implements View {
     private String backgroundColor = "#1a1a2e";
     private String borderColor     = "#4a4a8a";
     private String emptyCellColor  = "#1a1a3a";
+
+    // --- Sprite du joueur (heros) ---
+    private Image playerImage;
 
     public LocationView() {
         this.setHgap(2);
@@ -76,6 +80,11 @@ public class LocationView extends GridPane implements View {
                 this.add(buildCell(row, col, contentProvider.getCellContent(row, col), row == playerRow && col == playerCol), col, row);
     }
 
+    public void setPlayerObject(Object playerDomain) {
+        // On essaye de reutiliser le meme resolveur d'images que pour la map.
+        this.playerImage = playerDomain == null ? null : resolveImage(playerDomain);
+    }
+
     // --- Construction d'une case ---
 
     private StackPane buildCell(int row, int col, Object content, boolean isPlayerHere) {
@@ -92,8 +101,8 @@ public class LocationView extends GridPane implements View {
             Image img = resolveImage(content);
             if (img != null) {
                 ImageView iv = new ImageView(img);
-                iv.setFitWidth(44);
-                iv.setFitHeight(44);
+                iv.setFitWidth(62);
+                iv.setFitHeight(62);
                 iv.setPreserveRatio(true);
                 iv.setSmooth(true);
                 cell.getChildren().add(iv);
@@ -107,10 +116,20 @@ public class LocationView extends GridPane implements View {
         }
 
         if (isPlayerHere) {
-            Label player = new Label("🙂");
-            player.setStyle("-fx-font-size: 18;");
-            StackPane.setAlignment(player, Pos.TOP_LEFT);
-            cell.getChildren().add(player);
+            if (playerImage != null) {
+                ImageView hero = new ImageView(playerImage);
+                hero.setFitWidth(44);
+                hero.setFitHeight(44);
+                hero.setPreserveRatio(true);
+                hero.setSmooth(true);
+                StackPane.setAlignment(hero, Pos.TOP_LEFT);
+                cell.getChildren().add(hero);
+            } else {
+                Label player = new Label("🙂");
+                player.setStyle("-fx-font-size: 18;");
+                StackPane.setAlignment(player, Pos.TOP_LEFT);
+                cell.getChildren().add(player);
+            }
         }
 
         return cell;
@@ -150,6 +169,7 @@ public class LocationView extends GridPane implements View {
 
             Map.entry(oldgame.domain.character.combatants.heroes.Warriors.class, "/ressources/images/warriors.png"),
             Map.entry(oldgame.domain.character.combatants.heroes.Mages.class, "/ressources/images/mages.png"),
+            Map.entry(Assassins.class, "/ressources/images/assassin.jpg"),
 
             Map.entry(oldgame.domain.character.combatants.monsters.Dragon.class, "/ressources/images/dragons.png"),
             Map.entry(oldgame.domain.character.combatants.monsters.Dwarfs.class, "/ressources/images/dwarfs.png"),

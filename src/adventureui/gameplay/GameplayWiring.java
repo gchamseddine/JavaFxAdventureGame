@@ -79,12 +79,14 @@ public final class GameplayWiring {
 
     public static WiredAttack wireAttack(HeroesModel hero, MonstersModel monster) {
         AttackCommandView attackView = newAttackCommandView();
-        AttackCommandController attackController = null;
-        if (hero != null && monster != null) {
-            attackController = new AttackCommandController(hero, monster, attackView);
-        } else {
+        if (hero == null) {
             attackView.hide();
+            return new WiredAttack(attackView, null);
         }
+
+        // On crée toujours le controller, meme si le monstre est null.
+        // Comme ca on peut changer la cible dynamiquement quand on s'approche d'un monstre.
+        AttackCommandController attackController = new AttackCommandController(hero, monster, attackView);
         return new WiredAttack(attackView, attackController);
     }
 

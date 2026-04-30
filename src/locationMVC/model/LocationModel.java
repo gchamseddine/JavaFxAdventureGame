@@ -190,6 +190,27 @@ public class LocationModel implements Model {
         return null;
     }
 
+    // Trouve un monstre autour du heros (pour declencher un combat quand on est proche).
+    public Monsters getNearbyMonster() {
+        // On regarde dans un carre de perimetre 1 autour du heros.
+        for (int r = playerRow - 1; r <= playerRow + 1; r++) {
+            for (int c = playerCol - 1; c <= playerCol + 1; c++) {
+
+                // On reste dans la grille.
+                if (r < 0 || r >= GRID_SIZE || c < 0 || c >= GRID_SIZE) {
+                    continue;
+                }
+
+                Object content = grid[r][c];
+                if (content instanceof Monsters m) {
+                    return m;
+                }
+            }
+        }
+
+        return null;
+    }
+
     // --- Delegue a Location ---
     public String getName()              { return location.getName(); }
     public String getDesc()              { return location.getDesc(); }

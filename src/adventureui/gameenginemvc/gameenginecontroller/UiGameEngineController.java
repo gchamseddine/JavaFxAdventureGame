@@ -1,15 +1,19 @@
 package adventureui.gameenginemvc.gameenginecontroller;
 
 import adventureui.combatantsmvc.heroesmvc.heroesmodel.HeroesModel;
+import adventureui.combatantsmvc.heroesmvc.heroescontroller.HeroController;
+import adventureui.combatantsmvc.heroesmvc.heroesview.HeroView;
 import adventureui.combatantsmvc.monstersmvc.monstersmodel.MonstersModel;
+import adventureui.combatantsmvc.monstersmvc.monsterscontroller.MonsterController;
+import adventureui.combatantsmvc.monstersmvc.monstersview.MonsterView;
 import adventureui.gameenginemvc.gameenginemodel.UiGameEngineModel;
 import adventureui.gameenginemvc.gameenginemodel.UiGameEngineModel.HeroKind;
 import adventureui.gameenginemvc.gameengineview.UiGameEngineView;
 import adventureui.gameplay.GameplayWiring;
-import adventureui.gameplay.GameplayWiring.HeroMonsterPanels;
 import adventureui.gameplay.GameplayWiring.WiredAttack;
 import adventureui.gameplay.commandgui.bagcommandMVC.bagcommandView.BagCommandView;
 import adventureui.gameplay.commandgui.attackcommandmvc.attackcommandview.AttackCommandView;
+import adventureui.gameplay.commandgui.attackcommandmvc.attackcommandcontroller.AttackCommandController;
 import adventureui.gameplay.commandgui.movecommandmvc.movecommandcontroller.MoveCommandController;
 import adventureui.gameplay.commandgui.movecommandmvc.movecommandview.MoveCommandView;
 import adventureui.gameplay.commandgui.quitcommandmvc.quitcommandview.QuitCommandView;
@@ -30,9 +34,9 @@ import javafx.scene.control.ChoiceDialog;
 import javafx.scene.control.Label;
 import locationMVC.model.LocationModel;
 import locationMVC.controller.LocationController;
-import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import oldgame.domain.character.combatants.monsters.Monsters;
 
 import java.util.List;
 
@@ -76,14 +80,17 @@ public class UiGameEngineController extends mvc.Controller {
         // Important: si on vient du launcher, la Scene existante est petite (ex: 420x260).
         // On recree une Scene "propre" avec la bonne taille pour voir la carte + commandes.
         stage.setScene(new Scene(view, 980, 700));
+        stage.setMaximized(true);
         stage.show();
     }
 
     private void wireScene(Stage stage, HeroesModel hero, LocationModel locationModel) {
-        MonstersModel monster = UiGameEngineModel.createMonsterModelFor(hero.getCurrentLocation());
+        MonstersModel monster = null;
 
         // Carte (grille) de la location courante
-        LocationController locationController = new LocationController(locationModel, new locationMVC.view.LocationView());
+        locationMVC.view.LocationView mapView = new locationMVC.view.LocationView();
+        mapView.setPlayerObject(hero.getHero());
+        LocationController locationController = new LocationController(locationModel, mapView);
         GameMapModel map = model.getMap();
         if (map != null) {
             locationController.applyTheme(map.getBackgroundColor(), map.getBorderColor(), map.getEmptyCellColor());
@@ -92,16 +99,24 @@ public class UiGameEngineController extends mvc.Controller {
 
         var refresh = (javafx.event.EventHandler<ActionEvent>) e -> locationController.refresh();
 
-        // Panneaux de combat (heros / monstre)
-        HeroMonsterPanels panels = GameplayWiring.wireHeroAndMonster(hero, monster);
+        // Panneaux (heros toujours visible, monstre seulement si proche)
+        HeroView heroView = new HeroView();
+        new HeroController(hero, heroView);
+
+        VBox monsterSlot = new VBox(10);
+        monsterSlot.setStyle("-fx-padding: 10;");
+        monsterSlot.setMaxWidth(260);
 
         // Commandes de jeu
         MoveCommandView moveView = new MoveCommandView();
         MoveCommandController moveController = new MoveCommandController(hero, locationModel, moveView);
-        hookMoveRefresh(moveView, refresh);
+        hookMoveRefresh(moveView, e -> {
+            refresh.handle(e);
+        });
 
         WiredAttack attack = GameplayWiring.wireAttack(hero, monster);
         AttackCommandView attackView = attack.attackView;
+        AttackCommandController attackController = attack.attackController;
 
         TakeCommandView takeView = GameplayWiring.wireTake(hero, locationModel, refresh);
         BagModel bagModel = new BagModel(hero.getBag());
@@ -132,6 +147,8 @@ public class UiGameEngineController extends mvc.Controller {
             loadView,
             quitView
         );
+        commands.setStyle("-fx-padding: 10;");
+        commands.setMaxWidth(220);
 
         // Changement de salle : on reconstruit tout ce qui depend du LocationModel.
         moveView.getChangeLocationButton().addEventHandler(ActionEvent.ACTION, e -> {
@@ -147,8 +164,42 @@ public class UiGameEngineController extends mvc.Controller {
             view.requestFocus();
         });
 
-        HBox top = new HBox(20, panels.heroView, panels.monsterView);
-        view.setTop(top);
+        // Mise a jour du monstre affiche (proximite) + cible d'attaque
+        final Runnable updateEncounter = () -> {
+            Monsters nearby = locationModel.getNearbyMonster();
+            MonstersModel mm = nearby == null ? null : UiGameEngineModel.createMonsterModelFor(nearby);
+
+            if (mm == null) {
+                monsterSlot.getChildren().clear();
+            } else {
+                MonsterView mv = new MonsterView();
+                new MonsterController(mm, mv);
+                monsterSlot.getChildren().setAll(mv);
+            }
+
+            if (attackController != null) {
+                attackController.setTarget(mm);
+            }
+        };
+
+        // initial
+        updateEncounter.run();
+
+        // a chaque deplacement dans la grille, on refresh la carte + rencontre
+        moveView.getNorthButton().addEventHandler(ActionEvent.ACTION, e -> updateEncounter.run());
+        moveView.getSouthButton().addEventHandler(ActionEvent.ACTION, e -> updateEncounter.run());
+        moveView.getWestButton().addEventHandler(ActionEvent.ACTION, e -> updateEncounter.run());
+        moveView.getEastButton().addEventHandler(ActionEvent.ACTION, e -> updateEncounter.run());
+        moveView.getNorthWestButton().addEventHandler(ActionEvent.ACTION, e -> updateEncounter.run());
+        moveView.getNorthEastButton().addEventHandler(ActionEvent.ACTION, e -> updateEncounter.run());
+        moveView.getSouthWestButton().addEventHandler(ActionEvent.ACTION, e -> updateEncounter.run());
+        moveView.getSouthEastButton().addEventHandler(ActionEvent.ACTION, e -> updateEncounter.run());
+
+        VBox leftPanel = new VBox(15, heroView, monsterSlot);
+        leftPanel.setStyle("-fx-padding: 10;");
+        leftPanel.setMaxWidth(300);
+
+        view.setLeft(leftPanel);
         view.setCenter(locationController.getLocationView());
         view.setRight(commands);
     }
