@@ -23,7 +23,7 @@ import java.util.Map;
 public class LocationView extends GridPane implements View {
 
     private static final int GRID_SIZE = 9;
-    private static final int CELL_SIZE = 110;
+    private double cellSize = 110;
 
     @FunctionalInterface
     public interface CellContentProvider {
@@ -46,9 +46,20 @@ public class LocationView extends GridPane implements View {
         applyTheme();
     }
 
+    public void setCellSize(double newCellSize) {
+        double s = Math.max(30, Math.min(260, newCellSize));
+        if (Math.abs(s - cellSize) < 0.5) return;
+        cellSize = s;
+        lockGridGeometry();
+    }
+
+    public double getCellSize() {
+        return cellSize;
+    }
+
     public double basePixelWidth() {
         // Largeur "naturelle" de la grille (sans scale) : cellules + gaps + padding.
-        double cells = GRID_SIZE * CELL_SIZE;
+        double cells = GRID_SIZE * cellSize;
         double gaps = (GRID_SIZE - 1) * getHgap();
         double pad = getPadding() == null ? 0 : (getPadding().getLeft() + getPadding().getRight());
         return cells + gaps + pad;
@@ -56,7 +67,7 @@ public class LocationView extends GridPane implements View {
 
     public double basePixelHeight() {
         // Hauteur "naturelle" de la grille (sans scale) : cellules + gaps + padding.
-        double cells = GRID_SIZE * CELL_SIZE;
+        double cells = GRID_SIZE * cellSize;
         double gaps = (GRID_SIZE - 1) * getVgap();
         double pad = getPadding() == null ? 0 : (getPadding().getTop() + getPadding().getBottom());
         return cells + gaps + pad;
@@ -70,15 +81,15 @@ public class LocationView extends GridPane implements View {
 
         for (int i = 0; i < GRID_SIZE; i++) {
             ColumnConstraints cc = new ColumnConstraints();
-            cc.setMinWidth(CELL_SIZE);
-            cc.setPrefWidth(CELL_SIZE);
-            cc.setMaxWidth(CELL_SIZE);
+            cc.setMinWidth(cellSize);
+            cc.setPrefWidth(cellSize);
+            cc.setMaxWidth(cellSize);
             getColumnConstraints().add(cc);
 
             RowConstraints rc = new RowConstraints();
-            rc.setMinHeight(CELL_SIZE);
-            rc.setPrefHeight(CELL_SIZE);
-            rc.setMaxHeight(CELL_SIZE);
+            rc.setMinHeight(cellSize);
+            rc.setPrefHeight(cellSize);
+            rc.setMaxHeight(cellSize);
             getRowConstraints().add(rc);
         }
     }
@@ -130,9 +141,9 @@ public class LocationView extends GridPane implements View {
 
     private StackPane buildCell(int row, int col, Object content, boolean isPlayerHere) {
         StackPane cell = new StackPane();
-        cell.setPrefSize(CELL_SIZE, CELL_SIZE);
-        cell.setMinSize(CELL_SIZE, CELL_SIZE);
-        cell.setMaxSize(CELL_SIZE, CELL_SIZE);
+        cell.setPrefSize(cellSize, cellSize);
+        cell.setMinSize(cellSize, cellSize);
+        cell.setMaxSize(cellSize, cellSize);
 
         boolean isBorder = (row == 0 || row == GRID_SIZE - 1
                 || col == 0 || col == GRID_SIZE - 1);
@@ -144,8 +155,9 @@ public class LocationView extends GridPane implements View {
             Image img = resolveImage(content);
             if (img != null) {
                 ImageView iv = new ImageView(img);
-                iv.setFitWidth(78);
-                iv.setFitHeight(78);
+                double icon = Math.max(18, cellSize * 0.70);
+                iv.setFitWidth(icon);
+                iv.setFitHeight(icon);
                 iv.setPreserveRatio(true);
                 iv.setSmooth(true);
                 cell.getChildren().add(iv);
@@ -154,8 +166,8 @@ public class LocationView extends GridPane implements View {
                 label.setWrapText(true);
                 label.setAlignment(Pos.CENTER);
                 label.setStyle(getCellStyle(content));
-                label.setMaxWidth(CELL_SIZE - 8);
-                label.setMaxHeight(CELL_SIZE - 8);
+                label.setMaxWidth(cellSize - 8);
+                label.setMaxHeight(cellSize - 8);
                 cell.getChildren().add(label);
             }
         }
@@ -163,8 +175,9 @@ public class LocationView extends GridPane implements View {
         if (isPlayerHere) {
             if (playerImage != null) {
                 ImageView hero = new ImageView(playerImage);
-                hero.setFitWidth(58);
-                hero.setFitHeight(58);
+                double h = Math.max(14, cellSize * 0.52);
+                hero.setFitWidth(h);
+                hero.setFitHeight(h);
                 hero.setPreserveRatio(true);
                 hero.setSmooth(true);
                 StackPane.setAlignment(hero, Pos.CENTER);

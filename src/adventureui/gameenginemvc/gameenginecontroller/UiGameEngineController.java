@@ -37,7 +37,6 @@ import javafx.scene.control.ChoiceDialog;
 import javafx.scene.control.Label;
 import javafx.beans.binding.Bindings;
 import javafx.geometry.Pos;
-import javafx.scene.transform.Scale;
 import locationMVC.model.LocationModel;
 import locationMVC.controller.LocationController;
 import javafx.scene.layout.StackPane;
@@ -240,29 +239,28 @@ public class UiGameEngineController extends mvc.Controller {
         center.setStyle("-fx-padding: 10;");
         center.setAlignment(Pos.CENTER);
 
-        // Fait grossir/reduire la carte pour occuper la zone centrale.
-        // On garde le ratio (scale identique en X/Y).
+        // Fait grossir/reduire la carte pour occuper la zone centrale
+        // en recalculant la taille des cases (plus fiable qu'un scale transform).
         if (locationController.getLocationView() instanceof locationMVC.view.LocationView lv) {
             StackPane.setAlignment(lv, Pos.CENTER);
 
-            // IMPORTANT: scaleX/scaleY scale depuis (0,0), donc ca colle la map en haut/gauche.
-            // On utilise une transform Scale avec pivot au centre pour que ca "remplisse" bien.
-            Scale scaleTf = new Scale(1.0, 1.0);
-            lv.getTransforms().removeIf(t -> t instanceof Scale);
-            lv.getTransforms().add(scaleTf);
-
-            var scale = Bindings.createDoubleBinding(() -> {
+            Runnable resizeGrid = () -> {
                 double w = Math.max(1.0, center.getWidth());
                 double h = Math.max(1.0, center.getHeight());
-                double sx = w / Math.max(1.0, lv.basePixelWidth());
-                double sy = h / Math.max(1.0, lv.basePixelHeight());
-                return Math.max(0.1, Math.min(sx, sy));
-            }, center.widthProperty(), center.heightProperty());
+                double target = Math.min(w, h);
 
-            scaleTf.xProperty().bind(scale);
-            scaleTf.yProperty().bind(scale);
-            scaleTf.pivotXProperty().bind(Bindings.createDoubleBinding(() -> lv.basePixelWidth() / 2.0, scale));
-            scaleTf.pivotYProperty().bind(Bindings.createDoubleBinding(() -> lv.basePixelHeight() / 2.0, scale));
+                // retire un peu pour le padding et les gaps
+                double pad = 30;
+                double gaps = (9 - 1) * 2;
+                double size = (target - pad - gaps) / 9.0;
+
+                lv.setCellSize(size);
+                locationController.refresh();
+            };
+
+            center.widthProperty().addListener((o, a, b) -> resizeGrid.run());
+            center.heightProperty().addListener((o, a, b) -> resizeGrid.run());
+            resizeGrid.run();
         }
         view.setCenter(center);
         view.setRight(commands);
