@@ -36,6 +36,8 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.ChoiceDialog;
 import javafx.scene.control.Label;
 import javafx.beans.binding.Bindings;
+import javafx.geometry.Pos;
+import javafx.scene.transform.Scale;
 import locationMVC.model.LocationModel;
 import locationMVC.controller.LocationController;
 import javafx.scene.layout.StackPane;
@@ -236,21 +238,31 @@ public class UiGameEngineController extends mvc.Controller {
         view.setLeft(leftPanel);
         StackPane center = new StackPane(locationController.getLocationView());
         center.setStyle("-fx-padding: 10;");
+        center.setAlignment(Pos.CENTER);
 
         // Fait grossir/reduire la carte pour occuper la zone centrale.
         // On garde le ratio (scale identique en X/Y).
         if (locationController.getLocationView() instanceof locationMVC.view.LocationView lv) {
+            StackPane.setAlignment(lv, Pos.CENTER);
+
+            // IMPORTANT: scaleX/scaleY scale depuis (0,0), donc ca colle la map en haut/gauche.
+            // On utilise une transform Scale avec pivot au centre pour que ca "remplisse" bien.
+            Scale scaleTf = new Scale(1.0, 1.0);
+            lv.getTransforms().removeIf(t -> t instanceof Scale);
+            lv.getTransforms().add(scaleTf);
+
             var scale = Bindings.createDoubleBinding(() -> {
                 double w = Math.max(1.0, center.getWidth());
                 double h = Math.max(1.0, center.getHeight());
                 double sx = w / Math.max(1.0, lv.basePixelWidth());
                 double sy = h / Math.max(1.0, lv.basePixelHeight());
-                // on evite de depasser trop (padding etc.)
                 return Math.max(0.1, Math.min(sx, sy));
             }, center.widthProperty(), center.heightProperty());
 
-            lv.scaleXProperty().bind(scale);
-            lv.scaleYProperty().bind(scale);
+            scaleTf.xProperty().bind(scale);
+            scaleTf.yProperty().bind(scale);
+            scaleTf.pivotXProperty().bind(Bindings.createDoubleBinding(() -> lv.basePixelWidth() / 2.0, scale));
+            scaleTf.pivotYProperty().bind(Bindings.createDoubleBinding(() -> lv.basePixelHeight() / 2.0, scale));
         }
         view.setCenter(center);
         view.setRight(commands);
