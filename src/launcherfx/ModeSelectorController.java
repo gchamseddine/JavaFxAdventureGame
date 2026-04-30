@@ -8,8 +8,10 @@ import adventuretextui.gameenginemvc.gameenginemodel.TextGameEngineModel;
 import adventuretextui.gameenginemvc.gameengineview.TextGameEngineView;
 import audio.BackgroundMusic;
 import javafx.application.Platform;
+import javafx.geometry.Rectangle2D;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import javafx.stage.Screen;
 import mvc.Controller;
 
 public class ModeSelectorController extends Controller {
@@ -40,6 +42,25 @@ public class ModeSelectorController extends Controller {
         stage.setTitle("Game Launcher");
         stage.setScene(new Scene(view, 420, 260));
         stage.show();
+
+        // Force la fenetre a etre visible (evite l'ouverture hors ecran sur certains WM/Linux).
+        Platform.runLater(() -> clampStageToPrimaryScreen(stage));
+    }
+
+    private void clampStageToPrimaryScreen(Stage stage) {
+        if (stage == null) return;
+
+        Rectangle2D b = Screen.getPrimary().getVisualBounds();
+
+        double w = stage.getWidth() > 0 ? stage.getWidth() : 420;
+        double h = stage.getHeight() > 0 ? stage.getHeight() : 260;
+
+        // Centre dans la zone visible.
+        double x = b.getMinX() + Math.max(0, (b.getWidth() - w) / 2.0);
+        double y = b.getMinY() + Math.max(0, (b.getHeight() - h) / 2.0);
+
+        stage.setX(x);
+        stage.setY(y);
     }
 
     private void startConsoleAndExit(Stage stage) {
