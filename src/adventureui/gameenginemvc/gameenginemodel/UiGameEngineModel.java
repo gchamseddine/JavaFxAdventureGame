@@ -14,10 +14,10 @@ import oldgame.domain.character.combatants.monsters.Dragon;
 import oldgame.domain.character.combatants.monsters.Dwarfs;
 import oldgame.domain.character.combatants.monsters.Monsters;
 import oldgame.domain.character.combatants.monsters.Trolls;
-import oldgame.domain.location.GameMap;
 import oldgame.domain.location.Location;
 import java.util.ArrayList;
 import java.util.List;
+import gamemapMVC.model.GameMapModel;
 import locationMVC.model.LocationModel;
 import mvc.Model;
 
@@ -25,7 +25,7 @@ public class UiGameEngineModel implements Model {
 
     private boolean initialized = false;
 
-    private GameMap map;
+    private GameMapModel map;
     private List<Location> allLocations = new ArrayList<>();
 
     private HeroesModel heroModel;
@@ -43,15 +43,21 @@ public class UiGameEngineModel implements Model {
         if (initialized) {
             return;
         }
-        initWorld(HeroKind.ASSASSIN);
+        initWorld(HeroKind.ASSASSIN, null);
         initialized = true;
     }
 
-    public void initWorld(HeroKind heroKind) {
-        map = new GameMap();
-        allLocations = map.getAllLocation();
+    public void initWorld(HeroKind heroKind, GameMapModel mapModel) {
+        if (mapModel == null) {
+            // Par defaut on prend la jungle (map simple et deja prete)
+            mapModel = new gamemapMVC.model.JungleMapModel();
+        }
+        mapModel.run();
 
-        Location start = map.getStartingLocation();
+        map = mapModel;
+        allLocations = mapModel.getAllLocations();
+
+        Location start = mapModel.getStartingLocation();
         heroModel = createHeroModelFor(heroKind, start);
 
         locationModel = new LocationModel(start);
@@ -62,7 +68,13 @@ public class UiGameEngineModel implements Model {
 
     public void resetWorld(HeroKind heroKind) {
         initialized = false;
-        initWorld(heroKind);
+        initWorld(heroKind, map);
+        initialized = true;
+    }
+
+    public void resetWorld(HeroKind heroKind, GameMapModel mapModel) {
+        initialized = false;
+        initWorld(heroKind, mapModel);
         initialized = true;
     }
 
@@ -121,7 +133,7 @@ public class UiGameEngineModel implements Model {
         return locationModel;
     }
 
-    public GameMap getMap() {
+    public GameMapModel getMap() {
         run();
         return map;
     }

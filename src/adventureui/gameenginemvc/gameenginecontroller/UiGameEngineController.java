@@ -15,6 +15,9 @@ import adventureui.gameplay.commandgui.movecommandmvc.movecommandview.MoveComman
 import adventureui.gameplay.commandgui.quitcommandmvc.quitcommandview.QuitCommandView;
 import adventureui.gameplay.commandgui.takecommandmvc.takecommandview.TakeCommandView;
 import adventureui.items.bagMVC.bagModel.BagModel;
+import gamemapMVC.model.DungeonMapModel;
+import gamemapMVC.model.GameMapModel;
+import gamemapMVC.model.JungleMapModel;
 import javafx.event.ActionEvent;
 import javafx.scene.Scene;
 import javafx.scene.control.ChoiceDialog;
@@ -54,8 +57,9 @@ public class UiGameEngineController extends mvc.Controller {
             throw new IllegalArgumentException("stage required");
         }
 
+        GameMapModel chosenMap = promptMap();
         HeroKind kind = promptHeroKind();
-        model.resetWorld(kind);
+        model.resetWorld(kind, chosenMap);
 
         HeroesModel hero = model.getHeroModel();
         LocationModel locationModel = model.getLocationModel();
@@ -76,6 +80,10 @@ public class UiGameEngineController extends mvc.Controller {
 
         // Carte (grille) de la location courante
         LocationController locationController = new LocationController(locationModel, new locationMVC.view.LocationView());
+        GameMapModel map = model.getMap();
+        if (map != null) {
+            locationController.applyTheme(map.getBackgroundColor(), map.getBorderColor(), map.getEmptyCellColor());
+        }
         locationController.start();
 
         var refresh = (javafx.event.EventHandler<ActionEvent>) e -> locationController.refresh();
@@ -147,6 +155,29 @@ public class UiGameEngineController extends mvc.Controller {
         dialog.setHeaderText("Choisissez votre héros");
         dialog.setContentText("Classe :");
         return dialog.showAndWait().orElse(HeroKind.WARRIOR);
+    }
+
+    private GameMapModel promptMap() {
+        List<GameMapModel> maps = List.of(new JungleMapModel(), new DungeonMapModel());
+        ChoiceDialog<GameMapModel> dialog = new ChoiceDialog<>(maps.get(0), maps);
+        dialog.setTitle("Choix de la map");
+        dialog.setHeaderText("Choisissez une map");
+        dialog.setContentText("Map :");
+
+        // Affichage plus lisible que "gamemapMVC.model.JungleMapModel@..."
+        dialog.setConverter(new javafx.util.StringConverter<>() {
+            @Override
+            public String toString(GameMapModel m) {
+                return m == null ? "" : m.getNameOfMap();
+            }
+            @Override
+            public GameMapModel fromString(String s) {
+                // Pas utilise par ChoiceDialog
+                return null;
+            }
+        });
+
+        return dialog.showAndWait().orElse(maps.get(0));
     }
 
     public void wire(Stage stage, HeroesModel hero, MonstersModel monster, LocationModel locationModel) {
