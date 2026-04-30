@@ -44,7 +44,10 @@ public class ModeSelectorController extends Controller {
         stage.show();
 
         // Force la fenetre a etre visible (evite l'ouverture hors ecran sur certains WM/Linux).
-        Platform.runLater(() -> clampStageToPrimaryScreen(stage));
+        Platform.runLater(() -> {
+            clampStageToPrimaryScreen(stage);
+            bringStageToFront(stage);
+        });
     }
 
     private void clampStageToPrimaryScreen(Stage stage) {
@@ -61,6 +64,24 @@ public class ModeSelectorController extends Controller {
 
         stage.setX(x);
         stage.setY(y);
+    }
+
+    private void bringStageToFront(Stage stage) {
+        if (stage == null) return;
+
+        try {
+            stage.setIconified(false);
+        } catch (Exception ignored) {
+            // not supported on some platforms
+        }
+
+        // Certains WM ignorent toFront() si la fenetre n'a pas le focus.
+        // Trick: alwaysOnTop -> toFront -> disable alwaysOnTop.
+        boolean wasOnTop = stage.isAlwaysOnTop();
+        stage.setAlwaysOnTop(true);
+        stage.toFront();
+        stage.requestFocus();
+        stage.setAlwaysOnTop(wasOnTop);
     }
 
     private void startConsoleAndExit(Stage stage) {
