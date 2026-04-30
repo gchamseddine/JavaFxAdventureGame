@@ -7,18 +7,10 @@ import adventuretextui.gameenginemvc.gameenginecontroller.TextGameEngineControll
 import adventuretextui.gameenginemvc.gameenginemodel.TextGameEngineModel;
 import adventuretextui.gameenginemvc.gameengineview.TextGameEngineView;
 import audio.BackgroundMusic;
-import gameMVC.controller.GameController;
-import gameMVC.model.GameModel;
-import gameMVC.view.GameView;
 import javafx.application.Platform;
 import javafx.scene.Scene;
-import javafx.scene.layout.BorderPane;
-import javafx.scene.control.ChoiceDialog;
 import javafx.stage.Stage;
-import languagesettings.GeneralLanguageSettings;
 import mvc.Controller;
-
-import java.util.Arrays;
 
 public class ModeSelectorController extends Controller {
 
@@ -44,7 +36,6 @@ public class ModeSelectorController extends Controller {
     public void start(Stage stage) {
         view.getConsoleButton().setOnAction(e -> startConsoleAndExit(stage));
         view.getGraphicButton().setOnAction(e -> startGraphic(stage));
-        view.getConfigButton().setOnAction(e -> openConfigDialog());
 
         stage.setTitle("Game Launcher");
         stage.setScene(new Scene(view, 420, 260));
@@ -64,30 +55,10 @@ public class ModeSelectorController extends Controller {
         UiGameEngineModel engineModel = new UiGameEngineModel();
         UiGameEngineView engineView = new UiGameEngineView();
         UiGameEngineController engine = new UiGameEngineController(engineModel, engineView);
-        ModeSelectorModel.ResolutionPreset preset = model.getResolutionPreset();
-        if (preset == null) preset = ModeSelectorModel.ResolutionPreset.FULLSCREEN;
-        engine.start(stage, preset.getWidth(), preset.getHeight(), preset.isMaximized());
+        engine.start(stage);
 
         BackgroundMusic.startLoop(0.25);
         stage.setOnHidden(ev -> BackgroundMusic.stop());
-    }
-
-    private void openConfigDialog() {
-        ModeSelectorModel.ResolutionPreset current = model.getResolutionPreset();
-        if (current == null) current = ModeSelectorModel.ResolutionPreset.FULLSCREEN;
-
-        ChoiceDialog<ModeSelectorModel.ResolutionPreset> d = new ChoiceDialog<>(
-            current,
-            Arrays.asList(ModeSelectorModel.ResolutionPreset.values())
-        );
-        d.setTitle(GeneralLanguageSettings.text("launcher.config.title"));
-        d.setHeaderText(GeneralLanguageSettings.text("launcher.config.header"));
-        d.setContentText(GeneralLanguageSettings.text("launcher.config.content"));
-
-        ModeSelectorModel.ResolutionPreset chosen = d.showAndWait().orElse(null);
-        if (chosen != null) {
-            model.setResolutionPreset(chosen);
-        }
     }
 }
 
