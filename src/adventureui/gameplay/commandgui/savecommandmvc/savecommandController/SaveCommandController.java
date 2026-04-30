@@ -6,6 +6,7 @@ import adventureui.gameplay.commandgui.savecommandmvc.savecommandView.SaveComman
 import gamemapMVC.model.GameMapModel;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
+import locationMVC.model.LocationModel;
 import mvc.Controller;
 import oldgame.domain.location.Location;
 import persistence.uiobjects.UiObjectPersistence;
@@ -19,6 +20,7 @@ public class SaveCommandController extends Controller {
     private final SaveCommandView view;
     private final HeroesModel heroModel;
     private final GameMapModel mapModel;
+    private final LocationModel locationModel;
     private final Stage ownerStage;
 
     public SaveCommandController(
@@ -26,6 +28,7 @@ public class SaveCommandController extends Controller {
             SaveCommandView view,
             HeroesModel heroModel,
             GameMapModel mapModel,
+            LocationModel locationModel,
             Stage ownerStage
     ) {
         super(model, view);
@@ -33,6 +36,7 @@ public class SaveCommandController extends Controller {
         this.view = view;
         this.heroModel = heroModel;
         this.mapModel = mapModel;
+        this.locationModel = locationModel;
         this.ownerStage = ownerStage;
 
         initView();
@@ -66,7 +70,9 @@ public class SaveCommandController extends Controller {
         boolean ok = UiObjectPersistence.save(
             model.getFileName(),
             heroModel.getHero(),
-            allLocations
+            allLocations,
+            locationModel == null ? -1 : locationModel.getPlayerRow(),
+            locationModel == null ? -1 : locationModel.getPlayerCol()
         );
 
         if (ok) {

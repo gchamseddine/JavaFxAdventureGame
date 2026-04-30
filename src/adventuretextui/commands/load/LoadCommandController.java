@@ -5,6 +5,7 @@ import oldgame.domain.items.Item;
 import oldgame.domain.items.bag.Bag;
 import oldgame.domain.character.combatants.monsters.Monsters;
 import oldgame.domain.location.Location;
+import locationMVC.model.LocationModel;
 import persistence.uiobjects.DomainFactories;
 import persistence.uiobjects.SaveGame;
 import persistence.uiobjects.UiObjectPersistence;
@@ -54,6 +55,7 @@ public class LoadCommandController extends mvc.Controller {
         }
 
         applyWorld(allLocations, save);
+        LocationModel.armExplicitLayoutsFromSave(save.locations);
         applyHero(hero, allLocations, save.hero);
         view.showLoadedHero(
                 hero.getModel().getName(),

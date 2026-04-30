@@ -1,6 +1,7 @@
 package persistence.uiobjects;
 
 import oldgame.domain.character.combatants.heroes.Heroes;
+import locationMVC.model.LocationModel;
 import oldgame.domain.character.combatants.monsters.Monsters;
 import oldgame.domain.items.Item;
 import oldgame.domain.location.Location;
@@ -52,6 +53,18 @@ public class ObjectSaveSupport {
             s.itemTypes.add(it.getClass().getName());
         }
 
+        for (Item it : loc.getObjects()) {
+            if (it == null) continue;
+            int[] rc = LocationModel.cachedCellForItem(loc, it);
+            if (rc != null) {
+                s.itemGridRows.add(rc[0]);
+                s.itemGridCols.add(rc[1]);
+            } else {
+                s.itemGridRows.add(-1);
+                s.itemGridCols.add(-1);
+            }
+        }
+
         for (Monsters m : loc.getMonsters()) {
             if (m == null) continue;
             SaveGame.MonsterState ms = new SaveGame.MonsterState();
@@ -61,6 +74,18 @@ public class ObjectSaveSupport {
             ms.maxHp = m.getMaxHealth();
             ms.xpReward = m.getXpReward();
             s.monsters.add(ms);
+        }
+
+        for (Monsters m : loc.getMonsters()) {
+            if (m == null) continue;
+            int[] rc = LocationModel.cachedCellForMonster(loc, m);
+            if (rc != null) {
+                s.monsterGridRows.add(rc[0]);
+                s.monsterGridCols.add(rc[1]);
+            } else {
+                s.monsterGridRows.add(-1);
+                s.monsterGridCols.add(-1);
+            }
         }
 
         return s;

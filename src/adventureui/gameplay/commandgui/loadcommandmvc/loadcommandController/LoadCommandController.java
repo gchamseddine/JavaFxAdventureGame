@@ -6,6 +6,7 @@ import adventureui.gameplay.commandgui.loadcommandmvc.loadcommandView.LoadComman
 import gamemapMVC.model.GameMapModel;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
+import locationMVC.model.LocationModel;
 import mvc.Controller;
 import oldgame.domain.character.combatants.monsters.Monsters;
 import oldgame.domain.items.Item;
@@ -81,7 +82,10 @@ public class LoadCommandController extends Controller {
         List<Location> allLocations = mapModel.getAllLocations();
 
         applyWorld(allLocations, save);
+        LocationModel.armExplicitLayoutsFromSave(save.locations);
         applyHero(allLocations, save.hero);
+        LocationModel.restorePlacementSeeds(save.locationPlacementSeeds);
+        LocationModel.restoreLoadedPlayerPosition(save.hero.roomName, save.hero.playerRow, save.hero.playerCol);
 
         heroModel.syncFromDomain();
         heroModel.syncHeroProps();

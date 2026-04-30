@@ -48,6 +48,7 @@ public class UiGameEngineModel implements Model {
     }
 
     public void initWorld(HeroKind heroKind, GameMapModel mapModel) {
+        LocationModel.clearPlacementSeeds();
         if (mapModel == null) {
             // Par defaut on prend la jungle (map simple et deja prete)
             mapModel = new gamemapMVC.model.JungleMapModel();

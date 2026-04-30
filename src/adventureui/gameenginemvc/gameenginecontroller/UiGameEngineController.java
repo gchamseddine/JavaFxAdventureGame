@@ -157,7 +157,7 @@ public class UiGameEngineController extends mvc.Controller {
 
         // Save / Load (pas indispensable pour jouer, mais pratique pour tester)
         SaveCommandView saveView = new SaveCommandView();
-        new SaveCommandController(new SaveCommandModel(), saveView, hero, model.getMap(), stage);
+        new SaveCommandController(new SaveCommandModel(), saveView, hero, model.getMap(), locationModel, stage);
 
         LoadCommandView loadView = new LoadCommandView();
         new LoadCommandController(new LoadCommandModel(), loadView, hero, model.getMap(), stage, () -> {

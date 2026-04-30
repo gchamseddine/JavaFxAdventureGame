@@ -2,6 +2,7 @@ package persistence.uiobjects;
 
 import oldgame.domain.character.combatants.heroes.Heroes;
 import oldgame.domain.location.Location;
+import locationMVC.model.LocationModel;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -18,6 +19,10 @@ public class UiObjectPersistence {
     }
 
     public static boolean save(String fileName, Heroes hero, List<Location> allLocations) {
+        return save(fileName, hero, allLocations, -1, -1);
+    }
+
+    public static boolean save(String fileName, Heroes hero, List<Location> allLocations, int playerRow, int playerCol) {
         // Sauvegarde dans un fichier .dat.
         if (fileName == null || fileName.isBlank()) return false;
         if (hero == null) return false;
@@ -25,7 +30,10 @@ public class UiObjectPersistence {
 
         SaveGame save = new SaveGame();
         save.hero = ObjectSaveSupport.buildHeroState(hero);
+        save.hero.playerRow = playerRow;
+        save.hero.playerCol = playerCol;
         save.locations = ObjectSaveSupport.buildLocationStates(allLocations);
+        save.locationPlacementSeeds = LocationModel.snapshotPlacementSeeds(allLocations);
 
         try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(fileName))) {
             out.writeObject(save);
