@@ -167,7 +167,7 @@ public class UiGameEngineController extends mvc.Controller {
         // Mise a jour du monstre affiche (proximite) + cible d'attaque
         final Runnable updateEncounter = () -> {
             Monsters nearby = locationModel.getNearbyMonster();
-            MonstersModel mm = nearby == null ? null : UiGameEngineModel.createMonsterModelFor(nearby);
+            MonstersModel mm = UiGameEngineModel.createMonsterModelFor(nearby);
 
             if (mm == null) {
                 monsterSlot.getChildren().clear();

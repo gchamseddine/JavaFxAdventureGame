@@ -103,6 +103,13 @@ public class UiGameEngineModel implements Model {
         }
 
         Monsters monster = location.getMonsters().get(0);
+        return createMonsterModelFor(monster);
+    }
+
+    public static MonstersModel createMonsterModelFor(Monsters monster) {
+        if (monster == null) {
+            return null;
+        }
 
         if (monster instanceof Trolls troll) {
             return new TrollsModel(troll);
