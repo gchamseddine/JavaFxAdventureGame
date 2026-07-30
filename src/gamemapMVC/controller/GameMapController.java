@@ -106,7 +106,8 @@ public class GameMapController extends Controller {
     private void hookMoveRefresh(LocationController locationController, MoveCommandView moveView) {
         if (moveView == null) return;
 
-        var refresh = (javafx.event.EventHandler<ActionEvent>) e -> locationController.refresh();
+        var refresh = (javafx.event.EventHandler<ActionEvent>) e ->
+    javafx.application.Platform.runLater(locationController::refresh);
 
         moveView.getNorthButton().addEventHandler(ActionEvent.ACTION, refresh);
         moveView.getSouthButton().addEventHandler(ActionEvent.ACTION, refresh);

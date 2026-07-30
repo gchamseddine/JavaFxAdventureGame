@@ -326,10 +326,11 @@ public class UiGameEngineController extends mvc.Controller {
         updateEncounter.run();
 
         // Apres chaque deplacement : on refresh la carte + on met a jour la rencontre.
-        var afterMove = (javafx.event.EventHandler<ActionEvent>) e -> {
-            locationController.refresh();
-            updateEncounter.run();
-        };
+        var afterMove = (javafx.event.EventHandler<ActionEvent>) e ->
+    javafx.application.Platform.runLater(() -> {
+        locationController.refresh();
+        updateEncounter.run();
+    });
         hookMoveRefresh(moveView, afterMove);
 
         VBox leftPanel = new VBox(15, heroView, monsterSlot, codesBox);
